@@ -139,7 +139,7 @@ public class ScatterPlotController {
 
     public void setAxes(SensorUnit xSensorUnit, SensorUnit ySensorUnit) {
         NumberAxis xAxis = (NumberAxis) scatterPlot.getXAxis();
-        xAxis.setLabel(time.name() + " (" + time.unit() + ")");
+        xAxis.setLabel(xSensorUnit.name() + " (" + xSensorUnit.unit() + ")");
 
         NumberAxis yAxis = (NumberAxis) scatterPlot.getYAxis();
         yAxis.setLabel(sensorUnit.name() + " (" + sensorUnit.unit() + ")");
