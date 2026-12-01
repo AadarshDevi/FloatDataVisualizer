@@ -7,6 +7,8 @@
     <list default="true" id="776164ce-7a69-48e2-8934-c0376db3d4b9" name="Changes" comment="commits">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/alphagen/studio/FloatDataVisualizer/Launcher.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/alphagen/studio/FloatDataVisualizer/Launcher.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/alphagen/studio/FloatDataVisualizer/buoyui/frontend/pages/connections/ConnectionsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/alphagen/studio/FloatDataVisualizer/buoyui/frontend/pages/connections/ConnectionsController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -71,61 +73,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0002562784872127" />
-      <entry key="MS500" value="1.1913120962278334" />
-      <entry key="S2" value="1.66135648258106" />
-      <entry key="S5" value="1.849444285234863" />
-      <entry key="S10" value="2.0279018612514235" />
-      <entry key="S30" value="4.517506725178569" />
-      <entry key="S60" value="11.750542094168217" />
-      <entry key="M2" value="29.667758361978418" />
-      <entry key="M5" value="78.77100909612788" />
-      <entry key="M10" value="127.95970809947377" />
-      <entry key="M15" value="155.98385500926494" />
-      <entry key="M30" value="203.44387825926066" />
-      <entry key="H1" value="276.0464137659002" />
-      <entry key="H2" value="429.6446399975953" />
-      <entry key="H4" value="685.4469423465044" />
-      <entry key="D1" value="1275.8724202561739" />
-      <entry key="W1" value="1456.3759382173937" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.8987394718514632E-152" />
+      <entry key="S2" value="3.952549455086939E-38" />
+      <entry key="S5" value="4.3810446646373715E-15" />
+      <entry key="S10" value="2.2672292008839224E-7" />
+      <entry key="S30" value="0.03801703676188287" />
+      <entry key="S60" value="1.1013190370259822" />
+      <entry key="M2" value="8.884192926130728" />
+      <entry key="M5" value="48.730582754811216" />
+      <entry key="M10" value="102.19745289615639" />
+      <entry key="M15" value="135.88620526258762" />
+      <entry key="M30" value="193.12117850179277" />
+      <entry key="H1" value="272.08576308058554" />
+      <entry key="H2" value="428.77997531481645" />
+      <entry key="H4" value="686.7990613204539" />
+      <entry key="D1" value="1283.1932780081706" />
+      <entry key="W1" value="1465.9390811345074" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.3378581239834467E-307" />
-      <entry key="S5" value="1.780590385712244E-123" />
-      <entry key="S10" value="4.219704238109877E-62" />
-      <entry key="S30" value="3.481454075405261E-21" />
-      <entry key="S60" value="5.900384797117256E-11" />
-      <entry key="M2" value="7.681396226327767E-6" />
-      <entry key="M5" value="0.009001215949074716" />
-      <entry key="M10" value="0.09911743596941894" />
-      <entry key="M15" value="0.26355946901493427" />
-      <entry key="M30" value="1.4459916041696956" />
-      <entry key="H1" value="8.31923157999382" />
-      <entry key="H2" value="33.93716068265676" />
-      <entry key="H4" value="83.21212333085067" />
-      <entry key="D1" value="196.35382105427553" />
-      <entry key="W1" value="229.82373433946262" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0000000000029265" />
+      <entry key="M2" value="1.0000017107475756" />
+      <entry key="M5" value="1.0049362766022318" />
+      <entry key="M10" value="1.0734005327370613" />
+      <entry key="M15" value="1.2157304218164189" />
+      <entry key="M30" value="2.30822413099143" />
+      <entry key="H1" value="8.913004377408743" />
+      <entry key="H2" value="34.098217138777635" />
+      <entry key="H4" value="83.17716452862194" />
+      <entry key="D1" value="196.94466726180403" />
+      <entry key="W1" value="230.7552593095768" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9268271781739614" />
-      <entry key="MS500" value="1.1735446889606207" />
-      <entry key="S2" value="1.6552633111085355" />
-      <entry key="S5" value="1.8467438925626478" />
-      <entry key="S10" value="2.0264276919585402" />
-      <entry key="S30" value="4.515779870239205" />
-      <entry key="S60" value="11.747583582776015" />
-      <entry key="M2" value="29.66408716625506" />
-      <entry key="M5" value="78.77562557797788" />
-      <entry key="M10" value="128.05453924137325" />
-      <entry key="M15" value="156.24344350697297" />
-      <entry key="M30" value="204.88584574526521" />
-      <entry key="H1" value="284.3584456834168" />
-      <entry key="H2" value="463.5676530897523" />
-      <entry key="H4" value="768.6412947558294" />
-      <entry key="D1" value="1472.2190807600555" />
-      <entry key="W1" value="1686.1984706631627" />
+      <entry key="MS100" value="0.0017121205494453802" />
+      <entry key="MS500" value="0.2797092752589278" />
+      <entry key="S2" value="0.72723825656329" />
+      <entry key="S5" value="0.8803810518326908" />
+      <entry key="S10" value="0.9382864578546845" />
+      <entry key="S30" value="1.0169962422315217" />
+      <entry key="S60" value="2.0905428021567554" />
+      <entry key="M2" value="9.877927746591329" />
+      <entry key="M5" value="49.730843261990124" />
+      <entry key="M10" value="103.26651700222524" />
+      <entry key="M15" value="137.0979033272678" />
+      <entry key="M30" value="195.42536695016432" />
+      <entry key="H1" value="280.99172080757313" />
+      <entry key="H2" value="462.8642950491177" />
+      <entry key="H4" value="769.9586261100527" />
+      <entry key="D1" value="1480.1307913230492" />
+      <entry key="W1" value="1696.6931377200488" />
     </decayedShown>
   </component>
   <component name="OptimizeOnSaveOptions">
@@ -184,6 +186,45 @@
     &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
     &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.BuoyUI.executor": "Run",
+    "Application.Launcher.executor": "Run",
+    "Application.Main.executor": "Run",
+    "CidrDebugProfileConversion": "true",
+    "Maven.FloatDataVisualizer [clean].executor": "Run",
+    "Maven.FloatDataVisualizer [package].executor": "Run",
+    "Maven.FloatDataVisualizer [verify].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "code.cleanup.on.save": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "lab/custom__graph",
+    "ignore.virus.scanning.warn.message": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/CryosArtic/IdeaProjects/FloatDataVisualizer/src/main/resources/com/alphagen/studio/FloatDataVisualizer/core.fonts/cascadia_mono",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "rearrange.code.on.save": "true",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
   }
 }</component>
   <component name="RecentsManager">

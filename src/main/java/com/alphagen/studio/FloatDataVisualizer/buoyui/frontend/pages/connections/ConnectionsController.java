@@ -15,7 +15,6 @@ import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.PageConstan
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.connections.datacard.DataCardController;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.connections.editor.ConnectionEditorController;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.util.StageUtil;
-import com.alphagen.studio.FloatDataVisualizer.floatui.aquasition.ConnectionModule;
 import com.fazecast.jSerialComm.SerialPort;
 import javafx.application.Platform;
 import javafx.collections.ObservableList;
@@ -290,14 +289,15 @@ public class ConnectionsController {
         LOGGER.info("\nAdding ConnectionConfigs");
         int count = connectionsList.size();
         for (ConnectionConfig connectionConfig : connectionsList) {
-//			Button dataCard = DataCardManager.createDataCard(connectionConfig);
+            Button dataCard = DataCardManager.createDataCard(connectionConfig);
             // todo replace buoy with core
-            ConnectionModule module = new ConnectionModule(com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig.toNew(connectionConfig));
-//            DataCardController dcc = (DataCardController) dataCard.getProperties().get("dcc");
-//            dcc.invalidConnection();
-//            dataCard.getStylesheets().clear(); // testme: theme
-//            dataCard.getStylesheets().add(ThemeProcessor.getThemeCSS().toString()); // testme: theme
-            connections.getChildren().add(module);
+//            ConnectionModule module = new ConnectionModule(com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig.toNew(connectionConfig));
+            DataCardController dcc = (DataCardController) dataCard.getProperties().get("dcc");
+            dcc.invalidConnection();
+            dataCard.getStylesheets().clear(); // testme: theme
+            dataCard.getStylesheets().add(ThemeProcessor.getThemeCSS().toString()); // testme: theme
+            connections.getChildren().add(dataCard);
+//            connections.getChildren().add(module);
         }
         LOGGER.info("Added Connections: " + count);
     }
