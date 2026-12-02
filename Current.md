@@ -1,4 +1,5 @@
-## Fullscreen
+1. Replacing `ScatterPlotController` with `GraphTab`
+2. Replacing `ScatterChart` with `StyleizedScatterChart`
 
 To use the broken fullscreen window mode
 
