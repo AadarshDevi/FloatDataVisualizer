@@ -17,6 +17,11 @@ public class GraphTab extends Tab {
     //    @Setter
     private final BiConsumer<GraphTab, DataPacket> consumer;
 
+    private final SensorUnit xUnit;
+    private final SensorUnit yUnit;
+    private int oldPacketNum = -1;
+    private XYChart.Series<Double, Double> currentSeries;
+
     public GraphTab(SensorUnit xUnit, SensorUnit yUnit, BiConsumer<GraphTab, DataPacket> consumer) {
         this.consumer = consumer;
 
