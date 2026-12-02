@@ -3,9 +3,13 @@ package com.alphagen.studio.FloatDataVisualizer.floatui.aquasition.visualizer;
 
 import com.alphagen.studio.FloatDataVisualizer.core.data.DataPacket;
 import com.alphagen.studio.FloatDataVisualizer.core.data.SensorUnit;
+import javafx.application.Platform;
+import javafx.scene.Node;
 import javafx.scene.chart.NumberAxis;
-import javafx.scene.chart.ScatterChart;
+import javafx.scene.chart.XYChart;
 import javafx.scene.control.Tab;
+import javafx.scene.control.Tooltip;
+import javafx.scene.layout.BorderPane;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
