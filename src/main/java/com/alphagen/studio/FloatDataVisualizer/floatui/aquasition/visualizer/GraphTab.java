@@ -17,8 +17,8 @@ public class GraphTab extends Tab {
     //    @Setter
     private final BiConsumer<GraphTab, DataPacket> consumer;
 
-    public GraphTab(SensorUnit xUnit, SensorUnit yUnit) {
-
+    public GraphTab(SensorUnit xUnit, SensorUnit yUnit, BiConsumer<GraphTab, DataPacket> consumer) {
+        this.consumer = consumer;
 
         setText(xUnit.name() + " x " + yUnit.name());
 
