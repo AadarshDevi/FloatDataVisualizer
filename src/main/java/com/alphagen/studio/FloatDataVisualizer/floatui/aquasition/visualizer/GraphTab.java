@@ -34,4 +34,8 @@ public class GraphTab extends Tab {
     public void setPrint(DataPacket dataPacket) {
         System.out.println("print");
     }
+
+    public void addData(double xVal, double yVal) {
+        XYChart.Data<Double, Double> datapoint = new XYChart.Data<>(xVal, yVal);
+    }
 }
