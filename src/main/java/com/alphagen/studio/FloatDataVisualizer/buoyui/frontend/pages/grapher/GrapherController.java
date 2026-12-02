@@ -186,6 +186,45 @@ public class GrapherController {
         });
         readerRunnableManager = new ConnectionManager(serialConnection);
 
+        Button button = new Button("+");
+        button.setBackground(new Background(new BackgroundFill(Paint.valueOf("#151b2d00"), new CornerRadii(5), Insets.EMPTY)));
+        button.setTextFill(Color.WHITE);
+        button.setOnAction(_ -> {
+            Stage stage = new Stage();
+            stage.initStyle(StageStyle.TRANSPARENT);
+            ComboBox<String> xAxis = new ComboBox<>();
+            Arrays.stream(connectionConfig.sensors().toArray()).forEach(item -> xAxis.getItems().add(item.toString()));
+            ComboBox<String> yAxis = new ComboBox<>();
+            Arrays.stream(connectionConfig.sensors().toArray()).forEach(item -> yAxis.getItems().add(item.toString()));
+            BorderPane borderPane = new BorderPane();
+            borderPane.setLeft(xAxis);
+            borderPane.setRight(yAxis);
+            Button closeButton = new Button("Add");
+            borderPane.setBottom(closeButton);
+            Scene scene = new Scene(borderPane);
+            closeButton.setOnAction(_ -> {
+                int xVal = xAxis.getSelectionModel().getSelectedIndex();
+                int yVal = yAxis.getSelectionModel().getSelectedIndex();
+                if (xVal != -1 && yVal != -1) {
+                    stage.close();
+                }
+            });
+            stage.setScene(scene);
+            stage.show();
+
+            GraphTab tab = new GraphTab(new SensorUnit("Depth", "m"), new SensorUnit("Pressure", "kPa"));
+            tab.setConsumer(data -> {
+                tab.setPrint(data);
+                System.out.println("Added!");
+            });
+
+            graphPane.getTabs().add(tab);
+
+        });
+        Tab buttonTab = new Tab();
+        buttonTab.setGraphic(button);
+        graphPane.getTabs().add(buttonTab);
+
         dpp = new DataPointProcessor();
         logger.info("Grapher: SP & DPP > Ready");
     }
