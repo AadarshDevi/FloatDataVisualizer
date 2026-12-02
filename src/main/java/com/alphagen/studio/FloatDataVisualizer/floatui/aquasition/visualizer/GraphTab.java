@@ -24,6 +24,8 @@ public class GraphTab extends Tab {
 
     public GraphTab(SensorUnit xUnit, SensorUnit yUnit, BiConsumer<GraphTab, DataPacket> consumer) {
         this.consumer = consumer;
+        this.xUnit = xUnit;
+        this.yUnit = yUnit;
 
         setText(xUnit.name() + " x " + yUnit.name());
 
