@@ -52,7 +52,12 @@ public class GraphTab extends Tab {
 
     private void addNewSeries() {
 
-    }
+        if (packetNum != oldPacketNum) {
+            currentSeries = new XYChart.Series<>();
+            currentSeries.setName("Profile " + packetNum);
+            scatterChart.getData().add(currentSeries);
+            oldPacketNum = packetNum;
+        }
 
     public void addData(double xVal, double yVal) {
         XYChart.Data<Double, Double> datapoint = new XYChart.Data<>(xVal, yVal);
