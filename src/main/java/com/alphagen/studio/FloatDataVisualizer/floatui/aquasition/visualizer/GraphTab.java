@@ -1,0 +1,37 @@
+package com.alphagen.studio.FloatDataVisualizer.floatui.aquasition.visualizer;
+
+
+import com.alphagen.studio.FloatDataVisualizer.core.data.DataPacket;
+import com.alphagen.studio.FloatDataVisualizer.core.data.SensorUnit;
+import javafx.scene.chart.NumberAxis;
+import javafx.scene.chart.ScatterChart;
+import javafx.scene.control.Tab;
+import lombok.Setter;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import java.util.function.Consumer;
+
+public class GraphTab extends Tab {
+    private static final Logger logger = LogManager.getLogger(GraphTab.class);
+    private final ScatterChart<Double, Double> scatterChart;
+    @Setter private Consumer<DataPacket> consumer;
+
+    public GraphTab(SensorUnit xUnit, SensorUnit yUnit) {
+
+
+        setText(xUnit.name() + " x " + yUnit.name());
+
+        NumberAxis xAxis = new NumberAxis();
+        xAxis.setLabel(xUnit.toString());
+
+        NumberAxis yAxis = new NumberAxis();
+        yAxis.setLabel(yUnit.toString());
+
+        scatterChart = new ScatterChart(xAxis, yAxis);
+    }
+
+    public void setPrint(DataPacket dataPacket) {
+        System.out.println("print");
+    }
+}
