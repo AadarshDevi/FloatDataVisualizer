@@ -27,7 +27,8 @@ public class GraphTab extends Tab {
         this.xUnit = xUnit;
         this.yUnit = yUnit;
 
-        setText(xUnit.name() + " x " + yUnit.name());
+        String graphTitle = xUnit.name() + " x " + yUnit.name();
+        setText(graphTitle);
 
         NumberAxis xAxis = new NumberAxis();
         xAxis.setLabel(xUnit.toString());
