@@ -46,8 +46,8 @@ public class GraphTab extends Tab {
         this.addNewSeries();
     }
 
-    public void setPrint(DataPacket dataPacket) {
-        System.out.println("print");
+    private void addNewSeries() {
+
     }
 
     public void addData(double xVal, double yVal) {
