@@ -387,11 +387,13 @@ public class GrapherController {
             for (DataPoint dp : list) {
                 double[] measurements = dp.measurements();
 
+                //noinspection UnnecessaryCallToStringValueOf
                 bufferedWriter.write(Double.toString(dp.time()));
                 bufferedWriter.write(",");
 
                 for (int i = 0; i < measurements.length; i++) {
                     double measurement = measurements[i];
+                    //noinspection UnnecessaryCallToStringValueOf
                     bufferedWriter.write(Double.toString(measurement));
                     if (i != measurements.length - 1) {
                         bufferedWriter.write(",");
