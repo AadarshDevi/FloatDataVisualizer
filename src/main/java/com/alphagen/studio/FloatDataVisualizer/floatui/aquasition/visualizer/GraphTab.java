@@ -61,4 +61,9 @@ public class GraphTab extends Tab {
         });
         currentSeries.getData().add(datapoint);
     }
+
+    public void resetGraph() {
+        scatterChart.getData().clear();
+        oldPacketNum = -1;
+    }
 }
