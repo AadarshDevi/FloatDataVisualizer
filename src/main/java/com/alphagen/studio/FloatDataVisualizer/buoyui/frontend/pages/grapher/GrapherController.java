@@ -215,12 +215,10 @@ public class GrapherController {
             stage.setScene(scene);
             stage.show();
 
-            GraphTab tab = new GraphTab(new SensorUnit("Depth", "m"), new SensorUnit("Pressure", "kPa"));
-            tab.setConsumer(data -> {
-                tab.setPrint(data);
-                System.out.println("Added!");
+            GraphTab tab = new GraphTab(new SensorUnit("Depth", "m"), new SensorUnit("Pressure", "kPa"), (thisTab, data) -> {
+                thisTab.setPrint(data);
+                System.out.println("Added Data");
             });
-
             graphPane.getTabs().add(tab);
 
         });
