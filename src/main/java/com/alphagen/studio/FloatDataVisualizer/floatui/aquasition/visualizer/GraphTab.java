@@ -45,12 +45,11 @@ public class GraphTab extends Tab {
 
         BorderPane formatter = new BorderPane();
         formatter.setCenter(scatterChart);
-        this.setContent(formatter);
 
-        this.addNewSeries();
+        this.setContent(formatter);
     }
 
-    private void addNewSeries() {
+    public void addData(int packetNum, double xVal, double yVal) {
 
         if (packetNum != oldPacketNum) {
             currentSeries = new XYChart.Series<>();
@@ -59,7 +58,6 @@ public class GraphTab extends Tab {
             oldPacketNum = packetNum;
         }
 
-    public void addData(double xVal, double yVal) {
         XYChart.Data<Double, Double> datapoint = new XYChart.Data<>(xVal, yVal);
 
         Platform.runLater(() -> {
