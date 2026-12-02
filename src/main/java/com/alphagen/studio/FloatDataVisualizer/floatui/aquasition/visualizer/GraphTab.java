@@ -52,5 +52,13 @@ public class GraphTab extends Tab {
 
     public void addData(double xVal, double yVal) {
         XYChart.Data<Double, Double> datapoint = new XYChart.Data<>(xVal, yVal);
+
+        Platform.runLater(() -> {
+            Node datapointUI = datapoint.getNode();
+            if (datapointUI != null) {
+                Tooltip.install(datapointUI, new Tooltip(xVal + ", " + yVal));
+            }
+        });
+        currentSeries.getData().add(datapoint);
     }
 }
