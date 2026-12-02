@@ -36,7 +36,14 @@ public class GraphTab extends Tab {
         NumberAxis yAxis = new NumberAxis();
         yAxis.setLabel(yUnit.toString());
 
-        scatterChart = new ScatterChart(xAxis, yAxis);
+        scatterChart = new StylizedScatterChart<Double, Double>(xAxis, yAxis);
+        scatterChart.setTitle(graphTitle);
+
+        BorderPane formatter = new BorderPane();
+        formatter.setCenter(scatterChart);
+        this.setContent(formatter);
+
+        this.addNewSeries();
     }
 
     public void setPrint(DataPacket dataPacket) {
