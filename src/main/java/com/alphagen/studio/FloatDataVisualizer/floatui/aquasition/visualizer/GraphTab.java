@@ -14,7 +14,8 @@ import java.util.function.BiConsumer;
 public class GraphTab extends Tab {
     private static final Logger logger = LogManager.getLogger(GraphTab.class);
     private final ScatterChart<Double, Double> scatterChart;
-    @Setter private Consumer<DataPacket> consumer;
+    //    @Setter
+    private final BiConsumer<GraphTab, DataPacket> consumer;
 
     public GraphTab(SensorUnit xUnit, SensorUnit yUnit) {
 
