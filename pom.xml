@@ -146,7 +146,7 @@
                             <linuxShortcut>true</linuxShortcut>
                             <linuxMenuGroup>Utility</linuxMenuGroup>
                             <!--                            <linuxAppRelease>alpha</linuxAppRelease>-->
-                            <linuxPackageName>FloatDataVisuaizer</linuxPackageName>
+                            <linuxPackageName>floatdatavisualizer</linuxPackageName>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -173,7 +173,7 @@
                             <linuxShortcut>true</linuxShortcut>
                             <linuxMenuGroup>Utility</linuxMenuGroup>
                             <!--                            <linuxAppRelease>alpha</linuxAppRelease>-->
-                            <linuxPackageName>FloatDataVisuaizer</linuxPackageName>
+                            <linuxPackageName>floatdatavisualizer</linuxPackageName>
                         </configuration>
                     </plugin>
                 </plugins>
