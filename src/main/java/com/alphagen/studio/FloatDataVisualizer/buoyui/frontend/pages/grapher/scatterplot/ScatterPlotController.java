@@ -137,12 +137,12 @@ public class ScatterPlotController {
         scatterPlot.setPrefSize(1105.0, 475.0);
     }
 
-    public void setAxes(SensorUnit time, SensorUnit sensorUnit) {
+    public void setAxes(SensorUnit xSensorUnit, SensorUnit ySensorUnit) {
         NumberAxis xAxis = (NumberAxis) scatterPlot.getXAxis();
-        xAxis.setLabel(time.name() + " (" + time.unit() + ")");
+        xAxis.setLabel(xSensorUnit.name() + " (" + xSensorUnit.unit() + ")");
 
         NumberAxis yAxis = (NumberAxis) scatterPlot.getYAxis();
-        yAxis.setLabel(sensorUnit.name() + " (" + sensorUnit.unit() + ")");
+        yAxis.setLabel(ySensorUnit.name() + " (" + ySensorUnit.unit() + ")");
     }
 
     public void addData(int packetNum, double time, double measure, int measureIndex) {

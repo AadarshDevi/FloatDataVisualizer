@@ -16,6 +16,7 @@ import com.alphagen.studio.FloatDataVisualizer.core.data.SensorUnit;
 import com.alphagen.studio.FloatDataVisualizer.core.processor.SerialConnection;
 import com.alphagen.studio.FloatDataVisualizer.core.system.threader.ConnectionManager;
 import com.alphagen.studio.FloatDataVisualizer.core.system.threader.RunnableManager;
+import com.alphagen.studio.FloatDataVisualizer.floatui.aquasition.visualizer.GraphTab;
 import javafx.application.Platform;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -24,14 +25,15 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.TilePane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import lombok.Setter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -40,6 +42,7 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
@@ -185,6 +188,42 @@ public class GrapherController {
             }
         });
         readerRunnableManager = new ConnectionManager(serialConnection);
+
+        Button button = new Button("+");
+        button.setBackground(new Background(new BackgroundFill(Paint.valueOf("#151b2d00"), new CornerRadii(5), Insets.EMPTY)));
+        button.setTextFill(Color.WHITE);
+        button.setOnAction(_ -> {
+            Stage stage = new Stage();
+            stage.initStyle(StageStyle.TRANSPARENT);
+            ComboBox<String> xAxis = new ComboBox<>();
+            Arrays.stream(connectionConfig.sensors().toArray()).forEach(item -> xAxis.getItems().add(item.toString()));
+            ComboBox<String> yAxis = new ComboBox<>();
+            Arrays.stream(connectionConfig.sensors().toArray()).forEach(item -> yAxis.getItems().add(item.toString()));
+            BorderPane borderPane = new BorderPane();
+            borderPane.setLeft(xAxis);
+            borderPane.setRight(yAxis);
+            Button closeButton = new Button("Add");
+            borderPane.setBottom(closeButton);
+            Scene scene = new Scene(borderPane);
+            closeButton.setOnAction(_ -> {
+                int xVal = xAxis.getSelectionModel().getSelectedIndex();
+                int yVal = yAxis.getSelectionModel().getSelectedIndex();
+                if (xVal != -1 && yVal != -1) {
+                    stage.close();
+                }
+            });
+            stage.setScene(scene);
+            stage.show();
+
+            GraphTab tab = new GraphTab(new SensorUnit("Depth", "m"), new SensorUnit("Pressure", "kPa"), (thisTab, data) -> {
+                System.out.println("Added Data");
+            });
+            graphPane.getTabs().add(tab);
+
+        });
+        Tab buttonTab = new Tab();
+        buttonTab.setGraphic(button);
+        graphPane.getTabs().add(buttonTab);
 
         dpp = new DataPointProcessor();
         logger.info("Grapher: SP & DPP > Ready");
@@ -347,11 +386,13 @@ public class GrapherController {
             for (DataPoint dp : list) {
                 double[] measurements = dp.measurements();
 
+                //noinspection UnnecessaryCallToStringValueOf
                 bufferedWriter.write(Double.toString(dp.time()));
                 bufferedWriter.write(",");
 
                 for (int i = 0; i < measurements.length; i++) {
                     double measurement = measurements[i];
+                    //noinspection UnnecessaryCallToStringValueOf
                     bufferedWriter.write(Double.toString(measurement));
                     if (i != measurements.length - 1) {
                         bufferedWriter.write(",");
