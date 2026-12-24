@@ -1,0 +1,29 @@
+name: Build MSI
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6.0.0
+
+      - uses: actions/setup-java@v6.0.0
+        with:
+          distribution: oracle-openjdk
+          java-version: '25'
+          cache: maven
+
+      - name: Add Wix Toolkit
+        shell: pwsh
+        run: Join-Path $env:WIX "bin" | Out-File $env:GITHUB_PATH -Append
+
+      - name: Builder Installer
+        run: mvn -B clean package jpackage:jpackage -Dmsi
+
+      - uses: actions/upload-artifact@v6.0.0
+        with:
+          name: 'FloatDataVisualizer'
+          path: target/dest/*.msi
+          if-no-files-found: error
