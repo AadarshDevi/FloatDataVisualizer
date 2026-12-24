@@ -1,5 +1,8 @@
 package com.alphagen.studio.FloatDataVisualizer.core.system;
 
+import com.alphagen.studio.FloatDataVisualizer.core.data.OperatingSystem;
+import com.alphagen.studio.FloatDataVisualizer.core.data.SystemTheme;
+import com.alphagen.studio.FloatDataVisualizer.core.data.Version;
 import com.jthemedetecor.OsThemeDetector;
 import lombok.Getter;
 import lombok.Setter;
@@ -8,10 +11,9 @@ import org.apache.logging.log4j.Logger;
 
 public class UserSystem {
     private static final Logger LOGGER = LogManager.getLogger(UserSystem.class);
-    @Getter
-    private final FileSystem fileSystem;
-    @Getter
-    private final OperatingSystem os;
+    private static UserSystem userSystem;
+    @Getter private final FileSystem fileSystem;
+    @Getter private final OperatingSystem os;
     @Getter
     @Setter
     private SystemTheme theme;
@@ -19,7 +21,12 @@ public class UserSystem {
     public UserSystem() {
         this.os = detectOS();
         fileSystem = new FileSystem(os);
-        this.theme = detectTheme();
+        this.theme = detectTheme(SystemTheme.DARK); // fixme: need to read from settings file
+    }
+
+    public static UserSystem getInstance() {
+        if (userSystem == null) userSystem = new UserSystem();
+        return userSystem;
     }
 
     public OperatingSystem detectOS() {
@@ -37,9 +44,9 @@ public class UserSystem {
         return os;
     }
 
-    public SystemTheme detectTheme() {
+    public SystemTheme detectTheme(SystemTheme userTheme) {
         OsThemeDetector detector = OsThemeDetector.getDetector();
-        SystemTheme theme = SystemTheme.OTHER;
+        SystemTheme theme = SystemTheme.SYSTEM;
 
         boolean isDarkTheme = detector.isDark();
 
@@ -53,22 +60,10 @@ public class UserSystem {
         return theme;
     }
 
-    public enum OperatingSystem {
-        WINDOWS,
-        MACOS,
-        LINUX,
-        OTHER
-    }
-
-    enum SystemTheme {
-        LIGHT,
-        DARK,
-        OTHER
-    }
-
     record SystemFile(
             OperatingSystem os,
-            SystemTheme theme
+            SystemTheme theme,
+            Version appVersion
     ) {
     }
 

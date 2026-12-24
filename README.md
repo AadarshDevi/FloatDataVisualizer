@@ -1,9 +1,11 @@
+<!--suppress GrazieStyle -->
+
 # Float Data Visualizer 2.0.0
 
 The Float Data Visualizer is a Data Acquisition Application that gets data from your team's
 profiling float and displays the data using scatter plots and a table.
 
-> [!NOTE] 
+> [!NOTE]
 > There is a plan to rework the entire app to make it better for development.
 
 ## Getting Started
@@ -99,8 +101,7 @@ etc. Now that we are in the connections page, let's create a connection to the f
 
 ### Connection: Creation
 
-To create a connection click the **_button that says create_**. It should open a window titled
-**_New Connection_**
+To create a connection click the **_button that says create_**. It should open a window titled **_New Connection_**
 
 ![img_3.png](Documentation/BuoyUI/readme_imgs/img_3.png)
 
@@ -303,27 +304,27 @@ For users who want the **_terminal with the app_**, the can download [Console Bu
 
 | Status | Build In Progress | Will Not Build | Future Builds | Build Available | Maybe Have Build |
 |--------|-------------------|----------------|---------------|-----------------|------------------|
-| Icon   | ⏳                 | ❌              | ⏭️            | ✅               | ⭯                |
+| Icon   | ⏳                | ❌             | ⏭️             | ✅              | ⭯                |
 
 ### Download Links
 
-The actual (base) app is actively being worked on. Then Win11, Linux will be released and later on MacOS.
+The actual (base) app is actively being worked on. Then Win11, Linux will be released and later on macOS.
 
 | Status |            Platform            | Architecture | Executable Type | App Type | Download Link |
 |:------:|:------------------------------:|:------------:|:---------------:|:--------:|:-------------:|
-|  ⏭️️   |            Windows             |    x86_64    |      .msi       |   App    |               |
-|  ⏭️️   |            Windows             |    x86_64    |      .exe       |   App    |               |
+|   ⏭️️    |            Windows             |    x86_64    |      .msi       |   App    |               |
+|   ⏭️️    |            Windows             |    x86_64    |      .exe       |   App    |               |
 | **⭯**  |            Windows             |     ARM      |      .msi       |   App    |               |
 | **⭯**  |            Windows             |     ARM      |      .exe       |   App    |               |
-|  ⏭️️   |             MacOS              |    x86_64    |      .dmg       |   App    |               |
-|  ⏭️️   |             MacOS              |    x86_64    |      .pkg       |   App    |               |
+|   ⏭️️    |             MacOS              |    x86_64    |      .dmg       |   App    |               |
+|   ⏭️️    |             MacOS              |    x86_64    |      .pkg       |   App    |               |
 | **⭯**  |             MacOS              |     ARM      |      .dmg       |   App    |               |
 | **⭯**  |             MacOS              |     ARM      |      .pkg       |   App    |               |
 | **⭯**  |             Linux              |    x86_64    |    .AppImage    |   App    |               |
 | **⭯**  |             Linux              |     ARM      |    .AppImage    |   App    |               |
-|  ⏭️️   |   Debian, Ubuntu, Linux Mint   |    x86_64    |      .deb       |   App    |               |
+|   ⏭️️    |   Debian, Ubuntu, Linux Mint   |    x86_64    |      .deb       |   App    |               |
 | **⭯**  |   Debian, Ubuntu, Linux Mint   |     ARM      |      .deb       |   App    |               |
-|  ⏭️️   | Fedora, RHEL, CentOS, openSUSE |    x86_64    |      .rpm       |   App    |               |
+|   ⏭️️    | Fedora, RHEL, CentOS, openSUSE |    x86_64    |      .rpm       |   App    |               |
 | **⭯**  | Fedora, RHEL, CentOS, openSUSE |     ARM      |      .rpm       |   App    |               |
 
 ### Executable Creation Platform
@@ -337,8 +338,8 @@ The actual (base) app is actively being worked on. Then Win11, Linux will be rel
 
 | Status |            Platform            | Architecture | Executable Type |    App Type    | Download Link |
 |:------:|:------------------------------:|:------------:|:---------------:|:--------------:|:-------------:|
-|  ⏭️️   |            Windows             |    x86_64    |      .msi       | ConsoleBundled |               |
-|  ⏭️️   |            Windows             |    x86_64    |      .exe       | ConsoleBundled |               |
+|   ⏭️️    |            Windows             |    x86_64    |      .msi       | ConsoleBundled |               |
+|   ⏭️️    |            Windows             |    x86_64    |      .exe       | ConsoleBundled |               |
 | **⭯**  |            Windows             |     ARM      |      .msi       | ConsoleBundled |               |
 | **⭯**  |            Windows             |     ARM      |      .exe       | ConsoleBundled |               |
 | **⭯**  |             Linux              |    x86_64    |    .AppImage    | ConsoleBundled |               |
@@ -536,7 +537,7 @@ A basic Markdown file reader. Takes in a **.md file** and **a vbox**. It must ha
 
 # Before Creating Executable
 
-1. Make sure either Win11, MacOS or Linux is ready and the rest commented
+1. Make sure either Win11, macOS or Linux is ready and the rest commented
 2. change the project version in pom to correct version
 3. change project version in AppData.java
 4. new command:
