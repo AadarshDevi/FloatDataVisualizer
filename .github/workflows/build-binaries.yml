@@ -17,8 +17,8 @@ jobs:
       matrix:
         include:
           - { name: win-x64-msi,      os: windows-latest,     type: msi,  dist: oracle-openjdk,   pkg: jdk    }
-          - { name: win-x64-exe,      os: windows-latest,     type: msi,  dist: oracle-openjdk,   pkg: jdk    }
-          - { name: win-arm64-msi,    os: windows-11-arm,     type: exe,  dist: liberica,         pkg: jdk+fx }
+          - { name: win-x64-exe,      os: windows-latest,     type: exe,  dist: oracle-openjdk,   pkg: jdk    }
+          - { name: win-arm64-msi,    os: windows-11-arm,     type: msi,  dist: liberica,         pkg: jdk+fx }
           - { name: win-arm64-exe,    os: windows-11-arm,     type: exe,  dist: liberica,         pkg: jdk+fx }
           - { name: mac-x64-dmg,      os: macos-15-intel,     type: dmg,  dist: oracle-openjdk,   pkg: jdk    }
           - { name: mac-arm64-dmg,    os: macos-15,           type: dmg,  dist: oracle-openjdk,   pkg: jdk    }
