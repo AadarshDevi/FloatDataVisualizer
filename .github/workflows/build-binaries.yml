@@ -39,7 +39,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y rpm
 
       - name: Build installer
-        run: mvn -B clean package jpackage:jpackage "-D${{ matrix.type }}"
+        run: mvn -B clean package"
 
       - uses: actions/upload-artifact@v6
         with:
