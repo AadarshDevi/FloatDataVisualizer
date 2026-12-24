@@ -5,5 +5,10 @@ Set Release Version
 
 Set Pom Project Version
 
+```
 mvn clean package
+```
+
+```
 mvn clean build
+```
