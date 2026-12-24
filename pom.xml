@@ -431,7 +431,7 @@
             <plugin>
                 <groupId>org.panteleyev</groupId>
                 <artifactId>jpackage-maven-plugin</artifactId>
-                <version>1.6.5</version>
+                <version>1.8.0</version>
                 <configuration>
                     <name>FloatDataVisualizer</name>
                     <appVersion>${project.version}</appVersion>
@@ -447,6 +447,7 @@
                     <mainClass>com.alphagen.studio.FloatDataVisualizer.Launcher</mainClass>
                     <!--suppress UnresolvedMavenProperty -->
                     <type>${installer.type}</type>
+                    <!--suppress UnresolvedMavenProperty -->
                     <icon>${project.build.directory}/classes/${installer.icon}</icon>
                     <javaOptions>
                         <option>--enable-native-access=javafx.graphics</option>
