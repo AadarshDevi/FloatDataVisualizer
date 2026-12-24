@@ -16,16 +16,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: win-x64-msi,      os: windows-latest,     type: msi,  dist: oracle-openjdk,   pkg: jdk    }
-          - { name: win-x64-exe,      os: windows-latest,     type: exe,  dist: oracle-openjdk,   pkg: jdk    }
-          - { name: win-arm64-msi,    os: windows-11-arm,     type: msi,  dist: liberica,         pkg: jdk+fx }
-          - { name: win-arm64-exe,    os: windows-11-arm,     type: exe,  dist: liberica,         pkg: jdk+fx }
-          - { name: mac-x64-dmg,      os: macos-15-intel,     type: dmg,  dist: oracle-openjdk,   pkg: jdk    }
-          - { name: mac-arm64-dmg,    os: macos-15,           type: dmg,  dist: oracle-openjdk,   pkg: jdk    }
-          - { name: linux-x64-deb,    os: ubuntu-latest,      type: deb,  dist: oracle-openjdk,   pkg: jdk    }
-          - { name: linux-x64-rpm,    os: ubuntu-latest,      type: rpm,  dist: oracle-openjdk,   pkg: jdk    }
-          - { name: linux-arm64-deb,  os: ubuntu-24.04-arm,   type: deb,  dist: oracle-openjdk,   pkg: jdk    }
-          - { name: linux-arm64-rpm,  os: ubuntu-24.04-arm,   type: rpm,  dist: oracle-openjdk,   pkg: jdk    }
+          - { name: win-x64-msi,      os: windows-latest,     platform: win,            type: msi,  dist: oracle-openjdk,   pkg: jdk    }
+          - { name: win-x64-exe,      os: windows-latest,     platform: win,            type: exe,  dist: oracle-openjdk,   pkg: jdk    }
+          - { name: win-arm64-msi,    os: windows-11-arm,     platform: win,            type: msi,  dist: liberica,         pkg: jdk+fx }
+          - { name: win-arm64-exe,    os: windows-11-arm,     platform: win,            type: exe,  dist: liberica,         pkg: jdk+fx }
+          - { name: mac-x64-dmg,      os: macos-15-intel,     platform: mac,            type: dmg,  dist: oracle-openjdk,   pkg: jdk    }
+          - { name: mac-arm64-dmg,    os: macos-15,           platform: mac-aarch64,    type: dmg,  dist: oracle-openjdk,   pkg: jdk    }
+          - { name: linux-x64-deb,    os: ubuntu-latest,      platform: linux,          type: deb,  dist: oracle-openjdk,   pkg: jdk    }
+          - { name: linux-x64-rpm,    os: ubuntu-latest,      platform: linux,          type: rpm,  dist: oracle-openjdk,   pkg: jdk    }
+          - { name: linux-arm64-deb,  os: ubuntu-24.04-arm,   platform: linux-aarch64,  type: deb,  dist: oracle-openjdk,   pkg: jdk    }
+          - { name: linux-arm64-rpm,  os: ubuntu-24.04-arm,   platform: linux-aarch64,  type: rpm,  dist: oracle-openjdk,   pkg: jdk    }
     steps:
       - uses: actions/checkout@v6.0.0
 
@@ -38,11 +38,21 @@ jobs:
       - if: matrix.type == 'rpm'
         run: sudo apt-get update && sudo apt-get install -y rpm
 
+      - if: runner.os == 'Windows' && runner.arch == 'X64'
+        run: Join-Path $env:WIX "bin" | Out-File $env:GITHUB_PATH -Append
+
+      - if: runner.os == 'Windows' && runner.arch == 'ARM64'
+        run: |
+          Invoke-WebRequest https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip -OutFile wix.zip
+          Expand-Archive wix.zip -DestinationPath "$env:RUNNER_TEMP\wix"
+          "$env:RUNNER_TEMP\wix" | Out-File $env:GITHUB_PATH -Append
+
       - name: Build installer
-        run: mvn -B clean package
+        run: mvn -B clean package -Djavafx.platform=${{ matrix.platform }} jpackage:jpackage -D${{ matrix.type }}
+        shell: bash
 
       - uses: actions/upload-artifact@v6
         with:
           name: ${{ matrix.name }}
-          path: dist/*
+          path: target/dest/*
           if-no-files-found: error
