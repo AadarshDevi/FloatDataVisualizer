@@ -443,7 +443,7 @@
                     <destination>${project.build.directory}/dest</destination>
                     <!--                    <module>com.alphagnfss.etr3/com.alphagnfss.etr3.Launcher</module>-->
                     <input>target/libs</input>
-                    <mainJar>${name}-${project.version}.jar</mainJar>
+                    <mainJar>${name}.jar</mainJar>
                     <mainClass>com.alphagen.studio.FloatDataVisualizer.Launcher</mainClass>
                     <!--suppress UnresolvedMavenProperty -->
                     <type>${installer.type}</type>
