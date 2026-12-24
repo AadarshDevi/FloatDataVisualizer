@@ -1,4 +1,4 @@
-name: Build MSI
+name: Building Binaries
 
 on:
   workflow_dispatch:
