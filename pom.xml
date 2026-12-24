@@ -43,7 +43,6 @@
                         <configuration>
                             <macPackageName>FloatDataVisuaizer</macPackageName>
                             <macSign>false</macSign>
-                            <destination/>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -68,7 +67,6 @@
                         <artifactId>jpackage-maven-plugin</artifactId>
                         <configuration>
                             <macPackageName>FloatDataVisuaizer</macPackageName>
-                            <destination/>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -97,7 +95,6 @@
                             <winPerUserInstall>true</winPerUserInstall>
                             <winDirChooser>true</winDirChooser>
                             <!--                            <winConsole>true</winConsole>-->
-                            <destination/>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -123,7 +120,6 @@
                         <configuration>
                             <winShortcut>true</winShortcut>
                             <winMenu>true</winMenu>
-                            <destination/>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -151,7 +147,6 @@
                             <linuxMenuGroup>Utility</linuxMenuGroup>
                             <!--                            <linuxAppRelease>alpha</linuxAppRelease>-->
                             <linuxPackageName>FloatDataVisuaizer</linuxPackageName>
-                            <destination/>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -179,7 +174,6 @@
                             <linuxMenuGroup>Utility</linuxMenuGroup>
                             <!--                            <linuxAppRelease>alpha</linuxAppRelease>-->
                             <linuxPackageName>FloatDataVisuaizer</linuxPackageName>
-                            <destination/>
                         </configuration>
                     </plugin>
                 </plugins>
