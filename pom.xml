@@ -42,7 +42,7 @@
                         <artifactId>jpackage-maven-plugin</artifactId>
                         <configuration>
                             <macPackageName>FloatDataVisuaizer</macPackageName>
-                            <macSign>true</macSign>
+                            <macSign>false</macSign>
                         </configuration>
                     </plugin>
                 </plugins>
