@@ -1,0 +1,48 @@
+name: Building Binaries
+
+on:
+  workflow_dispatch:
+
+env:
+  APP_NAME: FloatDataVisualizer
+  APP_VERSION: 3.0.4
+  MAIN_CLASS: com.alphagen.studio.FloatDataVisualizer.Launcher
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: win-x64-msi,      os: windows-latest,     type: msi,  dist: oracle-openjdk,   pkg: jdk    }
+          - { name: win-x64-exe,      os: windows-latest,     type: exe,  dist: oracle-openjdk,   pkg: jdk    }
+          - { name: win-arm64-msi,    os: windows-11-arm,     type: msi,  dist: liberica,         pkg: jdk+fx }
+          - { name: win-arm64-exe,    os: windows-11-arm,     type: exe,  dist: liberica,         pkg: jdk+fx }
+          - { name: mac-x64-dmg,      os: macos-15-intel,     type: dmg,  dist: oracle-openjdk,   pkg: jdk    }
+          - { name: mac-arm64-dmg,    os: macos-15,           type: dmg,  dist: oracle-openjdk,   pkg: jdk    }
+          - { name: linux-x64-deb,    os: ubuntu-latest,      type: deb,  dist: oracle-openjdk,   pkg: jdk    }
+          - { name: linux-x64-rpm,    os: ubuntu-latest,      type: rpm,  dist: oracle-openjdk,   pkg: jdk    }
+          - { name: linux-arm64-deb,  os: ubuntu-24.04-arm,   type: deb,  dist: oracle-openjdk,   pkg: jdk    }
+          - { name: linux-arm64-rpm,  os: ubuntu-24.04-arm,   type: rpm,  dist: oracle-openjdk,   pkg: jdk    }
+    steps:
+      - uses: actions/checkout@v6.0.0
+
+      - uses: actions/setup-java@v6.0.0
+        with:
+          distribution: ${{ matrix.dist }}
+          java-package: ${{ matrix.pkg }}
+          java-version: 25
+
+      - if: matrix.type == 'rpm'
+        run: sudo apt-get update && sudo apt-get install -y rpm
+
+      - name: Build installer
+        run: mvn -B clean package jpackage:jpackage "-D${{ matrix.type }}"
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error

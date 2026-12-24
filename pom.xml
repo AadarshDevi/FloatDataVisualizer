@@ -361,7 +361,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.13.0</version>
+                <version>3.14.1</version>
                 <configuration>
                     <source>25</source>
                     <target>25</target>
@@ -443,7 +443,7 @@
                     <destination>${project.build.directory}/dest</destination>
                     <!--                    <module>com.alphagnfss.etr3/com.alphagnfss.etr3.Launcher</module>-->
                     <input>target/libs</input>
-                    <mainJar>${name}-${project.version}.jar</mainJar>
+                    <mainJar>${name}.jar</mainJar>
                     <mainClass>com.alphagen.studio.FloatDataVisualizer.Launcher</mainClass>
                     <!--suppress UnresolvedMavenProperty -->
                     <type>${installer.type}</type>
