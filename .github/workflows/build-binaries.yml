@@ -3,6 +3,11 @@ name: Build MSI
 on:
   workflow_dispatch:
 
+env:
+  APP_NAME: FloatDataVisualizer
+  APP_VERSION: 3.0.4
+  MAIN_CLASS: com.alphagen.studio.FloatDataVisualizer.Launcher
+
 jobs:
   build:
     runs-on: windows-latest
