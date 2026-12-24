@@ -43,6 +43,7 @@
                         <configuration>
                             <macPackageName>FloatDataVisuaizer</macPackageName>
                             <macSign>false</macSign>
+                            <destination/>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -67,6 +68,7 @@
                         <artifactId>jpackage-maven-plugin</artifactId>
                         <configuration>
                             <macPackageName>FloatDataVisuaizer</macPackageName>
+                            <destination/>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -95,6 +97,7 @@
                             <winPerUserInstall>true</winPerUserInstall>
                             <winDirChooser>true</winDirChooser>
                             <!--                            <winConsole>true</winConsole>-->
+                            <destination/>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -120,6 +123,7 @@
                         <configuration>
                             <winShortcut>true</winShortcut>
                             <winMenu>true</winMenu>
+                            <destination/>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -147,6 +151,7 @@
                             <linuxMenuGroup>Utility</linuxMenuGroup>
                             <!--                            <linuxAppRelease>alpha</linuxAppRelease>-->
                             <linuxPackageName>FloatDataVisuaizer</linuxPackageName>
+                            <destination/>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -174,6 +179,7 @@
                             <linuxMenuGroup>Utility</linuxMenuGroup>
                             <!--                            <linuxAppRelease>alpha</linuxAppRelease>-->
                             <linuxPackageName>FloatDataVisuaizer</linuxPackageName>
+                            <destination/>
                         </configuration>
                     </plugin>
                 </plugins>
@@ -443,7 +449,7 @@
                     <destination>${project.build.directory}/dest</destination>
                     <!--                    <module>com.alphagnfss.etr3/com.alphagnfss.etr3.Launcher</module>-->
                     <input>target/libs</input>
-                    <mainJar>${name}.jar</mainJar>
+                    <mainJar>${name}-${version}.jar</mainJar>
                     <mainClass>com.alphagen.studio.FloatDataVisualizer.Launcher</mainClass>
                     <!--suppress UnresolvedMavenProperty -->
                     <type>${installer.type}</type>
