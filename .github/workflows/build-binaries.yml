@@ -25,7 +25,7 @@ jobs:
           - { name: linux-x64-deb,    os: ubuntu-latest,      type: deb,  dist: oracle-openjdk,   pkg: jdk    }
           - { name: linux-x64-rpm,    os: ubuntu-latest,      type: rpm,  dist: oracle-openjdk,   pkg: jdk    }
           - { name: linux-arm64-deb,  os: ubuntu-24.04-arm,   type: deb,  dist: oracle-openjdk,   pkg: jdk    }
-          - { name: linux-arm64-rpm,  os: ubuntu-24.04-arm,   type: deb,  dist: oracle-openjdk,   pkg: jdk    }
+          - { name: linux-arm64-rpm,  os: ubuntu-24.04-arm,   type: rpm,  dist: oracle-openjdk,   pkg: jdk    }
 #    runs-on: windows-latest
 #    steps:
 #      - uses: actions/checkout@v6.0.0
