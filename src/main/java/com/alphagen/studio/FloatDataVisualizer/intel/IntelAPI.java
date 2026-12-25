@@ -2,6 +2,8 @@ package com.alphagen.studio.FloatDataVisualizer.intel;
 
 import lombok.Getter;
 
+import java.nio.file.Path;
+
 public class IntelAPI {
     private static IntelAPI instance;
     @Getter
@@ -16,5 +18,9 @@ public class IntelAPI {
 
     public static IntelAPI getInstance() {
         return instance = (instance == null) ? new IntelAPI() : instance;
+    }
+
+    public Path getLogFolder() {
+        return FILE_SYSTEM.getAPP_LOG_FOLDER();
     }
 }
