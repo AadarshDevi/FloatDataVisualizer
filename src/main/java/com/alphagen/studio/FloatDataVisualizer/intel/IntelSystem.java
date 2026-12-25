@@ -18,7 +18,7 @@ public class IntelSystem {
         else return OperatingSystem.OTHER;
     }
 
-    enum OperatingSystem {
+    public enum OperatingSystem {
         WINDOWS, MACOS, LINUX, OTHER
     }
 }
