@@ -11,7 +11,12 @@ public class Launcher {
     static void main(String[] args) {
         IntelAPI intelAPI = IntelAPI.getInstance();
         System.setProperty("app.log.dir", intelAPI.getLogFolder().toString());
-        LOGGER.info("Starting FloatDataVisualizer");
+
+        final Logger LOGGER = LogManager.getLogger(Launcher.class);
+        LOGGER.info("Starting FloatDataVisualizer...");
+        LOGGER.info("Log Folder: {}", intelAPI.getLogFolder().toString());
+        LOGGER.info("Data Folder: {}", intelAPI.getDataFolder().toString());
+        LOGGER.info("Settings Folder: {}", intelAPI.getSettingsFolder().toString());
         Application.launch(BuoyUI.class, args);
 //        Application.launch(Main.class, args);
     }
