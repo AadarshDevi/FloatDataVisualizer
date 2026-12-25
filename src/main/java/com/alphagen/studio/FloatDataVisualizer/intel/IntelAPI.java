@@ -1,8 +1,12 @@
 package com.alphagen.studio.FloatDataVisualizer.intel;
 
+import lombok.Getter;
+
 public class IntelAPI {
     private static IntelAPI instance;
+    @Getter
     private final FileSystem2 FILE_SYSTEM;
+    @Getter
     private final IntelSystem INTEL_SYSTEM;
 
     public IntelAPI() {
