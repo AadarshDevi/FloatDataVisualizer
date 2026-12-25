@@ -9,6 +9,8 @@ public class Launcher {
     private static final Logger LOGGER = LogManager.getLogger(Launcher.class);
 
     static void main(String[] args) {
+        IntelAPI intelAPI = IntelAPI.getInstance();
+        System.setProperty("app.log.dir", intelAPI.getLogFolder().toString());
         LOGGER.info("Starting FloatDataVisualizer");
         Application.launch(BuoyUI.class, args);
 //        Application.launch(Main.class, args);
