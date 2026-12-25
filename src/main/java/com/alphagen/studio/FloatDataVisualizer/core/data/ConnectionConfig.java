@@ -3,6 +3,7 @@ package com.alphagen.studio.FloatDataVisualizer.core.data;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.FloatConfig;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.MeasurementConfig;
 import com.alphagen.studio.FloatDataVisualizer.core.system.UserSystem;
+import com.alphagen.studio.FloatDataVisualizer.intel.Version;
 import lombok.Builder;
 import lombok.Singular;
 import org.apache.logging.log4j.LogManager;

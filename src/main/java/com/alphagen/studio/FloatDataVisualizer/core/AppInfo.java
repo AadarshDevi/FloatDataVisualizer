@@ -1,7 +1,7 @@
 package com.alphagen.studio.FloatDataVisualizer.core;
 
 
-import com.alphagen.studio.FloatDataVisualizer.core.data.Version;
+import com.alphagen.studio.FloatDataVisualizer.intel.Version;
 
 public class AppInfo {
     public static final String appName = "FloatDataVisualizer";
