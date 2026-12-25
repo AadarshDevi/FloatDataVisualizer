@@ -23,4 +23,12 @@ public class IntelAPI {
     public Path getLogFolder() {
         return FILE_SYSTEM.getAPP_LOG_FOLDER();
     }
+
+    public Path getDataFolder() {
+        return FILE_SYSTEM.getAPP_DATA_FOLDER();
+    }
+
+    public Path getSettingsFolder() {
+        return FILE_SYSTEM.getAPP_SETTINGS_FOLDER();
+    }
 }
