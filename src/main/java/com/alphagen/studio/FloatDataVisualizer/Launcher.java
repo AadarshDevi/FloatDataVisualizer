@@ -3,6 +3,8 @@ package com.alphagen.studio.FloatDataVisualizer;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.BuoyUI;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import javafx.application.Application;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class Launcher {
 //
