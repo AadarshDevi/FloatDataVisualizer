@@ -10,7 +10,9 @@
     <packaging>jar</packaging>
 
     <name>FloatDataVisualizer</name>
-    <!--    -->
+    <description>
+        FloatData Visualizer is an app used to receive and display FloatData from a MATE Float.
+    </description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
