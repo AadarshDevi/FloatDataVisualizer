@@ -5,8 +5,8 @@ import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import javafx.application.Application;
 
 public class Launcher {
-
-    private static final Logger LOGGER = LogManager.getLogger(Launcher.class);
+//
+//    private static final Logger LOGGER = LogManager.getLogger(Launcher.class);
 
     static void main(String[] args) {
         IntelAPI intelAPI = IntelAPI.getInstance();
