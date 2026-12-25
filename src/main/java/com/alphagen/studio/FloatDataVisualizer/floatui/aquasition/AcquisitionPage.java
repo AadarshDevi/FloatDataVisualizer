@@ -3,7 +3,7 @@ package com.alphagen.studio.FloatDataVisualizer.floatui.aquasition;
 
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionConfig;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.Connections;
-import com.alphagen.studio.FloatDataVisualizer.core.AppInfo;
+import com.alphagen.studio.FloatDataVisualizer.intel.AppData;
 import com.alphagen.studio.FloatDataVisualizer.floatui.FontManager;
 import com.alphagen.studio.FloatDataVisualizer.floatui.alerts.AlertBox;
 import com.alphagen.studio.FloatDataVisualizer.floatui.component.SVG;
@@ -45,7 +45,7 @@ public class AcquisitionPage extends BorderPane {
         appTitleLabel.setFont(FontManager.getFont(FontManager.Library.CASCADIA_MON_MEDIUM, 40));
         appTitleLabel.setMaxWidth(Double.MAX_VALUE);
 
-        Label appVersionLabel = new Label("v" + AppInfo.appVersion);
+        Label appVersionLabel = new Label("v" + AppData.appVersion);
         appVersionLabel.setFont(FontManager.getFont(FontManager.Library.CASCADIA_MON_MEDIUM, 20));
         appVersionLabel.setMaxWidth(Double.MAX_VALUE);
         appVersionLabel.setPadding(new Insets(0, 0, 6, 0));
