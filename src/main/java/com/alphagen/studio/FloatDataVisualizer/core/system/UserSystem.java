@@ -2,7 +2,8 @@ package com.alphagen.studio.FloatDataVisualizer.core.system;
 
 import com.alphagen.studio.FloatDataVisualizer.core.data.OperatingSystem;
 import com.alphagen.studio.FloatDataVisualizer.core.data.SystemTheme;
-import com.alphagen.studio.FloatDataVisualizer.core.data.Version;
+import com.alphagen.studio.FloatDataVisualizer.intel.FileSystem;
+import com.alphagen.studio.FloatDataVisualizer.intel.Version;
 import com.jthemedetecor.OsThemeDetector;
 import lombok.Getter;
 import lombok.Setter;

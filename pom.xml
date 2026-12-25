@@ -10,7 +10,9 @@
     <packaging>jar</packaging>
 
     <name>FloatDataVisualizer</name>
-    <!--    -->
+    <description>
+        FloatData Visualizer is an app used to receive and display FloatData from a MATE Float.
+    </description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -443,7 +445,7 @@
                     <destination>${project.build.directory}/dest</destination>
                     <!--                    <module>com.alphagnfss.etr3/com.alphagnfss.etr3.Launcher</module>-->
                     <input>target/libs</input>
-                    <mainJar>${name}-${version}.jar</mainJar>
+                    <mainJar>${project.name}-${project.version}.jar</mainJar>
                     <mainClass>com.alphagen.studio.FloatDataVisualizer.Launcher</mainClass>
                     <!--suppress UnresolvedMavenProperty -->
                     <type>${installer.type}</type>
