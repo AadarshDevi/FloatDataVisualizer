@@ -5,6 +5,7 @@ import com.alphagen.studio.FloatDataVisualizer.comms.Response;
 import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 public class ConnectionConfigManager extends FileManager {
     public static final String FLOAT_CONNECTION_FILE_EXTENSION = ".float.connection";
