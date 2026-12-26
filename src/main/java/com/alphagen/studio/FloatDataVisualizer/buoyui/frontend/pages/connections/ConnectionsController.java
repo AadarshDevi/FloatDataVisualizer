@@ -45,8 +45,6 @@ import java.util.Optional;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-//import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.constants.FolderConstants;
-
 public class ConnectionsController {
 
     private static final Logger LOGGER = LogManager.getLogger(ConnectionsController.class);
