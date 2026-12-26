@@ -1,6 +1,5 @@
 package com.alphagen.studio.FloatDataVisualizer;
 
-import com.alphagen.studio.FloatDataVisualizer.buoyui.BuoyUI;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import javafx.application.Application;
 import org.apache.logging.log4j.LogManager;
@@ -17,8 +16,7 @@ public class Launcher {
         LOGGER.info("Log Folder: {}", intelAPI.getLogFolder().toString());
         LOGGER.info("Data Folder: {}", intelAPI.getDataFolder().toString());
         LOGGER.info("Settings Folder: {}", intelAPI.getSettingsFolder().toString());
-        Application.launch(BuoyUI.class, args);
-//        Application.launch(Main.class, args);
+        Application.launch(Main.class, args);
     }
 
 }
