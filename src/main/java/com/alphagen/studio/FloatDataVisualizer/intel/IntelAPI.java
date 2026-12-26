@@ -45,7 +45,7 @@ public class IntelAPI {
         return FILE_SYSTEM.getSettingsFile();
     }
 
-    public void generateSystemFolders() throws IOException {
-        FILE_SYSTEM.generateSystemFolders();
+    public Response generateSystemFolders() {
+        return FILE_SYSTEM.generateSystemFolders();
     }
 }
