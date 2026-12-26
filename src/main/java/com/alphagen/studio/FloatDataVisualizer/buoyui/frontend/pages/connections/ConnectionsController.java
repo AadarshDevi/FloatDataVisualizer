@@ -78,7 +78,8 @@ public class ConnectionsController {
     @Setter
     @Getter
     private FloatConfig currentFloatConfig;
-    @FXML private BorderPane root;
+    @FXML
+    private BorderPane root;
 
     @FXML
     public void initialize() {
