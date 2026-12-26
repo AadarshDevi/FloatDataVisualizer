@@ -40,8 +40,8 @@ public class ConnectionConfigManager extends FileManager {
         return Response.builder().processCode(ProcessCode.SUCCESS).build();
     }
 
-    public Response deleteAll(Path connectionPath) {
-        return FileManager.deleteAllFiles(connectionPath, FLOAT_CONNECTION_FILE_EXTENSION);
+    public Response deleteAll() {
+        return FileManager.deleteAllFiles(connectionsFolderPath, FLOAT_CONNECTION_FILE_EXTENSION);
     }
 
     // todo: get al connections
