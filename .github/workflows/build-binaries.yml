@@ -49,9 +49,6 @@ jobs:
           Expand-Archive wix.zip -DestinationPath "$env:RUNNER_TEMP\wix"
           "$env:RUNNER_TEMP\wix" | Out-File $env:GITHUB_PATH -Append
 
-      - run: mvn -B dependency:list -DincludeGroupIds=org.openjfx
-        shell: bash
-
       - name: Build installer
         run: mvn -B clean package jpackage:jpackage -D${{ matrix.type }} -Djavafx.platform=${{ matrix.platform }}
         shell: bash
