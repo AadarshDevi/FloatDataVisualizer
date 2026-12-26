@@ -44,8 +44,8 @@ public class ConnectionConfigManager extends FileManager {
         return FileManager.deleteAllFiles(connectionsFolderPath, FLOAT_CONNECTION_FILE_EXTENSION);
     }
 
-    // todo: get al connections
-    public ArrayList<ConnectionConfig> getConnections(Path connectionPath) {
+    // todo: get all connections
+    public ArrayList<ConnectionConfig> getConnections() {
         return null;
     }
 }
