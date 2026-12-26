@@ -21,14 +21,16 @@ import java.util.ArrayList;
 
 public class StageManager {
 
-	private static final Logger LOGGER = LogManager.getLogger(StageManager.class);
-	@Getter
-	private static Stage mainStage;
-	@Getter
-	@Setter
-	private static Stage connectionCreatorStage;
-	@Getter private static Scene connectionsScene;
-	@Getter private static Scene graphingScene;
+    private static final Logger LOGGER = LogManager.getLogger(StageManager.class);
+    @Getter
+    private static Stage mainStage;
+    @Getter
+    @Setter
+    private static Stage connectionCreatorStage;
+    @Getter
+    private static Scene connectionsScene;
+    @Getter
+    private static Scene graphingScene;
 
 	public static void setMainStage(Stage stage) {
 		mainStage = stage;
