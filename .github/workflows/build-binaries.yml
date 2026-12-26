@@ -35,6 +35,8 @@ jobs:
           java-package: ${{ matrix.pkg }}
           java-version: 25
 
+      - run: mvn -version
+
       - if: matrix.type == 'rpm'
         run: sudo apt-get update && sudo apt-get install -y rpm
 
@@ -48,7 +50,7 @@ jobs:
           "$env:RUNNER_TEMP\wix" | Out-File $env:GITHUB_PATH -Append
 
       - name: Build installer
-        run: mvn -B clean package jpackage:jpackage -D${{ matrix.type }}
+        run: mvn -B clean package jpackage:jpackage -D${{ matrix.type }} -Djavafx.platform=${{ matrix.platform }}
         shell: bash
 
       - uses: actions/upload-artifact@v6
