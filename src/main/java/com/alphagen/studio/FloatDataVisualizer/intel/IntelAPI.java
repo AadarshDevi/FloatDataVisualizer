@@ -41,7 +41,7 @@ public class IntelAPI {
     }
 
     public Path getConnectionsFolder() {
-        return FILE_SYSTEM.getDataFolder("connections");
+        return FILE_SYSTEM.getDataFolder(FILE_SYSTEM.getAPP_CONNECTION_CONFIG_DATA_FOLDER());
     }
 
     public void setLoggers() {
