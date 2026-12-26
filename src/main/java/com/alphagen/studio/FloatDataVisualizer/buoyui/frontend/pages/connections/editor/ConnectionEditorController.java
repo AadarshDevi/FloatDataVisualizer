@@ -1,6 +1,5 @@
 package com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.connections.editor;
 
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.PlatformDetector;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.constants.FolderConstants;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionConfig;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionType;
@@ -437,8 +436,8 @@ public class ConnectionEditorController {
     @FXML
     public void autoFill() {
 
-        switch (PlatformDetector.getOSPLATFORM()) {
-            case WIN11:
+        switch (intelApi.getOS()) {
+            case WINDOWS:
                 connectionOptions.setValue(SerialPort.getCommPorts()[0].getSystemPortName());
                 break;
             case MACOS:
