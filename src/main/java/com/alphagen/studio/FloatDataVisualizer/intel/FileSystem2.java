@@ -22,6 +22,7 @@ public class FileSystem2 {
     private final Path APP_LOG_FOLDER;
     private final String APP_FOLDER_NAME = AppData.APP_NAME;
     private final String APP_FOLDER_VERSION = AppData.APP_RELEASE_VERSION.toString();
+    private Path connectionsFolder;
 
     {
         System.out.printf("[%s v%s]\n", APP_FOLDER_NAME, APP_FOLDER_VERSION);
@@ -116,5 +117,10 @@ public class FileSystem2 {
             return null;
         }
         return settingsPath;
+    }
+
+    public Path getConnectionsFolder() {
+        if (connectionsFolder == null) connectionsFolder = getDataFolder(getAPP_CONNECTION_CONFIG_DATA_FOLDER());
+        return connectionsFolder;
     }
 }
