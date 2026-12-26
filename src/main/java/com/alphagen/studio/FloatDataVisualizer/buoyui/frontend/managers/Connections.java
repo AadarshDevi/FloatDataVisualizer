@@ -2,8 +2,8 @@ package com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers;
 
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.AppData;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.Platform;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.PlatformDetector;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.constants.FolderConstants;
+//import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.PlatformDetector;
+//import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.constants.FolderConstants;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionConfig;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionType;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.FloatConfig;
