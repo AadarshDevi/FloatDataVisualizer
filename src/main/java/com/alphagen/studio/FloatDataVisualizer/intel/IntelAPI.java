@@ -77,11 +77,11 @@ public class IntelAPI {
     }
 
     public Response deleteAll() {
-        return CONNECTION_MANAGER.deleteAll(FILE_SYSTEM.getConnectionsFolder());
+        return CONNECTION_MANAGER.deleteAll();
     }
 
     public ArrayList<ConnectionConfig> getAllConnections() {
-        return CONNECTION_MANAGER.getConnections(FILE_SYSTEM.getConnectionsFolder());
+        return CONNECTION_MANAGER.getConnections();
     }
 
     public Path getConnectionsFolder() {
