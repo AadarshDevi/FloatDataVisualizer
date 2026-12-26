@@ -100,7 +100,7 @@ public class FileSystem2 {
 //            throw new IOException("Unable to create Log folder");
             return Response.builder().processCode(ProcessCode.FOLDER_CREATION_EXCEPTION).message("Log").build();
         }
-
+        return Response.builder().processCode(ProcessCode.SUCCESS).build();
     }
 
     public Path getDataFolder(String folderName) {
