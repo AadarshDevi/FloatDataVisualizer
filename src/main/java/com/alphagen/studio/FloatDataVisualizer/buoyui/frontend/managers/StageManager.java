@@ -54,7 +54,9 @@ public class StageManager {
         ArrayList<ConnectionConfig> connectionsList = IntelAPI.getInstance().getAllConnections();
         if (connectionsList != null) {
             LOGGER.info("Connections Found: {}", connectionsList.size());
-            cc.setConnectionConfigs(connectionsList);
+            cc.setConnectionConfigs(connectionsList.stream()
+                    .map(ConnectionConfig::toOld)
+                    .collect(Collectors.toCollection(ArrayList::new))); // todo: replace with using newer connections
         }
 
         Scene scene = new Scene(buoyUI);
