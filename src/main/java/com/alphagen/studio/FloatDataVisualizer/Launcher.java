@@ -1,5 +1,7 @@
 package com.alphagen.studio.FloatDataVisualizer;
 
+import com.alphagen.studio.FloatDataVisualizer.comms.ProcessCode;
+import com.alphagen.studio.FloatDataVisualizer.comms.Response;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import javafx.application.Application;
 import org.apache.logging.log4j.LogManager;
