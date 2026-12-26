@@ -1,0 +1,45 @@
+package com.alphagen.studio.FloatDataVisualizer.intel;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class FileManager {
+    private static Logger logger;
+
+    // code
+    public static boolean createFolder(Path path) {
+        try {
+            if (Files.exists(path) && Files.isDirectory(path)) return true;
+            Files.createDirectories(path);
+        } catch (IOException e) {
+            if (logger != null) {
+                logger.error("Unable to create folder: {}", e.getMessage());
+                logger.error(e.getStackTrace());
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean createFile(Path path) {
+        try {
+            if (Files.exists(path) && Files.isRegularFile(path)) return true;
+            Files.createFile(path);
+        } catch (IOException e) {
+            if (logger != null) {
+                logger.error("Unable to create Settings file: {}", e.getMessage());
+                logger.error(e.getStackTrace());
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public static void setLogger() {
+        logger = LogManager.getLogger(FileManager.class);
+    }
+}
