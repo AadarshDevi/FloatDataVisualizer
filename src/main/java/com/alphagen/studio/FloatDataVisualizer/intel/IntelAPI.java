@@ -49,6 +49,10 @@ public class IntelAPI {
         return FILE_SYSTEM.generateSystemFolders();
     }
 
+    public IntelSystem.OperatingSystem getOS() {
+        return INTEL_SYSTEM.getOPERATING_SYSTEM();
+    }
+
     // todo: write a good shutdown method
     public void shutdown() {
         // save configs and data
