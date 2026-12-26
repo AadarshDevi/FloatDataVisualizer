@@ -42,4 +42,8 @@ public class FileManager {
     public static void setLogger() {
         logger = LogManager.getLogger(FileManager.class);
     }
+
+    public static boolean fileExists(Path path) {
+        return path != null && Files.exists(path) && Files.isRegularFile(path);
+    }
 }
