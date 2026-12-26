@@ -70,9 +70,8 @@ public class IntelAPI {
         // exit with JFX Platform or JDK System
     }
 
-    public boolean createConnection(String connectionName, ConnectionConfig connectionConfig) {
-        CONNECTION_MANAGER.createConnection(connectionName, connectionConfig);
-        return false;
+    public Response createConnection(String connectionName, ConnectionConfig connectionConfig) {
+        return CONNECTION_MANAGER.createConnection(connectionName, connectionConfig);
     }
 
     public Response checkConnectionName(String connectionName) {
