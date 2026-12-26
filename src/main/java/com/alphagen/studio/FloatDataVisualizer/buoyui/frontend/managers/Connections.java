@@ -164,48 +164,48 @@ public class Connections {
             }
             return true;
         }
-
-        public static ArrayList<ConnectionConfig> readAllConnections() {
-            Path connectionFolderPath = FolderConstants.CONNECTIONS;
-            ArrayList<ConnectionConfig> connectionConfigs = new ArrayList<>();
-
-            File folder = new File(connectionFolderPath.toString());
-            if (!folder.exists()) {
-                System.err.println("Folder does not exist");
-                return null;
-            }
-
-            if (!folder.isDirectory()) {
-                System.err.println("File is not a directory");
-                return null;
-            }
-
-            if (Objects.requireNonNull(folder.listFiles()).length == 0) {
-                System.err.println("Folder is empty");
-                return null;
-            }
-            System.out.println("Connections Folder ready for reading");
-
-            File[] files = folder.listFiles();
-            if (files == null) return null;
-            System.out.println("Files found: " + files.length);
-
-            for (File file : files) {
-                try (FileInputStream br = new FileInputStream(file)) {
-
-                    Properties properties = new Properties();
-                    properties.load(br);
-
-                    ConnectionConfig connectionConfig = readConnectionConfig(properties);
-
-                    if (connectionConfig != null)
-                        connectionConfigs.add(connectionConfig);
-                } catch (IOException e) {
-                    System.err.println("Error reading properties file: " + file.getAbsolutePath());
-                }
-            }
-            return connectionConfigs;
-        }
+//
+//        public static ArrayList<ConnectionConfig> readAllConnections() {
+//            Path connectionFolderPath = FolderConstants.CONNECTIONS;
+//            ArrayList<ConnectionConfig> connectionConfigs = new ArrayList<>();
+//
+//            File folder = new File(connectionFolderPath.toString());
+//            if (!folder.exists()) {
+//                System.err.println("Folder does not exist");
+//                return null;
+//            }
+//
+//            if (!folder.isDirectory()) {
+//                System.err.println("File is not a directory");
+//                return null;
+//            }
+//
+//            if (Objects.requireNonNull(folder.listFiles()).length == 0) {
+//                System.err.println("Folder is empty");
+//                return null;
+//            }
+//            System.out.println("Connections Folder ready for reading");
+//
+//            File[] files = folder.listFiles();
+//            if (files == null) return null;
+//            System.out.println("Files found: " + files.length);
+//
+//            for (File file : files) {
+//                try (FileInputStream br = new FileInputStream(file)) {
+//
+//                    Properties properties = new Properties();
+//                    properties.load(br);
+//
+//                    ConnectionConfig connectionConfig = readConnectionConfig(properties);
+//
+//                    if (connectionConfig != null)
+//                        connectionConfigs.add(connectionConfig);
+//                } catch (IOException e) {
+//                    System.err.println("Error reading properties file: " + file.getAbsolutePath());
+//                }
+//            }
+//            return connectionConfigs;
+//        }
 
         public static ConnectionConfig readConnectionConfig(Properties properties) {
             try {
