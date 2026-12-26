@@ -1,6 +1,8 @@
 package com.alphagen.studio.FloatDataVisualizer.intel;
 
 import lombok.Getter;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.io.IOException;
 import java.nio.file.Files;
