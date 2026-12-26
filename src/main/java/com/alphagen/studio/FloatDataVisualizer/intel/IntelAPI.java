@@ -1,8 +1,8 @@
 package com.alphagen.studio.FloatDataVisualizer.intel;
 
+import com.alphagen.studio.FloatDataVisualizer.comms.Response;
 import lombok.Getter;
 
-import java.io.IOException;
 import java.nio.file.Path;
 
 public class IntelAPI {
