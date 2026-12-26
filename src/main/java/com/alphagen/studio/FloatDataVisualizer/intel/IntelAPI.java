@@ -32,5 +32,15 @@ public class IntelAPI {
         return FILE_SYSTEM.getAPP_SETTINGS_FOLDER();
     }
 
+    public Path getConnectionsFolder() {
+        return FILE_SYSTEM.getDataFolder("connections");
+    }
 
+    public void setFileSystemLogger() {
+        FILE_SYSTEM.setLogger();
+    }
+
+    public Path getSettingsFile() {
+        return FILE_SYSTEM.getSettingsFile();
+    }
 }
