@@ -1,6 +1,7 @@
 package com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.connections.editor;
 
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.constants.FolderConstants;
+//import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.constants.FolderConstants;
+
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionConfig;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionType;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.FloatConfig;
@@ -19,7 +20,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
-import java.io.File;
 import java.util.stream.Stream;
 
 public class ConnectionEditorController {
