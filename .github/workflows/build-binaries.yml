@@ -20,8 +20,6 @@ jobs:
           - { name: "Win arm64 msi",    os: windows-11-arm,     platform: win,            type: msi,  dist: liberica,           pkg: jdk+fx }
           - { name: "Win x64 exe",      os: windows-latest,     platform: win,            type: exe,  dist: oracle-openjdk,     pkg: jdk }
           - { name: "Win arm64 exe",    os: windows-11-arm,     platform: win,            type: exe,  dist: liberica,           pkg: jdk+fx }
-          - { name: "Mac x64 dmg",      os: macos-15-intel,     platform: mac,            type: dmg,  dist: liberica,           pkg: jdk }
-          - { name: "Mac arm64 dmg",    os: macos-15,           platform: mac-aarch64,    type: dmg,  dist: liberica,           pkg: jdk+fx }
           - { name: "Linux x64 deb",    os: ubuntu-latest,      platform: linux,          type: deb,  dist: microsoft,          pkg: jdk }
           - { name: "Linux arm64 deb",  os: ubuntu-24.04-arm,   platform: linux-aarch64,  type: deb,  dist: microsoft,          pkg: jdk }
           - { name: "Linux x64 rpm",    os: ubuntu-latest,      platform: linux,          type: rpm,  dist: microsoft,          pkg: jdk }
