@@ -39,3 +39,4 @@ build/
 
 ### Files ###
 .idea/workspace.xml
+/download/
