@@ -31,4 +31,6 @@ public class IntelAPI {
     public Path getSettingsFolder() {
         return FILE_SYSTEM.getAPP_SETTINGS_FOLDER();
     }
+
+
 }
