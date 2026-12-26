@@ -75,6 +75,6 @@ public class IntelAPI {
     }
 
     public Response checkConnectionName(String connectionName) {
-        return CONNECTION_MANAGER.checkConnectionName(connectionName);
+        return CONNECTION_MANAGER.checkConnectionName(connectionName, getConnectionsFolder());
     }
 }
