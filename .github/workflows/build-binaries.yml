@@ -34,6 +34,8 @@ jobs:
           distribution: ${{ matrix.dist }}
           java-package: ${{ matrix.pkg }}
           java-version: 25
+      
+      - run: mvn -version
 
       - if: matrix.type == 'rpm'
         run: sudo apt-get update && sudo apt-get install -y rpm
