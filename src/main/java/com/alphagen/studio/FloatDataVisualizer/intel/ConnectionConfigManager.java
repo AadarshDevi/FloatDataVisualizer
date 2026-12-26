@@ -3,6 +3,7 @@ package com.alphagen.studio.FloatDataVisualizer.intel;
 import com.alphagen.studio.FloatDataVisualizer.comms.ProcessCode;
 import com.alphagen.studio.FloatDataVisualizer.comms.Response;
 import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
+import lombok.Getter;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
