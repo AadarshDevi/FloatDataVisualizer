@@ -83,6 +83,7 @@ public class ConnectionsController {
 
     @FXML
     public void initialize() {
+        intelAPI = IntelAPI.getInstance();
         if (!Debug.useWindowModes) {
             button_fullscreen.setDisable(true);
             button_fullscreen.setVisible(false);
