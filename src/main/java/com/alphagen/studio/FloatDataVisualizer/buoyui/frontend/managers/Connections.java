@@ -209,10 +209,10 @@ public class Connections {
             try {
                 Platform platform = Platform.valueOf(properties.getProperty("connection_os"));
 
-                if (!platform.equals(PlatformDetector.getOSPLATFORM())) {
-                    System.err.println("Cannot Use Connection: Incompatible OS > Platform (" + PlatformDetector.getOSPLATFORM() + ") != Connection (" + platform + ")");
-                    return null;
-                }
+//                if (!platform.equals(PlatformDetector.getOSPLATFORM())) {
+//                    System.err.println("Cannot Use Connection: Incompatible OS > Platform (" + PlatformDetector.getOSPLATFORM() + ") != Connection (" + platform + ")");
+//                    return null;
+//                }
 
                 String connectionVersion = properties.getProperty("connection_version");
                 if (!connectionVersion.equals(AppData.CONNECTION_VERSION)) {
