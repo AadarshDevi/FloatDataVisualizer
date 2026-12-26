@@ -10,6 +10,11 @@ public class Settings {
     @Getter
     @Setter
     AppSettings settingsFile;
+
+    public static void writeSettings() {
+
+    }
+
     public record AppSettings(
             Theme theme,
             boolean autoscrollTerminal,
