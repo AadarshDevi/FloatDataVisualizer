@@ -41,9 +41,10 @@ public class IntelAPI {
         return FILE_SYSTEM.getAPP_SETTINGS_FOLDER();
     }
 
-    public void setLoggers() {
+    public void setupAPI() {
         FILE_SYSTEM.setLogger();
         FileManager.setLogger();
+        CONNECTION_MANAGER.setConnectionFolderPath(FILE_SYSTEM.getConnectionsFolder());
     }
 
     public Path getSettingsFile() {
