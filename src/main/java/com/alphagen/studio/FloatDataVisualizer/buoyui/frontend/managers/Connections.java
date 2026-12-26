@@ -154,7 +154,7 @@ public class Connections {
 
                 pw.println("# Save Config");
                 pw.println("connection_version=" + AppData.CONNECTION_VERSION);
-                pw.println("connection_os=" + PlatformDetector.getOSPLATFORM());
+//                pw.println("connection_os=" + inte);
 
             } catch (FileNotFoundException e) {
                 System.err.println("Unable to write file: " + connectionPath);
