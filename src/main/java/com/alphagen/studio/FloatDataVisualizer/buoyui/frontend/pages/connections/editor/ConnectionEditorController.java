@@ -148,26 +148,15 @@ public class ConnectionEditorController {
     public boolean isValidConnectionName(String value) {
         System.out.println("Connection Name: \"" + value + "\"");
 
-        if (value.isBlank()) {
-            error_label_connection_name.setText(ExceptionMessage.CONNECTION_NAME_EMPTY);
-            connectionName.getStyleClass().add(DynamicCSS.ERROR);
-            return false;
-        }
 
-        for (char c : value.toCharArray()) {
-            if (!Character.isLetterOrDigit(c) && c != '-' && c != '_' && c != ' ') {
-                error_label_connection_name.setText(ExceptionMessage.CONNECTION_NAME_INVALID_CHARACTERS);
-                connectionName.getStyleClass().add(DynamicCSS.ERROR);
-                return false;
-            }
-        }
-
-        File file = new File(FolderConstants.CONNECTIONS.resolve(value + FolderConstants.FLOAT_CONNECTION_FILE_EXTENSION).toString());
-        if (file.exists()) {
-            error_label_connection_name.setText(ExceptionMessage.CONNECTION_NAME_EXISTS);
-            connectionName.getStyleClass().add(DynamicCSS.ERROR);
-            return false;
-        }
+        // todo: check if a connection with the same name exists
+//        File file = new File(FolderConstants.CONNECTIONS.resolve(value + FolderConstants.FLOAT_CONNECTION_FILE_EXTENSION).toString());
+//        if (file.exists()) {
+//            error_label_connection_name.setText(ExceptionMessage.CONNECTION_NAME_EXISTS);
+//            connectionName.getStyleClass().add(DynamicCSS.ERROR);
+//            return false;
+//        }
+        intelApi.checkConnectionName(value);
 
         error_label_connection_name.setText("");
         connectionName.getStyleClass().remove(DynamicCSS.ERROR);
