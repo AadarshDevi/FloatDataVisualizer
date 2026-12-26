@@ -9,7 +9,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 
 public class ConnectionConfigManager extends FileManager {
-    public static final String FLOAT_CONNECTION_FILE_EXTENSION = ".float.connection";
 
     @Getter
     public final String FLOAT_CONNECTION_FILE_EXTENSION = ".float.connection";
