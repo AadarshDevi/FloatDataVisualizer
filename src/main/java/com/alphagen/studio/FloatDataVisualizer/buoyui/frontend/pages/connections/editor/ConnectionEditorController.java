@@ -150,15 +150,13 @@ public class ConnectionEditorController {
     public boolean isValidConnectionName(String value) {
         System.out.println("Connection Name: \"" + value + "\"");
 
+        Response validConnectionNameResponse = intelApi.checkConnectionName(value);
 
-        // todo: check if a connection with the same name exists
-//        File file = new File(FolderConstants.CONNECTIONS.resolve(value + FolderConstants.FLOAT_CONNECTION_FILE_EXTENSION).toString());
-//        if (file.exists()) {
-//            error_label_connection_name.setText(ExceptionMessage.CONNECTION_NAME_EXISTS);
-//            connectionName.getStyleClass().add(DynamicCSS.ERROR);
-//            return false;
-//        }
-        intelApi.checkConnectionName(value);
+        if (validConnectionNameResponse.processCode() == ProcessCode.INVALID_CONNECTION_NAME) {
+            error_label_connection_name.setText(validConnectionNameResponse.message());
+            connectionName.getStyleClass().add(DynamicCSS.ERROR);
+            return false;
+        }
 
         error_label_connection_name.setText("");
         connectionName.getStyleClass().remove(DynamicCSS.ERROR);
