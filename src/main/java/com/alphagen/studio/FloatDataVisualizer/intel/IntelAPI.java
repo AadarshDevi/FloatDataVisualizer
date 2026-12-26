@@ -5,6 +5,7 @@ import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
 import lombok.Getter;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 public class IntelAPI {
     private static IntelAPI instance;
