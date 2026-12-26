@@ -11,9 +11,14 @@ public class Launcher {
         IntelAPI intelAPI = IntelAPI.getInstance();
         System.setProperty("app.log.dir", intelAPI.getLogFolder().toString());
         intelAPI.setFileSystemLogger();
-        intelAPI.generateSystemFolders();
 
         final Logger LOGGER = LogManager.getLogger(Launcher.class);
+
+        Response folderCreationResponse = intelAPI.generateSystemFolders();
+        if (folderCreationResponse.processCode() == ProcessCode.FOLDER_CREATION_EXCEPTION) {
+            LOGGER.error("Unable to create folder: {}", folderCreationResponse.message());
+        }
+
         LOGGER.info("Starting FloatDataVisualizer...");
         LOGGER.info("Log Folder: {}", intelAPI.getLogFolder().toString());
         LOGGER.info("Data Folder: {}", intelAPI.getDataFolder().toString());
