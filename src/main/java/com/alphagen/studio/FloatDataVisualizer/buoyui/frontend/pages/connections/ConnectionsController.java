@@ -157,8 +157,6 @@ public class ConnectionsController {
             button.getStylesheets().clear(); // testme: theme
             button.getStylesheets().add(ThemeProcessor.getThemeCSS().toString()); // testme: theme
         }
-
-//		System.out.println("New theme: " + ThemeProcessor.getTheme());
     }
 
     public void setThemeCSS() {
@@ -183,7 +181,6 @@ public class ConnectionsController {
         Stage appStage = StageManager.getMainStage();
         double oldWidth = scrollPane.getWidth() - 24;
         double oldHeight = scrollPane.getHeight();
-//		System.out.println("oldWidth: " + oldWidth + " oldHeight: " + oldHeight);
         if (appStage.isFullScreen()) {
             appStage.setFullScreen(false);
             fullscreen.setVisible(true);
@@ -196,7 +193,6 @@ public class ConnectionsController {
 
         double newWidth = scrollPane.getWidth() - 24;
         double newHeight = (oldHeight * newWidth) / oldWidth;
-//		System.out.println("newWidth: " + newWidth + " newHeight: " + newHeight);
         connections.setPrefWidth(newWidth);
         connections.setPrefHeight(newHeight);
     }
@@ -249,8 +245,6 @@ public class ConnectionsController {
         Button dataCard = DataCardManager.createDataCard(Connections.getCurrentConnection());
         connections.getChildren().add(dataCard);
 
-
-//        Path filePath = FolderConstants.CONNECTIONS.resolve( + FolderConstants.FLOAT_CONNECTION_FILE_EXTENSION);
         Response response = intelAPI.createConnection(currentConnectionConfig.connectionName(), com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig.toNew(currentConnectionConfig));
         if (response.processCode() != ProcessCode.SUCCESS) {
             LOGGER.error("Connection Writing Failed");
