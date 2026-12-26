@@ -1,5 +1,7 @@
 package com.alphagen.studio.FloatDataVisualizer.intel;
 
+import com.alphagen.studio.FloatDataVisualizer.comms.ProcessCode;
+import com.alphagen.studio.FloatDataVisualizer.comms.Response;
 import lombok.Getter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
