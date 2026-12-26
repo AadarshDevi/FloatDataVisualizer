@@ -122,7 +122,7 @@ public class FileSystem2 {
         // code
         public static boolean createFolder(Path path) {
             try {
-                if (Files.exists(path)) return true;
+                if (Files.exists(path) && Files.isDirectory(path)) return true;
                 Files.createDirectories(path);
             } catch (IOException e) {
                 if (logger != null) {
