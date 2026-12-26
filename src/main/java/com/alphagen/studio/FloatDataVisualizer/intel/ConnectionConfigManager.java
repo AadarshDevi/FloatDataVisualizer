@@ -23,6 +23,11 @@ public class ConnectionConfigManager extends FileManager {
                 return Response.builder().message("Connection name has invalid symbols.").processCode(ProcessCode.INVALID_CONNECTION_NAME).build();
             }
         }
+
+        if (fileExists(dataPath.resolve(connectionName + FLOAT_CONNECTION_FILE_EXTENSION))) {
+            return Response.builder().message("A connection with this name already exist.").processCode(ProcessCode.INVALID_CONNECTION_NAME).build();
+        }
+
         return Response.builder().processCode(ProcessCode.SUCCESS).build();
     }
 }
