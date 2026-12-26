@@ -79,4 +79,22 @@ public record ConnectionConfig(
                 )
                 .build();
     }
+
+    public com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionConfig toOld() {
+        return com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionConfig.builder()
+                .connectionName(name)
+                .baudRate(baudRate)
+                .port(SerialPort.getCommPort(port))
+                .portType(com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionType.valueOf(type.toString()))
+                .floatConfig(FloatConfig.builder()
+                        .teamData(teamInfo.name())
+                        .pkt("pkt-")
+                        .startFlag(startFlag)
+                        .endFlag(endFlag)
+                        .build())
+                .measurementConfigs(sensors.stream()
+                        .map(SensorUnit::toMeasurementConfig)
+                        .toArray(MeasurementConfig[]::new))
+                .build();
+    }
 }
