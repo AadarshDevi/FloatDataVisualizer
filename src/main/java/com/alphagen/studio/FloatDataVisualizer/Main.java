@@ -29,10 +29,6 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 
-//        final String FOLDER_CONNECTIONS = "connections";
-//        final String FILE_LOG = "float.log"; // auto-generated
-//        final String FILE_SETTINGS = "float.settings";
-
         // generate connections folder
         IntelAPI intelAPI = IntelAPI.getInstance();
         intelAPI.getConnectionsFolder();
