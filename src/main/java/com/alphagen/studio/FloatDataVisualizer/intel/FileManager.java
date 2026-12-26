@@ -11,11 +11,11 @@ public class FileManager {
     private static Logger logger;
 
     // code
-    public static boolean createFolder(Path path) {
-        if (nullPath(path)) return false;
+    public static boolean createFolder(Path folderPath) {
+        if (nullPath(folderPath)) return false;
         try {
-            if (Files.exists(path) && Files.isDirectory(path)) return true;
-            Files.createDirectories(path);
+            if (Files.exists(folderPath) && Files.isDirectory(folderPath)) return true;
+            Files.createDirectories(folderPath);
         } catch (IOException e) {
             if (logger != null) {
                 logger.error("Unable to create folder: {}", e.getMessage());
