@@ -7,14 +7,11 @@ import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.settings.SettingsM
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.StageManager;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.util.StageUtil;
 import com.alphagen.studio.FloatDataVisualizer.core.system.UserSystem;
-import com.alphagen.studio.FloatDataVisualizer.floatui.alerts.AlertBox;
 import com.alphagen.studio.FloatDataVisualizer.floatui.aquasition.AcquisitionPage;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import javafx.application.Application;
-import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
@@ -46,18 +43,6 @@ public class Main extends Application {
 
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setHeaderText(null);
-
-        if (!backend.verifyFile(FILE_SETTINGS)) {
-            new AlertBox(
-                    Alert.AlertType.INFORMATION,
-                    "Settings File",
-                    "Unable to locate or create settings file.",
-                    ButtonType.OK
-            ).showAndWait();
-            logger.error("Unable to locate or create settings file.");
-            Platform.exit();
-        }
-        logger.info("All startup folders and files are ready.");
 
         // todo: read settings file
         SettingsManager sm = SettingsManager.getInstance();
