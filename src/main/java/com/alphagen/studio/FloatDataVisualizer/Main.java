@@ -1,12 +1,10 @@
 package com.alphagen.studio.FloatDataVisualizer;
 
 
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.Backend;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.PlatformDetector;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.settings.SettingsManager;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.StageManager;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.util.StageUtil;
-import com.alphagen.studio.FloatDataVisualizer.core.system.UserSystem;
+import com.alphagen.studio.FloatDataVisualizer.core.CoreAPI;
 import com.alphagen.studio.FloatDataVisualizer.floatui.aquasition.AcquisitionPage;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import javafx.application.Application;
@@ -32,12 +30,13 @@ public class Main extends Application {
         intelAPI.getSettingsFile();
 
         StageManager.setMainStage(stage);
-        UserSystem userSystem = UserSystem.getInstance();
-        userSystem.detectOS();
-        PlatformDetector.detectPlatform(); // todo replace with user system
+//        UserSystem userSystem = UserSystem.getInstance();
+//        userSystem.detectOS();
+//        PlatformDetector.detectPlatform(); // todo replace with user system
 
         logger.info("Initializing Backend");
-        Backend backend = Backend.getBackend();
+//        Backend backend = Backend.getBackend();
+        CoreAPI.getInstance();
 
         logger.info("Finding Folders");
 
