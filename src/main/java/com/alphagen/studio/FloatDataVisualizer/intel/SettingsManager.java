@@ -6,7 +6,7 @@ import lombok.Setter;
 /**
  * Data class for writing and reading settings file
  */
-public class Settings {
+public class SettingsManager extends FileManager {
     @Getter
     @Setter
     AppSettings settingsFile;
