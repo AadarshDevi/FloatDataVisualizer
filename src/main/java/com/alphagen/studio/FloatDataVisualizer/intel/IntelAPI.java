@@ -48,4 +48,13 @@ public class IntelAPI {
     public Response generateSystemFolders() {
         return FILE_SYSTEM.generateSystemFolders();
     }
+
+    // todo: write a good shutdown method
+    public void shutdown() {
+        // save configs and data
+        // save any settings
+        // close ui
+        // close all processes in core
+        // exit with JFX Platform or JDK System
+    }
 }
