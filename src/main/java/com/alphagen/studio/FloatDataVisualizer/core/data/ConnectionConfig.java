@@ -2,7 +2,8 @@ package com.alphagen.studio.FloatDataVisualizer.core.data;
 
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.FloatConfig;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.MeasurementConfig;
-import com.alphagen.studio.FloatDataVisualizer.core.system.UserSystem;
+import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
+import com.alphagen.studio.FloatDataVisualizer.intel.IntelSystem;
 import com.alphagen.studio.FloatDataVisualizer.intel.Version;
 import lombok.Builder;
 import lombok.Singular;
@@ -37,7 +38,7 @@ import java.util.List;
 @Builder
 public record ConnectionConfig(
         String name,
-        OperatingSystem os,
+        IntelSystem.OperatingSystem os,
         Version version,
         ConnectionType type,
         String port,
@@ -60,7 +61,7 @@ public record ConnectionConfig(
         LogManager.getLogger(ConnectionConfig.class).info("Converting OldConfig to NewConfig.");
         return ConnectionConfig.builder()
                 .name(oldConfig.connectionName())
-                .os(new UserSystem().detectOS())
+                .os(IntelAPI.getInstance().getOS())
                 .version(new Version(3, 0, 0, null))
                 .type(ConnectionType.SERIAL)
                 .port(oldConfig.port().getSystemPortName())
