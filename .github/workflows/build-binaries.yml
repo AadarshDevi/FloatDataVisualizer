@@ -50,7 +50,7 @@ jobs:
           "$env:RUNNER_TEMP\wix" | Out-File $env:GITHUB_PATH -Append
 
       - name: Build installer
-        run: mvn -B clean package jpackage:jpackage -D${{ matrix.type }} -D${{ matrix.platform }}
+        run: mvn -B clean package jpackage:jpackage -D${{ matrix.type }} -Djavafx.platform=${{ matrix.platform }}
         shell: bash
 
       - uses: actions/upload-artifact@v6
