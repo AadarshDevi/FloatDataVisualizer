@@ -47,39 +47,6 @@ public class Main extends Application {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setHeaderText(null);
 
-//        if (!backend.verifyRoot()) {
-//            new AlertBox(
-//                    Alert.AlertType.INFORMATION,
-//                    "App Root Folder",
-//                    "Root folder is unable to be found or created.",
-//                    ButtonType.OK
-//            ).showAndWait();
-//            logger.info("Root folder \"FloatDataVisualizer\"is unable to be found or created.");
-//            Platform.exit();
-//        }
-
-//        if (!backend.verifyFolder(FOLDER_CONNECTIONS)) {
-//            new AlertBox(
-//                    Alert.AlertType.INFORMATION,
-//                    "Connections Folder Exception",
-//                    "Connection folder is unable to be found or created.",
-//                    ButtonType.OK
-//            ).showAndWait();
-//            logger.error("Connection folder is unable to be found or created.");
-//            Platform.exit();
-//        }
-
-//        if (!backend.verifyFile(FILE_LOG)) {
-//            new AlertBox(
-//                    Alert.AlertType.INFORMATION,
-//                    "Log File",
-//                    "Unable to locate or create log file.",
-//                    ButtonType.OK
-//            ).showAndWait();
-//            logger.error("Unable to locate or create log file.");
-//            Platform.exit();
-//        }
-
         if (!backend.verifyFile(FILE_SETTINGS)) {
             new AlertBox(
                     Alert.AlertType.INFORMATION,
