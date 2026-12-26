@@ -9,6 +9,7 @@ import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.util.StageUtil;
 import com.alphagen.studio.FloatDataVisualizer.core.system.UserSystem;
 import com.alphagen.studio.FloatDataVisualizer.floatui.alerts.AlertBox;
 import com.alphagen.studio.FloatDataVisualizer.floatui.aquasition.AcquisitionPage;
+import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Scene;
@@ -32,6 +33,10 @@ public class Main extends Application {
 //        final String FILE_LOG = "float.log"; // auto-generated
 //        final String FILE_SETTINGS = "float.settings";
 
+        // generate connections folder
+        IntelAPI intelAPI = IntelAPI.getInstance();
+        intelAPI.getConnectionsFolder();
+        intelAPI.getSettingsFile();
 
         StageManager.setMainStage(stage);
         UserSystem userSystem = UserSystem.getInstance();
