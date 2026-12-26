@@ -40,10 +40,6 @@ public class IntelAPI {
         return FILE_SYSTEM.getAPP_SETTINGS_FOLDER();
     }
 
-    public Path getConnectionsFolder() {
-        return FILE_SYSTEM.getDataFolder(FILE_SYSTEM.getAPP_CONNECTION_CONFIG_DATA_FOLDER());
-    }
-
     public void setLoggers() {
         FILE_SYSTEM.setLogger();
         FileManager.setLogger();
@@ -75,10 +71,18 @@ public class IntelAPI {
     }
 
     public Response checkConnectionName(String connectionName) {
-        return CONNECTION_MANAGER.checkConnectionName(connectionName, getConnectionsFolder());
+        return CONNECTION_MANAGER.checkConnectionName(connectionName, FILE_SYSTEM.getConnectionsFolder());
     }
 
     public Response deleteAll() {
-        return CONNECTION_MANAGER.deleteAll(getConnectionsFolder());
+        return CONNECTION_MANAGER.deleteAll(FILE_SYSTEM.getConnectionsFolder());
+    }
+
+    public ArrayList<ConnectionConfig> getAllConnections() {
+        return CONNECTION_MANAGER.getConnections(FILE_SYSTEM.getConnectionsFolder());
+    }
+
+    public Path getConnectionsFolder() {
+        return FILE_SYSTEM.getConnectionsFolder();
     }
 }
