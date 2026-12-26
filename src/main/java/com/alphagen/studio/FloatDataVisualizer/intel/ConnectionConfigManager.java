@@ -11,7 +11,7 @@ public class ConnectionConfigManager extends FileManager {
         return Response.builder().build(); // fixme: set output
     }
 
-    public Response checkConnectionName(String connectionName) {
+    public Response checkConnectionName(String connectionName, Path dataPath) {
         if (connectionName.isBlank()) {
             return Response.builder().message("Connection name cannot be empty.").processCode(ProcessCode.INVALID_CONNECTION_NAME).build();
         }
