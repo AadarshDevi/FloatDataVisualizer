@@ -32,7 +32,7 @@
     ```
 2. Get Workflow ID:
     ```
-    gh run list --workflow {github.workflow_name_only}.yml --limit 1 --branch "{git.branch_name}
+    gh run list --workflow {github.workflow_name_only}.yml --limit 1 --branch "{git.branch_name}"
     ```
 3. Check Action Status:
     ```
