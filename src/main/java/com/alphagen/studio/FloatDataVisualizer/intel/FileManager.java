@@ -26,11 +26,11 @@ public class FileManager {
         return true;
     }
 
-    public static boolean createFile(Path path) {
-        if (nullPath(path)) return false;
+    public static boolean createFile(Path filePath) {
+        if (nullPath(filePath)) return false;
         try {
-            if (Files.exists(path) && Files.isRegularFile(path)) return true;
-            Files.createFile(path);
+            if (Files.exists(filePath) && Files.isRegularFile(filePath)) return true;
+            Files.createFile(filePath);
         } catch (IOException e) {
             if (logger != null) {
                 logger.error("Unable to create Settings file: {}", e.getMessage());
@@ -49,15 +49,15 @@ public class FileManager {
         return !nullPath(path) && Files.exists(path) && Files.isRegularFile(path);
     }
 
-    public static boolean deleteFile(Path path) {
-        if (nullPath(path)) return false;
+    public static boolean deleteFile(Path filePath) {
+        if (nullPath(filePath)) return false;
         try {
-            if (Files.exists(path) && Files.isRegularFile(path)) {
-                Files.deleteIfExists(path);
+            if (Files.exists(filePath) && Files.isRegularFile(filePath)) {
+                Files.deleteIfExists(filePath);
             }
         } catch (IOException e) {
             if (logger != null) {
-                logger.error("Unable to delete file: {}", path.toString());
+                logger.error("Unable to delete file: {}", filePath.toString());
                 logger.error(e.getStackTrace());
             }
         }
