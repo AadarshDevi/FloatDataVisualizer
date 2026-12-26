@@ -59,6 +59,7 @@ public record ConnectionConfig(
      */
     public static ConnectionConfig toNew(com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionConfig oldConfig) {
         LogManager.getLogger(ConnectionConfig.class).info("Converting OldConfig to NewConfig.");
+        String[] teamInfoSplit = oldConfig.floatConfig().teamData().split("-");
         return ConnectionConfig.builder()
                 .name(oldConfig.connectionName())
                 .os(IntelAPI.getInstance().getOS())
@@ -69,8 +70,8 @@ public record ConnectionConfig(
                 .startFlag(oldConfig.floatConfig().startFlag())
                 .endFlag(oldConfig.floatConfig().endFlag())
                 .teamInfo(TeamInfo.builder()
-                        .number(oldConfig.floatConfig().teamData().split("-")[0])
-                        .name(oldConfig.floatConfig().teamData().split("-")[1])
+                        .number(teamInfoSplit[0])
+                        .name(teamInfoSplit[1])
                         .build()
                 )
                 .sensors(Arrays.stream(oldConfig.measurementConfigs())
