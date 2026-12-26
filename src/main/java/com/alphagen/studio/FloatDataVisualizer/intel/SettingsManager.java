@@ -11,8 +11,12 @@ public class SettingsManager extends FileManager {
     @Setter
     AppSettings settingsFile;
 
-    public static void writeSettings() {
+    public void writeSettings() {
 
+    }
+
+    public void readSettings() {
+        
     }
 
     public record AppSettings(
