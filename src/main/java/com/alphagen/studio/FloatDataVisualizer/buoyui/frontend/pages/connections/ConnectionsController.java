@@ -251,7 +251,7 @@ public class ConnectionsController {
 
 
 //        Path filePath = FolderConstants.CONNECTIONS.resolve( + FolderConstants.FLOAT_CONNECTION_FILE_EXTENSION);
-        Response response = intelAPI.createConnection(currentConnectionConfig.connectionName());
+        Response response = intelAPI.createConnection(currentConnectionConfig.connectionName(), com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig.toNew(currentConnectionConfig));
         if (response.processCode() != ProcessCode.SUCCESS) {
             LOGGER.error("Connection Writing Failed");
             Alert alert = new Alert(Alert.AlertType.ERROR);
