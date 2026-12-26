@@ -12,6 +12,7 @@ public class FileManager {
 
     // code
     public static boolean createFolder(Path path) {
+        if (nullPath(path)) return false;
         try {
             if (Files.exists(path) && Files.isDirectory(path)) return true;
             Files.createDirectories(path);
@@ -26,6 +27,7 @@ public class FileManager {
     }
 
     public static boolean createFile(Path path) {
+        if (nullPath(path)) return false;
         try {
             if (Files.exists(path) && Files.isRegularFile(path)) return true;
             Files.createFile(path);
@@ -44,6 +46,10 @@ public class FileManager {
     }
 
     public static boolean fileExists(Path path) {
-        return path != null && Files.exists(path) && Files.isRegularFile(path);
+        return !nullPath(path) && Files.exists(path) && Files.isRegularFile(path);
+    }
+        if (nullPath(path)) return false;
+    private static boolean nullPath(Path path) {
+        return path == null;
     }
 }
