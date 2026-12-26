@@ -295,8 +295,8 @@ public class ConnectionsController {
         LOGGER.info("Deleting All Connections...");
         connections.getChildren().removeAll(connections.getChildren());
 
-        boolean success = Connections.getInstance().deleteAll();
-        System.out.println((success) ? "All Connections Deleted Successfully" : "Connections Deletion Failed");
+        Response deleteAllResponse = intelAPI.deleteAll();
+        System.out.println((deleteAllResponse.processCode() == ProcessCode.SUCCESS) ? "All Connections Deleted Successfully" : "Connections Deletion Failed");
 
         alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Delete All Connections");
