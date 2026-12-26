@@ -133,6 +133,10 @@ public class FileSystem2 {
                 if (Files.exists(path)) return true;
                 Files.createDirectories(path);
             } catch (IOException e) {
+                if (logger != null) {
+                    logger.error("Unable to create folder: {}", e.getMessage());
+                    logger.error(e.getStackTrace());
+                }
                 return false;
             }
             return true;
