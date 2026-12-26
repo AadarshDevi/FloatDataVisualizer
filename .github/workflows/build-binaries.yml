@@ -1,60 +1,109 @@
 name: Building Binaries
 
+# telling this is a workflow
 on:
   workflow_dispatch:
 
+# app info
 env:
   APP_NAME: FloatDataVisualizer
   APP_VERSION: 3.0.4
   MAIN_CLASS: com.alphagen.studio.FloatDataVisualizer.Launcher
 
+# what the workflow is supposed to do
 jobs:
+
+  # the jobs
   build:
+
+    # name of the job
     name: ${{ matrix.name }}
+
+    # the os the job has to run on
     runs-on: ${{ matrix.os }}
+
+    # not sure
     strategy:
+
+      # if one job fails the others can still continue with their own stuff
       fail-fast: false
+
+      # storing the jobs as a matrix: like a loop
       matrix:
+
+        # the data that each loop uses
         include:
-          - { name: win-x64-msi,      os: windows-latest,     platform: win,            type: msi,  dist: oracle-openjdk,     pkg: jdk }
-          - { name: win-x64-exe,      os: windows-latest,     platform: win,            type: exe,  dist: oracle-openjdk,     pkg: jdk }
-          - { name: win-arm64-msi,    os: windows-11-arm,     platform: win,            type: msi,  dist: liberica,           pkg: jdk+fx }
-          - { name: win-arm64-exe,    os: windows-11-arm,     platform: win,            type: exe,  dist: liberica,           pkg: jdk+fx }
-          - { name: mac-x64-dmg,      os: macos-15-intel,     platform: mac,            type: dmg,  dist: liberica,           pkg: jdk }
-          - { name: mac-arm64-dmg,    os: macos-15,           platform: mac-aarch64,    type: dmg,  dist: liberica,           pkg: jdk+fx }
-          - { name: linux-x64-deb,    os: ubuntu-latest,      platform: linux,          type: deb,  dist: microsoft,          pkg: jdk }
-          - { name: linux-x64-rpm,    os: ubuntu-latest,      platform: linux,          type: rpm,  dist: microsoft,          pkg: jdk }
-          - { name: linux-arm64-deb,  os: ubuntu-24.04-arm,   platform: linux-aarch64,  type: deb,  dist: microsoft,          pkg: jdk }
-          - { name: linux-arm64-rpm,  os: ubuntu-24.04-arm,   platform: linux-aarch64,  type: rpm,  dist: microsoft,          pkg: jdk }
+          - { name: "Win x64 msi",      os: windows-latest,     platform: win,            type: msi,  dist: oracle-openjdk,     pkg: jdk }
+          - { name: "Win arm64 msi",    os: windows-11-arm,     platform: win,            type: msi,  dist: liberica,           pkg: jdk+fx }
+          - { name: "Win x64 exe",      os: windows-latest,     platform: win,            type: exe,  dist: oracle-openjdk,     pkg: jdk }
+          - { name: "Win arm64 exe",    os: windows-11-arm,     platform: win,            type: exe,  dist: liberica,           pkg: jdk+fx }
+          - { name: "Linux x64 deb",    os: ubuntu-latest,      platform: linux,          type: deb,  dist: microsoft,          pkg: jdk }
+          - { name: "Linux arm64 deb",  os: ubuntu-24.04-arm,   platform: linux-aarch64,  type: deb,  dist: microsoft,          pkg: jdk }
+          - { name: "Linux x64 rpm",    os: ubuntu-latest,      platform: linux,          type: rpm,  dist: microsoft,          pkg: jdk }
+          - { name: "Linux arm64 rpm",  os: ubuntu-24.04-arm,   platform: linux-aarch64,  type: rpm,  dist: microsoft,          pkg: jdk }
+
+    # the stuff the job is supposed to do
     steps:
+
+      # gets the repo and downloads it to be used
       - uses: actions/checkout@v6.0.0
 
+      # install java
       - uses: actions/setup-java@v6.0.0
+
+        # stuff needed for java
         with:
+
+          # distribution of jdk being used. like oracle's jdk or microsoft's jdk, etc
           distribution: ${{ matrix.dist }}
+
+          # the type of java being used. jdk or jdk with jfk, etc
           java-package: ${{ matrix.pkg }}
+
+          # java version used
           java-version: 25
 
+      # mvn version
       - run: mvn -version
 
+      # if binary type is rpm, download rpm devtools
       - if: matrix.type == 'rpm'
         run: sudo apt-get update && sudo apt-get install -y rpm
 
+      # add WixToolkit 3 to path
       - if: runner.os == 'Windows' && runner.arch == 'X64'
         run: Join-Path $env:WIX "bin" | Out-File $env:GITHUB_PATH -Append
 
+      # download WixToolkit 3 for arm64 and add it to path
       - if: runner.os == 'Windows' && runner.arch == 'ARM64'
+
+        # download wix
+        # extract wix
+        # add wix to path
         run: |
           Invoke-WebRequest https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip -OutFile wix.zip
           Expand-Archive wix.zip -DestinationPath "$env:RUNNER_TEMP\wix"
           "$env:RUNNER_TEMP\wix" | Out-File $env:GITHUB_PATH -Append
 
+      # Build the project into a binary with jpackage and maven
       - name: Build installer
+
+        # ${{ matrix.type }} is the type of the binary
+        # ${{ matrix.platform }} is to get javafx for the correct os and arch
         run: mvn -B clean package jpackage:jpackage -D${{ matrix.type }} -Djavafx.platform=${{ matrix.platform }}
+
+        # using bash to run cmd
         shell: bash
 
+      # upload binaries created by workflow
       - uses: actions/upload-artifact@v6
+
+        # the name of the file is the name of the job
         with:
           name: ${{ matrix.name }}
+
+          # binaries are in target/dest
           path: target/dest/*
+
+          # throw error if the binaries dont exist
           if-no-files-found: error
