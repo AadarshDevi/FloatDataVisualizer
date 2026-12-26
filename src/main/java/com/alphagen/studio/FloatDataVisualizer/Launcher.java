@@ -18,5 +18,4 @@ public class Launcher {
         LOGGER.info("Settings Folder: {}", intelAPI.getSettingsFolder().toString());
         Application.launch(Main.class, args);
     }
-
 }
