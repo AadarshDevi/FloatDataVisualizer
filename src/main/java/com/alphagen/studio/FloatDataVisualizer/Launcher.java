@@ -11,6 +11,7 @@ public class Launcher {
         IntelAPI intelAPI = IntelAPI.getInstance();
         System.setProperty("app.log.dir", intelAPI.getLogFolder().toString());
         intelAPI.setFileSystemLogger();
+        intelAPI.generateSystemFolders();
 
         final Logger LOGGER = LogManager.getLogger(Launcher.class);
         LOGGER.info("Starting FloatDataVisualizer...");
