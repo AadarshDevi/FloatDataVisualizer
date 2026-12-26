@@ -254,7 +254,7 @@ public class ConnectionsController {
             System.exit(-1);
         }
 
-        Connections.Processor.readAllConnections();
+        intelAPI.getAllConnections();
         ControllerManager.setConnectionEditorController(null);
     }
 
