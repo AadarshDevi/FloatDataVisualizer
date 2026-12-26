@@ -279,13 +279,11 @@ public class Connections {
                 return null;
             }
 
-            return filePath;
+//        }
 
-        }
-
-        public boolean rename() {
-            return true;
-        }
+//        public boolean rename() {
+//            return true;
+//        }
 
     }
 }
