@@ -74,4 +74,8 @@ public class IntelAPI {
         CONNECTION_MANAGER.createConnection(connectionName, connectionConfig);
         return false;
     }
+
+    public Response checkConnectionName(String connectionName) {
+        return CONNECTION_MANAGER.checkConnectionName(connectionName);
+    }
 }
