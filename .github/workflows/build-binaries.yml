@@ -7,7 +7,6 @@ on:
 # app info
 env:
   APP_NAME: FloatDataVisualizer
-  APP_VERSION: 3.0.4
   MAIN_CLASS: com.alphagen.studio.FloatDataVisualizer.Launcher
 
 # what the workflow is supposed to do
