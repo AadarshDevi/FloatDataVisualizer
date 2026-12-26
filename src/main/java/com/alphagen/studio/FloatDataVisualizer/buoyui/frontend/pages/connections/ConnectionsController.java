@@ -14,6 +14,7 @@ import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.PageConstan
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.connections.datacard.DataCardController;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.connections.editor.ConnectionEditorController;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.util.StageUtil;
+import com.alphagen.studio.FloatDataVisualizer.comms.ProcessCode;
 import com.alphagen.studio.FloatDataVisualizer.comms.Response;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import com.fazecast.jSerialComm.SerialPort;
@@ -248,9 +249,10 @@ public class ConnectionsController {
         Button dataCard = DataCardManager.createDataCard(Connections.getCurrentConnection());
         connections.getChildren().add(dataCard);
 
-        Path filePath = FolderConstants.CONNECTIONS.resolve(currentConnectionConfig.connectionName() + FolderConstants.FLOAT_CONNECTION_FILE_EXTENSION);
-        boolean success = Connections.Processor.writeConnection(filePath, currentConnectionConfig);
-        if (!success) {
+
+//        Path filePath = FolderConstants.CONNECTIONS.resolve( + FolderConstants.FLOAT_CONNECTION_FILE_EXTENSION);
+        Response response = intelAPI.createConnection(currentConnectionConfig.connectionName());
+        if (response.processCode() != ProcessCode.SUCCESS) {
             LOGGER.error("Connection Writing Failed");
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Connection Exception");
