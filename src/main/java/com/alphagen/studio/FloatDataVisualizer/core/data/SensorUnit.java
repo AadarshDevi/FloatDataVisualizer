@@ -18,6 +18,10 @@ public record SensorUnit(
         return new SensorUnit(config.name(), config.unit());
     }
 
+    public MeasurementConfig toMeasurementConfig() {
+        return new MeasurementConfig(name, unit);
+    }
+
     @Override
     public String toString() {
         return name + " (" + unit + ")";
