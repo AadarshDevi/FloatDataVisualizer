@@ -88,6 +88,7 @@ public class FileManager {
     public static Response readFiles(Path folderPath, String fileExtension) {
         if (nullPath(folderPath))
             return Response.builder().message("Folder Path null").processCode(ProcessCode.INVALID_FOLDER_PATH).build();
+
         ArrayList<Path> list = new ArrayList<>();
 
         if (validFolder(folderPath))
