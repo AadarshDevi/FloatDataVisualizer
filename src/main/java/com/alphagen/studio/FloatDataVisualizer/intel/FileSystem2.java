@@ -1,6 +1,10 @@
 package com.alphagen.studio.FloatDataVisualizer.intel;
 
+import com.alphagen.studio.FloatDataVisualizer.comms.ProcessCode;
+import com.alphagen.studio.FloatDataVisualizer.comms.Response;
 import lombok.Getter;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -9,6 +13,7 @@ import java.nio.file.Path;
 public class FileSystem2 {
 
     private static final Path SYSTEM_HOME = Path.of(System.getProperty("user.home"));
+    private static Logger logger;
     @Getter
     private final Path APP_SETTINGS_FOLDER;
     @Getter
@@ -73,31 +78,69 @@ public class FileSystem2 {
         };
     }
 
-    public void generateSystemFolders() throws IOException {
+    public void setLogger() {
+        logger = LogManager.getLogger(FileSystem2.class);
+    }
+
+    public Response generateSystemFolders() {
         boolean dataFolderGenerated = FileManager.createFolder(APP_DATA_FOLDER);
         if (!dataFolderGenerated) {
-            throw new IOException("Unable to create Data folder");
+            return Response.builder().processCode(ProcessCode.FOLDER_CREATION_EXCEPTION).message("Data").build();
         }
 
         boolean settingsFolderGenerated = FileManager.createFolder(APP_SETTINGS_FOLDER);
         if (!settingsFolderGenerated) {
-            throw new IOException("Unable to create Settings folder");
+            return Response.builder().processCode(ProcessCode.FOLDER_CREATION_EXCEPTION).message("Settings").build();
         }
 
         boolean logFolderGenerated = FileManager.createFolder(APP_LOG_FOLDER);
         if (!logFolderGenerated) {
-            throw new IOException("Unable to create Log folder");
+            return Response.builder().processCode(ProcessCode.FOLDER_CREATION_EXCEPTION).message("Log").build();
         }
+        return Response.builder().processCode(ProcessCode.SUCCESS).build();
+    }
 
+    public Path getDataFolder(String folderName) {
+        Path folderPath = APP_DATA_FOLDER.resolve(folderName);
+        boolean success = FileManager.createFolder(folderPath);
+        if (!success) {
+            return null;
+        }
+        return folderPath;
+    }
+
+    public Path getSettingsFile() {
+        Path settingsPath = APP_SETTINGS_FOLDER.resolve("fdv.settings");
+        boolean success = FileManager.createFile(settingsPath);
+        if (!success) {
+            return null;
+        }
+        return settingsPath;
     }
 
     static class FileManager {
         // code
         public static boolean createFolder(Path path) {
             try {
-                if (Files.exists(path)) return true;
+                if (Files.exists(path) && Files.isDirectory(path)) return true;
                 Files.createDirectories(path);
             } catch (IOException e) {
+                if (logger != null) {
+                    logger.error("Unable to create folder: {}", e.getMessage());
+                    logger.error(e.getStackTrace());
+                }
+                return false;
+            }
+            return true;
+        }
+
+        public static boolean createFile(Path path) {
+            try {
+                if (Files.exists(path) && Files.isRegularFile(path)) return true;
+                Files.createFile(path);
+            } catch (IOException e) {
+                logger.error("Unable to create Settings file: {}", e.getMessage());
+                logger.error(e.getStackTrace());
                 return false;
             }
             return true;

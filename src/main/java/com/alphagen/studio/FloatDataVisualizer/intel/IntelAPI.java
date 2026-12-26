@@ -1,5 +1,6 @@
 package com.alphagen.studio.FloatDataVisualizer.intel;
 
+import com.alphagen.studio.FloatDataVisualizer.comms.Response;
 import lombok.Getter;
 
 import java.nio.file.Path;
@@ -30,5 +31,30 @@ public class IntelAPI {
 
     public Path getSettingsFolder() {
         return FILE_SYSTEM.getAPP_SETTINGS_FOLDER();
+    }
+
+    public Path getConnectionsFolder() {
+        return FILE_SYSTEM.getDataFolder("connections");
+    }
+
+    public void setFileSystemLogger() {
+        FILE_SYSTEM.setLogger();
+    }
+
+    public Path getSettingsFile() {
+        return FILE_SYSTEM.getSettingsFile();
+    }
+
+    public Response generateSystemFolders() {
+        return FILE_SYSTEM.generateSystemFolders();
+    }
+
+    // todo: write a good shutdown method
+    public void shutdown() {
+        // save configs and data
+        // save any settings
+        // close ui
+        // close all processes in core
+        // exit with JFX Platform or JDK System
     }
 }
