@@ -19,6 +19,8 @@ public class Launcher {
         Response folderCreationResponse = intelAPI.generateSystemFolders();
         if (folderCreationResponse.processCode() == ProcessCode.FOLDER_CREATION_EXCEPTION) {
             LOGGER.error("Unable to create folder: {}", folderCreationResponse.message());
+            LOGGER.error("Exited FloatData Visualizer with code {}", ProcessCode.FOLDER_CREATION_EXCEPTION);
+            System.exit(ProcessCode.FOLDER_CREATION_EXCEPTION);
         }
 
         LOGGER.info("Starting FloatDataVisualizer...");
