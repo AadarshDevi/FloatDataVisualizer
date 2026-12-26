@@ -272,12 +272,14 @@ public class Connections {
 //			return true;
 //		}
 
-        public static Path getConnectionPath(ConnectionConfig connectionConfig) {
-            Path filePath = FolderConstants.CONNECTIONS.resolve(connectionConfig.connectionName() + FolderConstants.FLOAT_CONNECTION_FILE_EXTENSION);
-
-            if (!Files.exists(filePath)) {
-                return null;
-            }
+//        public static Path getConnectionPath(ConnectionConfig connectionConfig) {
+//            Path filePath = FolderConstants.CONNECTIONS.resolve(connectionConfig.connectionName() + FolderConstants.FLOAT_CONNECTION_FILE_EXTENSION);
+//
+//            if (!Files.exists(filePath)) {
+//                return null;
+//            }
+//
+//            return filePath;
 
 //        }
 
