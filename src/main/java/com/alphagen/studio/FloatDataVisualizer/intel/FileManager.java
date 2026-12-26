@@ -109,6 +109,30 @@ public class FileManager {
         return Response.builder().attachment(list).processCode(ProcessCode.SUCCESS).build();
     }
 
+
+    public static Response deleteAllFiles(Path folderPath, String fileExtension) {
+        if (nullPath(folderPath))
+            return Response.builder().message("Folder Path null").processCode(ProcessCode.INVALID_FOLDER_PATH).build();
+
+        if (validFolder(folderPath))
+            return Response.builder().message("Path given is not a valid folder").processCode(ProcessCode.INVALID_FOLDER_PATH).build();
+
+        try (DirectoryStream<Path> configs = Files.newDirectoryStream(folderPath)) {
+            for (Path config : configs) {
+                if (!config.toString().endsWith(fileExtension)) continue;
+                if (!validFile(config)) continue;
+                Files.deleteIfExists(config);
+            }
+        } catch (IOException e) {
+            if (logger != null) {
+                logger.error("Unable to get files from folder: {}", folderPath.toString());
+                logger.error(e.getStackTrace());
+                return Response.builder().message("Path given is not a valid folder").processCode(ProcessCode.INVALID_FOLDER_PATH).build();
+            }
+        }
+        return Response.builder().processCode(ProcessCode.SUCCESS).build();
+    }
+
     private static boolean nullPath(Path path) {
         return path == null;
     }
