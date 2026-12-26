@@ -2,6 +2,7 @@ package com.alphagen.studio.FloatDataVisualizer.intel;
 
 import lombok.Getter;
 
+import java.io.IOException;
 import java.nio.file.Path;
 
 public class IntelAPI {
@@ -42,5 +43,9 @@ public class IntelAPI {
 
     public Path getSettingsFile() {
         return FILE_SYSTEM.getSettingsFile();
+    }
+
+    public void generateSystemFolders() throws IOException {
+        FILE_SYSTEM.generateSystemFolders();
     }
 }
