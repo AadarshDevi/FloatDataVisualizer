@@ -1,7 +1,5 @@
 package com.alphagen.studio.FloatDataVisualizer.intel;
 
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.util.DynamicCSS;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.connections.editor.ExceptionMessage;
 import com.alphagen.studio.FloatDataVisualizer.comms.ProcessCode;
 import com.alphagen.studio.FloatDataVisualizer.comms.Response;
 import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
@@ -15,18 +13,18 @@ public class ConnectionConfigManager extends FileManager {
 
     public Response checkConnectionName(String connectionName) {
         if (connectionName.isBlank()) {
-            error_label_connection_name.setText(ExceptionMessage.CONNECTION_NAME_EMPTY);
-            connectionName.getStyleClass().add(DynamicCSS.ERROR);
+//            error_label_connection_name.setText(ExceptionMessage.CONNECTION_NAME_EMPTY);
+//            connectionName.getStyleClass().add(DynamicCSS.ERROR);
             return Response.builder().message("Connection name cannot be empty.").processCode(ProcessCode.INVALID_CONNECTION_NAME).build();
         }
 
-        for (char c : value.toCharArray()) {
+        for (char c : connectionName.toCharArray()) {
             if (!Character.isLetterOrDigit(c) && c != '-' && c != '_' && c != ' ') {
-                error_label_connection_name.setText(ExceptionMessage.CONNECTION_NAME_INVALID_CHARACTERS);
-                connectionName.getStyleClass().add(DynamicCSS.ERROR);
-                return false;
+//                error_label_connection_name.setText(ExceptionMessage.CONNECTION_NAME_INVALID_CHARACTERS);
+//                connectionName.getStyleClass().add(DynamicCSS.ERROR);
+                return Response.builder().message("Connection name has invalid symbols.").processCode(ProcessCode.INVALID_CONNECTION_NAME).build();
             }
         }
-        return null;
+        return Response.builder().processCode(ProcessCode.SUCCESS).build();
     }
 }
