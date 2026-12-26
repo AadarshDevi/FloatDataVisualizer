@@ -51,11 +51,11 @@ public class StageManager {
 
         ControllerManager.setConnectionsController(cc);
 
-		ArrayList<ConnectionConfig> connectionsList = Connections.Processor.readAllConnections();
-		if (connectionsList != null) {
-			LOGGER.info("Connections Found: {}", connectionsList.size());
-			cc.setConnectionConfigs(connectionsList);
-		}
+        ArrayList<ConnectionConfig> connectionsList = IntelAPI.getInstance().getAllConnections();
+        if (connectionsList != null) {
+            LOGGER.info("Connections Found: {}", connectionsList.size());
+            cc.setConnectionConfigs(connectionsList);
+        }
 
         Scene scene = new Scene(buoyUI);
         buoyUI.getProperties().put("grapher", cc);
