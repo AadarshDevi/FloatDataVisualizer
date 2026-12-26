@@ -100,13 +100,8 @@ public class FileSystem2 {
 
     public Path getDataFolder(String folderName) {
         Path folderPath = APP_DATA_FOLDER.resolve(folderName);
-        try {
-            if (!Files.exists(folderPath)) {
-                FileManager.createFolder(folderPath);
-            }
-        } catch (Exception e) {
-            logger.error("Unable to create Data folder: {}", e.getMessage());
-            logger.error(e.getStackTrace());
+        boolean success = FileManager.createFolder(folderPath);
+        if (!success) {
             return null;
         }
         return folderPath;
