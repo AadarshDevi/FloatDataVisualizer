@@ -11,11 +11,13 @@ import com.fazecast.jSerialComm.SerialPortInvalidPortException;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Objects;
 import java.util.Properties;
 
 //import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.PlatformDetector;
