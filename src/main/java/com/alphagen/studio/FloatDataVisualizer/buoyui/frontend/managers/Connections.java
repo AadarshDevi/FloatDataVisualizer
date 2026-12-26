@@ -34,37 +34,37 @@ public class Connections {
             connections = new Connections();
         return connections;
     }
+//
+//    public boolean create() {
+//        return true;
+//    }
+//
+//    public boolean delete(String connectionName) {
+//        Path connectionFile = FolderConstants.CONNECTIONS.resolve(connectionName + FolderConstants.FLOAT_CONNECTION_FILE_EXTENSION);
+//        try {
+//            Files.deleteIfExists(connectionFile);
+//            return true;
+//        } catch (IOException e) {
+//            System.err.printf("%s > Unable to delete connection: %s%n", e.getMessage(), connectionName);
+//            return false;
+//        }
+//    }
 
-    public boolean create() {
-        return true;
-    }
-
-    public boolean delete(String connectionName) {
-        Path connectionFile = FolderConstants.CONNECTIONS.resolve(connectionName + FolderConstants.FLOAT_CONNECTION_FILE_EXTENSION);
-        try {
-            Files.deleteIfExists(connectionFile);
-            return true;
-        } catch (IOException e) {
-            System.err.printf("%s > Unable to delete connection: %s%n", e.getMessage(), connectionName);
-            return false;
-        }
-    }
-
-    public boolean deleteAll() {
-        Path connectionsFolderPath = Paths.get(FolderConstants.CONNECTIONS.toString());
-        try (Stream<Path> paths = Files.list(connectionsFolderPath)) {
-            AtomicInteger fileCount = new AtomicInteger();
-            paths.forEach(path -> {
-                boolean _ = path.toFile().delete();
-                fileCount.getAndIncrement();
-            });
-            System.out.println("Connections Deleted: " + fileCount.get());
-            return true;
-        } catch (IOException e) {
-            System.out.println("Unable to delete Connections");
-            return false;
-        }
-    }
+//    public boolean deleteAll() {
+//        Path connectionsFolderPath = Paths.get(FolderConstants.CONNECTIONS.toString());
+//        try (Stream<Path> paths = Files.list(connectionsFolderPath)) {
+//            AtomicInteger fileCount = new AtomicInteger();
+//            paths.forEach(path -> {
+//                boolean _ = path.toFile().delete();
+//                fileCount.getAndIncrement();
+//            });
+//            System.out.println("Connections Deleted: " + fileCount.get());
+//            return true;
+//        } catch (IOException e) {
+//            System.out.println("Unable to delete Connections");
+//            return false;
+//        }
+//    }
 
     public boolean importing() {
         return true;
