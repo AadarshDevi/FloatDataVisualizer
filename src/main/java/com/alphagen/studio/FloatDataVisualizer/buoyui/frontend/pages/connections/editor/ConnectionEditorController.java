@@ -75,8 +75,8 @@ public class ConnectionEditorController {
         connectionOptions.setValue(null);
         connectionOptions.getItems().removeAll(connectionOptions.getItems());
 
-        switch (PlatformDetector.getOSPLATFORM()) {
-            case WIN11:
+        switch (intelApi.getOS()) {
+            case WINDOWS:
                 connectionOptions.getItems().addAll(
                         Stream.of(ports)
                                 .map(SerialPort::getSystemPortName)
