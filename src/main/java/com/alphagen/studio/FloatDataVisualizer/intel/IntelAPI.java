@@ -69,4 +69,9 @@ public class IntelAPI {
         // close all processes in core
         // exit with JFX Platform or JDK System
     }
+
+    public boolean createConnection(String connectionName, ConnectionConfig connectionConfig) {
+        CONNECTION_MANAGER.createConnection(connectionName, connectionConfig);
+        return false;
+    }
 }
