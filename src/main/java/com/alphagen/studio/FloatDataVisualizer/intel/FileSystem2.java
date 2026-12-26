@@ -13,6 +13,8 @@ public class FileSystem2 {
     private static final Path SYSTEM_HOME = Path.of(System.getProperty("user.home"));
     private static Logger logger;
     @Getter
+    private final String APP_CONNECTION_CONFIG_DATA_FOLDER = "connections";
+    @Getter
     private final Path APP_SETTINGS_FOLDER;
     @Getter
     private final Path APP_DATA_FOLDER;
