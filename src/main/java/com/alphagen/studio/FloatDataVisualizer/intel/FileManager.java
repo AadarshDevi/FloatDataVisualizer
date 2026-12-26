@@ -59,6 +59,7 @@ public class FileManager {
             if (logger != null) {
                 logger.error("Unable to delete file: {}", filePath.toString());
                 logger.error(e.getStackTrace());
+                return false;
             }
         }
         return true;
