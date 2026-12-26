@@ -1,6 +1,7 @@
 package com.alphagen.studio.FloatDataVisualizer.intel;
 
 import com.alphagen.studio.FloatDataVisualizer.comms.Response;
+import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
 import lombok.Getter;
 
 import java.nio.file.Path;
@@ -11,10 +12,16 @@ public class IntelAPI {
     private final FileSystem2 FILE_SYSTEM;
     @Getter
     private final IntelSystem INTEL_SYSTEM;
+    @Getter
+    private final SettingsManager SETTINGS_MANAGER;
+    @Getter
+    private final ConnectionConfigManager CONNECTION_MANAGER;
 
     public IntelAPI() {
         INTEL_SYSTEM = new IntelSystem();
         FILE_SYSTEM = new FileSystem2(INTEL_SYSTEM.getOPERATING_SYSTEM());
+        SETTINGS_MANAGER = new SettingsManager();
+        CONNECTION_MANAGER = new ConnectionConfigManager();
     }
 
     public static IntelAPI getInstance() {
