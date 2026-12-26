@@ -7,8 +7,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public class Launcher {
-//
-//    private static final Logger LOGGER = LogManager.getLogger(Launcher.class);
 
     static void main(String[] args) {
         IntelAPI intelAPI = IntelAPI.getInstance();
