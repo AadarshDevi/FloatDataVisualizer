@@ -49,17 +49,29 @@ import java.util.concurrent.Executors;
 public class ConnectionsController {
 
     private static final Logger LOGGER = LogManager.getLogger(ConnectionsController.class);
-    @Getter private final ExecutorService serialPortWatcher = Executors.newSingleThreadExecutor();
-    @FXML public TilePane connections;
-    @FXML public Button import_connection_s;
-    @FXML public Button button_theme_change; // todo: implement
-    @FXML public Button button_fullscreen;
-    @FXML public Button button_user_manual; // todo: implement
-    @FXML public SVGPath fullscreen;
-    @FXML public SVGPath windowedScreen;
-    @FXML public ScrollPane scrollPane;
-    @FXML public SVGPath lightTheme; // todo: implement
-    @FXML public SVGPath darkTheme; // todo: implement
+    @Getter
+    private final ExecutorService serialPortWatcher = Executors.newSingleThreadExecutor();
+    @FXML
+    public TilePane connections;
+    @FXML
+    public Button import_connection_s;
+    @FXML
+    public Button button_theme_change; // todo: implement
+    @FXML
+    public Button button_fullscreen;
+    @FXML
+    public Button button_user_manual; // todo: implement
+    @FXML
+    public SVGPath fullscreen;
+    @FXML
+    public SVGPath windowedScreen;
+    @FXML
+    public ScrollPane scrollPane;
+    @FXML
+    public SVGPath lightTheme; // todo: implement
+    @FXML
+    public SVGPath darkTheme; // todo: implement
+    IntelAPI intelAPI;
     @Setter
     @Getter
     private ConnectionConfig currentConnectionConfig;
