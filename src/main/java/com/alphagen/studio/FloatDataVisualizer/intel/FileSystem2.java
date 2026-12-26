@@ -112,6 +112,7 @@ public class FileSystem2 {
         try {
             if (!Files.exists(settingsPath)) {
                 Files.createFile(settingsPath);
+                Settings.writeSettings();
             }
         } catch (IOException e) {
             logger.error("Unable to create Settings file: {}", e.getMessage());
