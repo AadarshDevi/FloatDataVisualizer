@@ -82,7 +82,7 @@ public class FileSystem2 {
         logger = LogManager.getLogger(FileSystem2.class);
     }
 
-    public void generateSystemFolders() throws IOException {
+    public Response generateSystemFolders() {
         boolean dataFolderGenerated = FileManager.createFolder(APP_DATA_FOLDER);
         if (!dataFolderGenerated) {
 //            throw new IOException("Unable to create Data folder");
