@@ -1,0 +1,34 @@
+package com.alphagen.studio.FloatDataVisualizer.intel;
+
+import lombok.Getter;
+
+import java.nio.file.Path;
+
+public class IntelAPI {
+    private static IntelAPI instance;
+    @Getter
+    private final FileSystem2 FILE_SYSTEM;
+    @Getter
+    private final IntelSystem INTEL_SYSTEM;
+
+    public IntelAPI() {
+        INTEL_SYSTEM = new IntelSystem();
+        FILE_SYSTEM = new FileSystem2(INTEL_SYSTEM.getOPERATING_SYSTEM());
+    }
+
+    public static IntelAPI getInstance() {
+        return instance = (instance == null) ? new IntelAPI() : instance;
+    }
+
+    public Path getLogFolder() {
+        return FILE_SYSTEM.getAPP_LOG_FOLDER();
+    }
+
+    public Path getDataFolder() {
+        return FILE_SYSTEM.getAPP_DATA_FOLDER();
+    }
+
+    public Path getSettingsFolder() {
+        return FILE_SYSTEM.getAPP_SETTINGS_FOLDER();
+    }
+}
