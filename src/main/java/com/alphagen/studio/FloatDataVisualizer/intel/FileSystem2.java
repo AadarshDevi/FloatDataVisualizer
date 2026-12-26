@@ -85,17 +85,20 @@ public class FileSystem2 {
     public void generateSystemFolders() throws IOException {
         boolean dataFolderGenerated = FileManager.createFolder(APP_DATA_FOLDER);
         if (!dataFolderGenerated) {
-            throw new IOException("Unable to create Data folder");
+//            throw new IOException("Unable to create Data folder");
+            return Response.builder().processCode(ProcessCode.FOLDER_CREATION_EXCEPTION).message("Data").build();
         }
 
         boolean settingsFolderGenerated = FileManager.createFolder(APP_SETTINGS_FOLDER);
         if (!settingsFolderGenerated) {
-            throw new IOException("Unable to create Settings folder");
+//            throw new IOException("Unable to create Settings folder");
+            return Response.builder().processCode(ProcessCode.FOLDER_CREATION_EXCEPTION).message("Settings").build();
         }
 
         boolean logFolderGenerated = FileManager.createFolder(APP_LOG_FOLDER);
         if (!logFolderGenerated) {
-            throw new IOException("Unable to create Log folder");
+//            throw new IOException("Unable to create Log folder");
+            return Response.builder().processCode(ProcessCode.FOLDER_CREATION_EXCEPTION).message("Log").build();
         }
 
     }
