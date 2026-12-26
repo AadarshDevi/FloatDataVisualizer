@@ -5,6 +5,7 @@ import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.MeasurementCo
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelSystem;
 import com.alphagen.studio.FloatDataVisualizer.intel.Version;
+import com.fazecast.jSerialComm.SerialPort;
 import lombok.Builder;
 import lombok.Singular;
 import org.apache.logging.log4j.LogManager;
