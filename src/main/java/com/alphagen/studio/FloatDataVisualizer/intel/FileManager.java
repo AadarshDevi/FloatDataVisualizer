@@ -112,4 +112,12 @@ public class FileManager {
     private static boolean nullPath(Path path) {
         return path == null;
     }
+
+    public static boolean validFile(Path filePath) {
+        return Files.exists(filePath) && Files.isRegularFile(filePath);
+    }
+
+    public static boolean validFolder(Path folderPath) {
+        return Files.exists(folderPath) && Files.isDirectory(folderPath);
+    }
 }
