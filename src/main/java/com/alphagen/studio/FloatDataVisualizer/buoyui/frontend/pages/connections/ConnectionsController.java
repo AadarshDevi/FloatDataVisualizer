@@ -254,7 +254,7 @@ public class ConnectionsController {
             System.exit(-1);
         }
 
-        intelAPI.getAllConnections();
+        intelAPI.getAllConnections(); // todo: will not repopulate connections
         ControllerManager.setConnectionEditorController(null);
     }
 
@@ -362,7 +362,7 @@ public class ConnectionsController {
 
     public void repopulateConnections() {
         connections.getChildren().removeAll(connections.getChildren());
-        Connections.Processor.readAllConnections();
+        intelAPI.getAllConnections(); // todo: this will not repopulate connections
     }
 
     @FXML
