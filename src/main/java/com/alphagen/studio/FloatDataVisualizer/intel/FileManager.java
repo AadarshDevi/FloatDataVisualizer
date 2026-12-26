@@ -64,6 +64,22 @@ public class FileManager {
         return true;
     }
 
+    public static boolean deleteFolder(Path folderPath) {
+        if (nullPath(folderPath)) return false;
+        try {
+            if (Files.exists(folderPath) && Files.isDirectory(folderPath)) {
+                Files.deleteIfExists(folderPath);
+            }
+        } catch (IOException e) {
+            if (logger != null) {
+                logger.error("Unable to delete folder: {}", folderPath.toString());
+                logger.error(e.getStackTrace());
+                return false;
+            }
+        }
+        return true;
+    }
+
     private static boolean nullPath(Path path) {
         return path == null;
     }
