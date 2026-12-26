@@ -1,18 +1,28 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<Configuration status="info">
+<?xml version="1.0" encoding="UTF-8" ?>
+<Configuration status="WARN">
     <Appenders>
-        <Console name="ConsoleLogger" target="SYSTEM_OUT">
-            <PatternLayout>
-                <Pattern>
-                    %highlight{[%d - %-p]: %C{1}.%M - %m}{ERROR=red, WARN=yellow, INFO=default}%n
-                </Pattern>
-            </PatternLayout>
+        <Console name="Console">
+            <PatternLayout pattern="%d{HH:mm:ss} %-5level %c{1} - %msg%n"/>
         </Console>
+
+        <RollingFile name="File"
+                     fileName="${sys:app.log.dir}/floatdatavisualizer.log"
+                     filePattern="${sys:app.log.dir}/floatdatavisualizer-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%t] %c - %msg%n"/>
+            <Policies>
+                <OnStartupTriggeringPolicy/>
+                <TimeBasedTriggeringPolicy/>
+                <SizeBasedTriggeringPolicy size="5 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="10"/>
+        </RollingFile>
     </Appenders>
 
     <Loggers>
-        <Root level="info">
-            <AppenderRef ref="ConsoleLogger"/>
+        <!--    Keep this at "debug" for now but later "info"    -->
+        <Root level="debug">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="File"/>
         </Root>
     </Loggers>
 </Configuration>

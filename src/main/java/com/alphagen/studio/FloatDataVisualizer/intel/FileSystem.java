@@ -1,7 +1,6 @@
-package com.alphagen.studio.FloatDataVisualizer.core.system;
+package com.alphagen.studio.FloatDataVisualizer.intel;
 
 
-import com.alphagen.studio.FloatDataVisualizer.core.AppInfo;
 import com.alphagen.studio.FloatDataVisualizer.core.data.OperatingSystem;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -29,10 +28,10 @@ public class FileSystem {
             case WINDOWS:
                 String settingsFolderPath = System.getProperty("APPDATA");
                 if (settingsFolderPath == null) {
-                    path = Path.of(System.getProperty("user.home"), "AppData", "Roaming", AppInfo.appName, AppInfo.appVersion.toString());
+                    path = Path.of(System.getProperty("user.home"), "AppData", "Roaming", AppData.APP_NAME, AppData.APP_RELEASE_VERSION.toString());
                     break;
                 }
-                path = Path.of(settingsFolderPath, AppInfo.appName, AppInfo.appVersion.toString());
+                path = Path.of(settingsFolderPath, AppData.APP_NAME, AppData.APP_RELEASE_VERSION.toString());
                 break;
             case MACOS:
                 // todo: implement macos folder paths
@@ -42,7 +41,7 @@ public class FileSystem {
                 break;
             case OTHER:
             default:
-                path = Path.of(System.getProperty("user.home"), AppInfo.appName, AppInfo.appVersion.toString());
+                path = Path.of(System.getProperty("user.home"), AppData.APP_NAME, AppData.APP_RELEASE_VERSION.toString());
                 break;
         }
         LOGGER.info("App Root > Settings Path: {}", path);
@@ -64,7 +63,7 @@ public class FileSystem {
         Path path = null;
         switch (os) {
             case WINDOWS:
-                path = Path.of(System.getProperty("user.home"), "Documents", AppInfo.appName, AppInfo.appVersion.toString());
+                path = Path.of(System.getProperty("user.home"), "Documents", AppData.APP_NAME, AppData.APP_RELEASE_VERSION.toString());
                 break;
             case MACOS:
                 // todo: implement macos folder paths
@@ -74,7 +73,7 @@ public class FileSystem {
                 break;
             case OTHER:
             default:
-                path = Path.of(System.getProperty("user.home"), AppInfo.appName, AppInfo.appVersion.toString());
+                path = Path.of(System.getProperty("user.home"), AppData.APP_NAME, AppData.APP_RELEASE_VERSION.toString());
                 break;
         }
         LOGGER.info("App Root Folder > Data Path: {}", path);
