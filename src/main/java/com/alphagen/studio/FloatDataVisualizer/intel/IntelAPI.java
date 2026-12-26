@@ -44,8 +44,9 @@ public class IntelAPI {
         return FILE_SYSTEM.getDataFolder("connections");
     }
 
-    public void setFileSystemLogger() {
+    public void setLoggers() {
         FILE_SYSTEM.setLogger();
+        FileManager.setLogger();
     }
 
     public Path getSettingsFile() {
