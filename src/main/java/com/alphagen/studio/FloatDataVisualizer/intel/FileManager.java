@@ -48,7 +48,22 @@ public class FileManager {
     public static boolean fileExists(Path path) {
         return !nullPath(path) && Files.exists(path) && Files.isRegularFile(path);
     }
+
+    public static boolean deleteFile(Path path) {
         if (nullPath(path)) return false;
+        try {
+            if (Files.exists(path) && Files.isRegularFile(path)) {
+                Files.deleteIfExists(path);
+            }
+        } catch (IOException e) {
+            if (logger != null) {
+                logger.error("Unable to delete file: {}", path.toString());
+                logger.error(e.getStackTrace());
+            }
+        }
+        return true;
+    }
+
     private static boolean nullPath(Path path) {
         return path == null;
     }
