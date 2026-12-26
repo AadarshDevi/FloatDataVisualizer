@@ -11,6 +11,7 @@ import java.nio.file.Path;
 public class FileSystem2 {
 
     private static final Path SYSTEM_HOME = Path.of(System.getProperty("user.home"));
+    private static Logger logger;
     @Getter
     private final Path APP_SETTINGS_FOLDER;
     @Getter
@@ -73,6 +74,10 @@ public class FileSystem2 {
                     .resolve("logs");
             default -> null;
         };
+    }
+
+    public void setLogger() {
+        logger = LogManager.getLogger(FileSystem2.class);
     }
 
     public void generateSystemFolders() throws IOException {
