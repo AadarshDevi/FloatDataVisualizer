@@ -77,4 +77,8 @@ public class IntelAPI {
     public Response checkConnectionName(String connectionName) {
         return CONNECTION_MANAGER.checkConnectionName(connectionName, getConnectionsFolder());
     }
+
+    public Response deleteAll() {
+        return CONNECTION_MANAGER.deleteAll(getConnectionsFolder());
+    }
 }
