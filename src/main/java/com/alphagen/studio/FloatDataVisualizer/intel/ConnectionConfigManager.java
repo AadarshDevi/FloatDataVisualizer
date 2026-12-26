@@ -12,6 +12,11 @@ public class ConnectionConfigManager extends FileManager {
 
     @Getter
     public final String FLOAT_CONNECTION_FILE_EXTENSION = ".float.connection";
+    private Path connectionsFolderPath;
+
+    public void setConnectionFolderPath(Path connectionsFolderPath) {
+        this.connectionsFolderPath = connectionsFolderPath;
+    }
 
     public Response createConnection(String connectionName, ConnectionConfig connectionConfig) {
         return Response.builder().build(); // fixme: set output
