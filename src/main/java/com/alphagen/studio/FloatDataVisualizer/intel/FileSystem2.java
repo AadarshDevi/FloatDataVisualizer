@@ -111,14 +111,8 @@ public class FileSystem2 {
 
     public Path getSettingsFile() {
         Path settingsPath = APP_SETTINGS_FOLDER.resolve("fdv.settings");
-        try {
-            if (!Files.exists(settingsPath)) {
-                Files.createFile(settingsPath);
-                Settings.writeSettings();
-            }
-        } catch (IOException e) {
-            logger.error("Unable to create Settings file: {}", e.getMessage());
-            logger.error(e.getStackTrace());
+        boolean success = FileManager.createFile(settingsPath);
+        if (!success) {
             return null;
         }
         return settingsPath;
@@ -135,6 +129,18 @@ public class FileSystem2 {
                     logger.error("Unable to create folder: {}", e.getMessage());
                     logger.error(e.getStackTrace());
                 }
+                return false;
+            }
+            return true;
+        }
+
+        public static boolean createFile(Path path) {
+            try {
+                if (Files.exists(path) && Files.isRegularFile(path)) return true;
+                Files.createFile(path);
+            } catch (IOException e) {
+                logger.error("Unable to create Settings file: {}", e.getMessage());
+                logger.error(e.getStackTrace());
                 return false;
             }
             return true;
