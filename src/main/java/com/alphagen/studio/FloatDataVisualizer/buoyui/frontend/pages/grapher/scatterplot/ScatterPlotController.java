@@ -161,7 +161,7 @@ public class ScatterPlotController {
         Platform.runLater(() -> {
             Node node = data.getNode();
             if (node != null) {
-                Tooltip.install(node, new Tooltip("Time: " + time + cc.measurementConfigs()[0].unit() + ", " + cc.measurementConfigs()[measureIndex].name() + ": " + measure + cc.measurementConfigs()[measureIndex].unit()));
+                Tooltip.install(node, new Tooltip("Time: " + time + cc.sensors().getFirst().unit() + ", " + cc.sensors().getFirst().name() + ": " + measure + cc.sensors().get(measureIndex).unit()));
             } else {
                 System.out.println("ERROR: DataPointUI is null!!");
             }
