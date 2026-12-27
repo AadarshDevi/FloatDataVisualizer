@@ -91,7 +91,7 @@ public class FileManager {
 
         ArrayList<Path> list = new ArrayList<>();
 
-        if (validFolder(folderPath))
+        if (!validFolder(folderPath))
             return Response.builder().message("Path given is not a valid folder").processCode(ProcessCode.INVALID_FOLDER_PATH).build();
 
         try (DirectoryStream<Path> configs = Files.newDirectoryStream(folderPath)) {
