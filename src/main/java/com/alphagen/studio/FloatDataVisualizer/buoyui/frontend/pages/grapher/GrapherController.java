@@ -48,34 +48,56 @@ import java.util.concurrent.TimeUnit;
 
 public class GrapherController {
     private static final Logger logger = LogManager.getLogger(GrapherController.class);
-    @FXML public TabPane graphPane;
-    @FXML public Tab controlsTab;
-    @FXML public Tab tableTab;
-    @FXML public Tab terminalTab;
-    @FXML public Button startDataTransfer;
-    @FXML public Button stopDataTransfer;
-    @FXML public HBox checkBoxesContainer;
-    @FXML public Label connection_name_label;
-    @FXML public TableView<DataPoint> tableView;
-    @FXML public Label startFlagLabel;
-    @FXML public Label endFlagLabel;
-    @FXML public TableColumn<DataPoint, String> timeTableCol;
-    @FXML public Label teamInfoLabel;
-    @FXML public Label packetLabel;
-    @FXML public Label baudRateLabel;
-    @FXML public Label serialPortLabel;
-    @FXML public Label rawDataFormatLabel;
-    @FXML public TilePane measurementsTilePane;
-    @FXML public TextArea terminalTextArea;
+    @FXML
+    public TabPane graphPane;
+    @FXML
+    public Tab controlsTab;
+    @FXML
+    public Tab tableTab;
+    @FXML
+    public Tab terminalTab;
+    @FXML
+    public Button startDataTransfer;
+    @FXML
+    public Button stopDataTransfer;
+    @FXML
+    public HBox checkBoxesContainer;
+    @FXML
+    public Label connection_name_label;
+    @FXML
+    public TableView<DataPoint> tableView;
+    @FXML
+    public Label startFlagLabel;
+    @FXML
+    public Label endFlagLabel;
+    @FXML
+    public TableColumn<DataPoint, String> timeTableCol;
+    @FXML
+    public Label teamInfoLabel;
+    @FXML
+    public Label packetLabel;
+    @FXML
+    public Label baudRateLabel;
+    @FXML
+    public Label serialPortLabel;
+    @FXML
+    public Label rawDataFormatLabel;
+    @FXML
+    public TilePane measurementsTilePane;
+    @FXML
+    public TextArea terminalTextArea;
     //	@FXML public ScrollPane terminalScroll;
-    @FXML public ScrollPane configScroll;
+    @FXML
+    public ScrollPane configScroll;
     //	@FXML public ScrollPane tableScroll;
-    @FXML public VBox configVBox;
+    @FXML
+    public VBox configVBox;
     private ConnectionManager readerRunnableManager;
     private SerialConnection serialConnection;
     private SettingsManager sm;
     private RunnableManager database;
-    @Setter private ConnectionConfig connectionConfig;
+    @Setter
+    private ConnectionConfig connectionConfig;
     private DataPointProcessor dpp;
     private RunnableManager userInterfaceUpdater;
 
