@@ -91,4 +91,8 @@ public class IntelAPI {
     public void deleteConnection(String connectionName) {
         CONNECTION_MANAGER.deleteConnection(connectionName);
     }
+
+    public Version getConnectionVersion() {
+        return new Version(3, 0, 0, null);
+    }
 }
