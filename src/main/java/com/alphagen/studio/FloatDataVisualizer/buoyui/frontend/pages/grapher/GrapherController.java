@@ -112,7 +112,7 @@ public class GrapherController {
         checkBoxesContainer.setVisible(false);
         checkBoxesContainer.setManaged(false);
 
-        this.connectionConfig = ConnectionConfig.toNew(Connections.getCurrentConnection());
+        this.connectionConfig = Connections.getCurrentConnection();
 
         if (connectionConfig == null) {
             logger.info("Serial Communication > Null ConnectionConfig");
