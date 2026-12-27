@@ -3,8 +3,6 @@ package com.alphagen.studio.FloatDataVisualizer.floatui.aquasition;
 
 import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
 import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionType;
-import com.alphagen.studio.FloatDataVisualizer.core.data.SystemTheme;
-import com.alphagen.studio.FloatDataVisualizer.core.system.UserSystem;
 import com.alphagen.studio.FloatDataVisualizer.floatui.FontManager;
 import com.alphagen.studio.FloatDataVisualizer.floatui.component.SVG;
 import javafx.geometry.Insets;
@@ -79,9 +77,9 @@ public class ConnectionModule extends Button {
         });
     }
 
-    public ConnectionModule(com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionConfig config) {
-        this(ConnectionConfig.toNew(config));
-    }
+//    public ConnectionModule(ConnectionConfig config) {
+//        this(ConnectionConfig.toNew(config));
+//    }
 
     public void toLight() {
         nameLabel.toLight();
@@ -121,14 +119,14 @@ public class ConnectionModule extends Button {
         )));
     }
 
-    public void setTheme(SystemTheme theme) {
-        switch (theme) {
-            case DARK -> toDark();
-            case LIGHT -> toLight();
-            case SYSTEM -> setTheme(UserSystem.getInstance().getTheme());
-            case null, default -> toLight();
-        }
-    }
+//    public void setTheme(SystemTheme theme) {
+//        switch (theme) {
+//            case DARK -> toDark();
+//            case LIGHT -> toLight();
+//            case SYSTEM -> setTheme(UserSystem.getInstance().getTheme());
+//            case null, default -> toLight();
+//        }
+//    }
 
     static class ConnectionLabel extends Label {
         public ConnectionLabel(String text) {

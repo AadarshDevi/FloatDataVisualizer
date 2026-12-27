@@ -2,9 +2,9 @@ package com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.grapher.sc
 
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.theme.Theme;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.theme.ThemeProcessor;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionConfig;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.Connections;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.StageManager;
+import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
 import com.alphagen.studio.FloatDataVisualizer.core.data.SensorUnit;
 import javafx.application.Platform;
 import javafx.embed.swing.SwingFXUtils;
@@ -32,8 +32,10 @@ public class ScatterPlotController {
     @Getter
     @FXML
     public ScatterChart<Number, Number> scatterPlot;
-    @FXML public ContextMenu contextMenu;
-    @FXML public BorderPane root;
+    @FXML
+    public ContextMenu contextMenu;
+    @FXML
+    public BorderPane root;
     @Getter
     @FXML
     ScrollPane scrollPane;
@@ -159,7 +161,7 @@ public class ScatterPlotController {
         Platform.runLater(() -> {
             Node node = data.getNode();
             if (node != null) {
-                Tooltip.install(node, new Tooltip("Time: " + time + cc.measurementConfigs()[0].unit() + ", " + cc.measurementConfigs()[measureIndex].name() + ": " + measure + cc.measurementConfigs()[measureIndex].unit()));
+                Tooltip.install(node, new Tooltip("Time: " + time + cc.sensors().getFirst().unit() + ", " + cc.sensors().getFirst().name() + ": " + measure + cc.sensors().get(measureIndex).unit()));
             } else {
                 System.out.println("ERROR: DataPointUI is null!!");
             }
@@ -170,6 +172,6 @@ public class ScatterPlotController {
 
     public void reset() {
         oldPacketNum = -1;
-        scatterPlot.getData().removeAll(scatterPlot.getData());
+        scatterPlot.getData().clear();
     }
 }

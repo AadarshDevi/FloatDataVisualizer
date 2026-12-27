@@ -1,12 +1,12 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui.aquasition;
 
 
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionConfig;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.Connections;
+import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
 import com.alphagen.studio.FloatDataVisualizer.floatui.FontManager;
 import com.alphagen.studio.FloatDataVisualizer.floatui.alerts.AlertBox;
 import com.alphagen.studio.FloatDataVisualizer.floatui.component.SVG;
 import com.alphagen.studio.FloatDataVisualizer.intel.AppData;
+import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import javafx.geometry.Bounds;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -128,7 +128,7 @@ public class AcquisitionPage extends BorderPane {
     }
 
     public void loadConnections() {
-        ArrayList<ConnectionConfig> connectionsList = Connections.Processor.readAllConnections();
+        ArrayList<ConnectionConfig> connectionsList = IntelAPI.getInstance().getAllConnections();
 
         if (connectionsList == null) {
             logger.info("There are no connections to load.");
