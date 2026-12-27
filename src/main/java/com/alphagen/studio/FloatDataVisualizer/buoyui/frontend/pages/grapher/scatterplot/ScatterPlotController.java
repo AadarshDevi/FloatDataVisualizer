@@ -172,6 +172,6 @@ public class ScatterPlotController {
 
     public void reset() {
         oldPacketNum = -1;
-        scatterPlot.getData().removeAll(scatterPlot.getData());
+        scatterPlot.getData().clear();
     }
 }
