@@ -50,7 +50,7 @@ public class SettingsManager {
 
     // todo: write settings
     public void writeSettings() {
-        try (PrintWriter pw = new PrintWriter(new File(FolderConstants.SETTINGS.toUri()))) {
+        try (PrintWriter pw = new PrintWriter(IntelAPI.getInstance().getSettingsFile()) {
             pw.println(SettingsField.theme + "=" + ThemeProcessor.getTheme());
             pw.println(SettingsField.terminalAutoscroll + "=" + settingsData.getAutoscrollTerminal());
             pw.println(SettingsField.tableAutoScroll + "=" + settingsData.getAutoscrollTable());
