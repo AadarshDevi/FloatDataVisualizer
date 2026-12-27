@@ -77,9 +77,9 @@ public class ConnectionModule extends Button {
         });
     }
 
-    public ConnectionModule(com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionConfig config) {
-        this(ConnectionConfig.toNew(config));
-    }
+//    public ConnectionModule(ConnectionConfig config) {
+//        this(ConnectionConfig.toNew(config));
+//    }
 
     public void toLight() {
         nameLabel.toLight();
