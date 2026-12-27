@@ -74,6 +74,7 @@ public class ConnectionEditorController {
 
     public void updatePorts(SerialPort[] ports) {
 
+        portMap.clear();
         connectionOptions.setValue(null);
         connectionOptions.getItems().removeAll(connectionOptions.getItems());
 
