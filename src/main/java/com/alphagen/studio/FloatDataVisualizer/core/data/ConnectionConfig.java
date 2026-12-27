@@ -73,7 +73,7 @@ public record ConnectionConfig(
                 .endFlag(oldConfig.floatConfig().endFlag())
                 .teamInfo(TeamInfo.builder()
                         .number(teamInfoSplit[0])
-                        .name(teamInfoSplit[1])
+                        .name(teamInfoSplit.length > 1 ? teamInfoSplit[1] : "")
                         .build()
                 )
                 .sensors(Arrays.stream(oldConfig.measurementConfigs())
