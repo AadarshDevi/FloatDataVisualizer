@@ -1,25 +1,22 @@
-//package com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers;
-//
-//import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
-//import lombok.Getter;
-//import lombok.Setter;
-//
-/// /import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.PlatformDetector;
-/// /import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.constants.FolderConstants;
-//
-//public class Connections {
-//
-//    @Setter
-//    @Getter
-//    private static ConnectionConfig currentConnection;
-//
-//    private static Connections connections;
-//
-//    public static Connections getInstance() {
-//        if (connections == null)
-//            connections = new Connections();
-//        return connections;
-//    }
+package com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers;
+
+import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
+import lombok.Getter;
+import lombok.Setter;
+
+public class Connections {
+
+    @Setter
+    @Getter
+    private static ConnectionConfig currentConnection;
+    
+    private static Connections connections;
+
+    public static Connections getInstance() {
+        if (connections == null)
+            connections = new Connections();
+        return connections;
+    }
 ////
 ////    public boolean create() {
 ////        return true;
@@ -274,4 +271,4 @@
 //////        }
 ////
 ////    }
-//}
+}
