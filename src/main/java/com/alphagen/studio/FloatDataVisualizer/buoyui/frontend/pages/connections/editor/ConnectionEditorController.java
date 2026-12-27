@@ -127,15 +127,19 @@ public class ConnectionEditorController {
                 ConnectionType.SERIAL,
                 portMap.get(connectionOptions.getValue()),
                 Integer.parseInt(baudRate.getText()),
-                SerialPort.getCommPort(connectionOptions.getValue()),
-                ConnectionType.SERIAL,
-                new FloatConfig(
-                        dataFormat.getText().trim().split(",")[0],
-                        dataFormat.getText().trim().split(",")[1],
-                        startFlagTextField.getText().trim(),
-                        endFlagTextField.getText().trim()
-                ),
-                getMeasurementConfigs()
+                startFlagTextField.getText().trim(),
+                endFlagTextField.getText().trim(),
+                TeamInfo.builder()
+                        .number(splitData[0].split("-")[0])
+                        .name(splitData[0].split("-").length > 1 ? splitData[0].split("-")[1] : null)
+                        .build(),
+                Arrays.stream(splitData)
+                        .skip(2)
+                        .map(entry -> entry.trim().split("[()]"))
+                        .map(param -> new SensorUnit(param[0].trim(), param[1].trim()))
+                        .toList(),
+                splitData[1],
+                List.of()
         );
         Connections.setCurrentConnection(connection);
         System.out.println("Connection created: " + connection.connectionName());
