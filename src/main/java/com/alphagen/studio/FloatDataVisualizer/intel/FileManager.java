@@ -12,7 +12,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 
 public class FileManager {
-    private static Logger logger;
+    protected static Logger logger;
 
     // code
     public static boolean createFolder(Path folderPath) {
