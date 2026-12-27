@@ -1,9 +1,5 @@
 package com.alphagen.studio.FloatDataVisualizer.intel;
 
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionConfig;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionType;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.FloatConfig;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.MeasurementConfig;
 import com.alphagen.studio.FloatDataVisualizer.comms.ProcessCode;
 import com.alphagen.studio.FloatDataVisualizer.comms.Response;
 import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
@@ -15,7 +11,6 @@ import java.io.ObjectOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Properties;
 
 public class ConnectionConfigManager extends FileManager {
 
