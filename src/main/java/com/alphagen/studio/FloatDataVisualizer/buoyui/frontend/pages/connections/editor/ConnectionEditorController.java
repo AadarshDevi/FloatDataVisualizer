@@ -76,7 +76,7 @@ public class ConnectionEditorController {
 
         portMap.clear();
         connectionOptions.setValue(null);
-        connectionOptions.getItems().removeAll(connectionOptions.getItems());
+        connectionOptions.getItems().clear();
 
         switch (intelApi.getOS()) {
             case WINDOWS:
