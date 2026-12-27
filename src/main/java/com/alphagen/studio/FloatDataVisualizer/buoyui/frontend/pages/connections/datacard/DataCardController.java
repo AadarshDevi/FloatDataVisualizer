@@ -119,7 +119,7 @@ public class DataCardController extends Controller {
                 serial.setVisible(true);
                 wireless.setVisible(false);
                 break;
-            case WIRELESS:
+            case WIFI:
                 serial.setVisible(false);
                 wireless.setVisible(true);
                 break;
