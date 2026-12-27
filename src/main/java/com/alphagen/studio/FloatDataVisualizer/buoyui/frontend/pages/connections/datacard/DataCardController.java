@@ -109,8 +109,8 @@ public class DataCardController extends Controller {
         name.setText(connectionName);
     }
 
-    private void setPort(SerialPort portName) {
-        port.setText(portName.getSystemPortName());
+    private void setPort(String portName) {
+        port.setText(portName);
     }
 
     private void setConnectionType(ConnectionType connectionType) {
