@@ -28,21 +28,31 @@ import java.io.IOException;
 import java.util.Optional;
 
 public class DataCardController extends Controller {
-	@FXML public Button dataCard;
-	@FXML public Label baudRate;
-	@FXML public Label port;
-	@FXML public Label name;
-	@FXML public Button serial;
-	@FXML public Button wireless;
-	@FXML public ContextMenu connectionOptions;
-	@Getter private ConnectionConfig connectionConfig;
-	@FXML private Tooltip tool_tip_connection_name;
+    @FXML
+    public Button dataCard;
+    @FXML
+    public Label baudRate;
+    @FXML
+    public Label port;
+    @FXML
+    public Label name;
+    @FXML
+    public Button serial;
+    @FXML
+    public Button wireless;
+    @FXML
+    public ContextMenu connectionOptions;
+    @Getter
+    private ConnectionConfig connectionConfig;
+    @FXML
+    private Tooltip tool_tip_connection_name;
 
-	@Getter private boolean isDisabled;
+    @Getter
+    private boolean isDisabled;
 
-	@Setter
-	@Getter
-	private boolean isWorking;
+    @Setter
+    @Getter
+    private boolean isWorking;
 
 	@FXML
 	public void initialize() {
