@@ -50,6 +50,36 @@ public class ConnectionConfigManager extends FileManager {
 
     // todo: get all connections
     public ArrayList<ConnectionConfig> getConnections() {
+
+        Response readConnectionsResponse = readFiles(connectionsFolderPath, FLOAT_CONNECTION_FILE_EXTENSION);
+
+        if (readConnectionsResponse.processCode() != ProcessCode.SUCCESS) {
+            return null;
+        }
+
+        @SuppressWarnings("unchecked")
+        ArrayList<Path> paths = (ArrayList<Path>) readConnectionsResponse.attachment();
+
+        if (paths.isEmpty()) {
+            return null;
+        }
+
+        ArrayList<ConnectionConfig> connectionConfigs = new ArrayList<>();
+
+        for (Path path : paths) {
+            try (InputStream inputStream = Files.newInputStream(path)) {
+                Properties properties = new Properties();
+                properties.load(inputStream);
+
+                ConnectionConfig connectionConfig = parseConnection(properties);
+
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        return null;
+    }
         return null;
     }
 }
