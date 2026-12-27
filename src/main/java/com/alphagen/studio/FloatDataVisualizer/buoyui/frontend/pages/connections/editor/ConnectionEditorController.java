@@ -122,6 +122,10 @@ public class ConnectionEditorController {
         String[] splitData = dataFormat.getText().split(",");
         ConnectionConfig connection = new ConnectionConfig(
                 connectionName.getText(),
+                intelApi.getOS(),
+                intelApi.getConnectionVersion(),
+                ConnectionType.SERIAL,
+                portMap.get(connectionOptions.getValue()),
                 Integer.parseInt(baudRate.getText()),
                 SerialPort.getCommPort(connectionOptions.getValue()),
                 ConnectionType.SERIAL,
