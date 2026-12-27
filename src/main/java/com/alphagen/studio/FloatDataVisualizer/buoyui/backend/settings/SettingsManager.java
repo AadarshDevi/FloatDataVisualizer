@@ -31,7 +31,7 @@ public class SettingsManager {
 
         properties = new Properties();
         try {
-            properties.load(new FileInputStream(new File(FolderConstants.SETTINGS.toUri())));
+            properties.load(new FileInputStream(IntelAPI.getInstance().getSettingsFile().toFile().toString()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -54,6 +54,7 @@ public class SettingsManager {
             pw.println(SettingsField.theme + "=" + ThemeProcessor.getTheme());
             pw.println(SettingsField.terminalAutoscroll + "=" + settingsData.getAutoscrollTerminal());
             pw.println(SettingsField.tableAutoScroll + "=" + settingsData.getAutoscrollTable());
+        try (BufferedWriter writer = new BufferedWriter(new PrintWriter(new FileOutputStream(IntelAPI.getInstance().getSettingsFile().toFile())))) {
         } catch (FileNotFoundException e) {
             System.err.println("Unable to find settings file.");
         }
