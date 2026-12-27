@@ -11,6 +11,7 @@ import lombok.Getter;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.ObjectOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -27,6 +28,12 @@ public class ConnectionConfigManager extends FileManager {
     }
 
     public Response createConnection(com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig connectionConfig) {
+        Path connectionConfigPath = connectionsFolderPath.resolve(connectionConfig.name() + FLOAT_CONNECTION_FILE_EXTENSION);
+        try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(Files.newOutputStream(connectionConfigPath))) {
+            objectOutputStream.writeObject(connectionConfig);
+        } catch (IOException e) {
+            // logs
+        }
         return Response.builder().build(); // fixme: set output
     }
 
