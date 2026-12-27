@@ -241,7 +241,7 @@ public class ConnectionsController {
         Button dataCard = DataCardManager.createDataCard(Connections.getCurrentConnection());
         connections.getChildren().add(dataCard);
 
-        Response response = intelAPI.createConnection(com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig.toNew(currentConnectionConfig));
+        Response response = intelAPI.createConnection(currentConnectionConfig);
         if (response.processCode() != ProcessCode.SUCCESS) {
             LOGGER.error("Connection Writing Failed");
             Alert alert = new Alert(Alert.AlertType.ERROR);
