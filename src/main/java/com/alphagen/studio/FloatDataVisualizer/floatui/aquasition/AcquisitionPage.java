@@ -128,10 +128,7 @@ public class AcquisitionPage extends BorderPane {
     }
 
     public void loadConnections() {
-        ArrayList<ConnectionConfig> connectionsList = (ArrayList<ConnectionConfig>) IntelAPI.getInstance()
-                .getAllConnections().stream()
-                .map(com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig::toOld)
-                .toList();
+        ArrayList<ConnectionConfig> connectionsList = IntelAPI.getInstance().getAllConnections();
 
         if (connectionsList == null) {
             logger.info("There are no connections to load.");
