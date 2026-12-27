@@ -26,9 +26,6 @@ public class Main extends Application {
         intelAPI.getSettingsFile();
 
         StageManager.setMainStage(stage);
-//        UserSystem userSystem = UserSystem.getInstance();
-//        userSystem.detectOS();
-//        PlatformDetector.detectPlatform(); // todo replace with user system
 
         logger.info("Initializing Backend");
 
@@ -39,14 +36,6 @@ public class Main extends Application {
 
         // todo: read settings file
         SettingsManager sm = SettingsManager.getInstance();
-
-
-//        AcquisitionPage acquisitionPage = new AcquisitionPage();
-//        acquisitionPage.loadConnections();
-//        Scene scene = new Scene(acquisitionPage);
-//        scene.setFill(Color.TRANSPARENT);
-//
-//        StageUtil.customTitleBarDrag(stage, scene, acquisitionPage.getTitleBar());
 
         StageManager.setConnectionsScene();
         Scene scene = StageManager.getConnectionsScene();
