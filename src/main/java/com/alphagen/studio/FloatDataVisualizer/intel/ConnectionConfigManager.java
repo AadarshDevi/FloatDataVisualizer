@@ -82,7 +82,7 @@ public class ConnectionConfigManager extends FileManager {
             }
         }
 
-        return null;
+        return connectionConfigs;
     }
 
     private ConnectionConfig parseConnection(Properties properties) {
