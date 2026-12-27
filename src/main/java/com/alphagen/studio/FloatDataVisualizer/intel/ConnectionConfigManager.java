@@ -23,7 +23,7 @@ public class ConnectionConfigManager extends FileManager {
     }
 
     public Response createConnection(com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig connectionConfig) {
-        Path connectionConfigPath = connectionsFolderPath.resolve(connectionConfig.name() + FLOAT_CONNECTION_FILE_EXTENSION);
+        Path connectionConfigPath = getConnectionPath(connectionConfig.name());
         try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(Files.newOutputStream(connectionConfigPath))) {
             objectOutputStream.writeObject(connectionConfig);
         } catch (IOException e) {
@@ -189,7 +189,7 @@ public class ConnectionConfigManager extends FileManager {
                     .build();
         }
 
-        Path connectionPath = Path.of(connectionName);
+        Path connectionPath = getConnectionPath(connectionName);
 
         if (!validFile(connectionPath)) {
             return Response.builder()
@@ -206,5 +206,9 @@ public class ConnectionConfigManager extends FileManager {
         return Response.builder()
                 .processCode(ProcessCode.SUCCESS)
                 .build();
+    }
+
+    private Path getConnectionPath(String connectionName) {
+        return connectionsFolderPath.resolve(connectionName + FLOAT_CONNECTION_FILE_EXTENSION);
     }
 }
