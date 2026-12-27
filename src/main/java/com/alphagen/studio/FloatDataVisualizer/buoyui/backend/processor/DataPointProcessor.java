@@ -9,9 +9,11 @@ import java.util.concurrent.LinkedBlockingQueue;
 
 public class DataPointProcessor implements Runnable {
 
-	@Getter private final LinkedBlockingQueue<DataPoint> parsedArray = new LinkedBlockingQueue<>();
-	@Getter private final LinkedBlockingQueue<String> rawArray = new LinkedBlockingQueue<>();
-	private final LinkedBlockingQueue<DataPoint> storedArray = new LinkedBlockingQueue<>();
+    @Getter
+    private final LinkedBlockingQueue<DataPoint> parsedArray = new LinkedBlockingQueue<>();
+    @Getter
+    private final LinkedBlockingQueue<String> rawArray = new LinkedBlockingQueue<>();
+    private final LinkedBlockingQueue<DataPoint> storedArray = new LinkedBlockingQueue<>();
 
 	@Override
 	public void run() {
