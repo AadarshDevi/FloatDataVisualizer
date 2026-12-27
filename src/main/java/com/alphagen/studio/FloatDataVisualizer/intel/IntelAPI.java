@@ -81,7 +81,13 @@ public class IntelAPI {
     }
 
     public ArrayList<ConnectionConfig> getAllConnections() {
-        return CONNECTION_MANAGER.getConnections();
+        if (CONNECTION_MANAGER.getConnections() == null) {
+            return null;
+        }
+        return (ArrayList<ConnectionConfig>) CONNECTION_MANAGER.getConnections()
+                .stream()
+                .map(ConnectionConfig::toNew)
+                .toList();
     }
 
     public Path getConnectionsFolder() {
