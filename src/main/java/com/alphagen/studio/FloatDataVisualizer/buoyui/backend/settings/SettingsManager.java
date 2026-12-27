@@ -50,13 +50,18 @@ public class SettingsManager {
 
     // todo: write settings
     public void writeSettings() {
-        try (PrintWriter pw = new PrintWriter(IntelAPI.getInstance().getSettingsFile()) {
-            pw.println(SettingsField.theme + "=" + ThemeProcessor.getTheme());
-            pw.println(SettingsField.terminalAutoscroll + "=" + settingsData.getAutoscrollTerminal());
-            pw.println(SettingsField.tableAutoScroll + "=" + settingsData.getAutoscrollTable());
         try (BufferedWriter writer = new BufferedWriter(new PrintWriter(new FileOutputStream(IntelAPI.getInstance().getSettingsFile().toFile())))) {
+            writer.write(SettingsField.theme + "=" + ThemeProcessor.getTheme());
+            writer.newLine();
+            writer.write(SettingsField.terminalAutoscroll + "=" + settingsData.getAutoscrollTerminal());
+            writer.newLine();
+            writer.write(SettingsField.tableAutoScroll + "=" + settingsData.getAutoscrollTable());
         } catch (FileNotFoundException e) {
-            System.err.println("Unable to find settings file.");
+            LogManager.getLogger(SettingsManager.class).error("Unable to find Settings file: {}", e.getMessage());
+            LogManager.getLogger(SettingsManager.class).error(e.getStackTrace());
+        } catch (IOException e) {
+            LogManager.getLogger(SettingsManager.class).error("IOException: {}", e.getMessage());
+            LogManager.getLogger(SettingsManager.class).error(e.getStackTrace());
         }
     }
 
