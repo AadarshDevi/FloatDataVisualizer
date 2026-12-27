@@ -26,7 +26,7 @@ public class ConnectionConfigManager extends FileManager {
         this.connectionsFolderPath = connectionsFolderPath;
     }
 
-    public Response createConnection(String connectionName, com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig connectionConfig) {
+    public Response createConnection(com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig connectionConfig) {
         return Response.builder().build(); // fixme: set output
     }
 
