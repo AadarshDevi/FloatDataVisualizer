@@ -435,19 +435,38 @@ public class ConnectionEditorController {
         startFlagTextField.setText("--start-data-transfer");
         endFlagTextField.setText("--end-data-transfer");
 
-        if (cc.getCurrentConnectionConfig() == null) {
-            return;
-        }
+//        switch (intelApi.getOS()) {
+//            case WINDOWS:
+//                connectionOptions.setValue(SerialPort.getCommPorts()[0].getSystemPortName());
+//                break;
+//            case MACOS:
+//                SerialPort[] ports = SerialPort.getCommPorts();
+//                for (SerialPort port : ports) {
+//                    if (port.getSystemPortName().contains("cu.usb")) {
+//                        connectionOptions.setValue(port.getSystemPortName());
+//                        break;
+//                    }
+//                }
+//                break;
+//            case LINUX:
+//                // todo: use ubuntu to figure out the things
+//                break;
+//        }
+//
+//        ConnectionsController cc = ControllerManager.getConnectionsController();
+//
+//        if (cc.getCurrentConnectionConfig() == null) {
+//        }
 
-        ConnectionConfig ccg = cc.getCurrentConnectionConfig();
-        connectionName.setText(ccg.connectionName());
-        baudRate.setText(Integer.toString(ccg.baudRate()));
-        connectionOptions.setValue(ccg.port().getSystemPortName());
-
-        FloatConfig fcg = ccg.floatConfig();
-        dataFormat.setText(fcg.teamData() + "," + fcg.pkt() + "," + ccg.measurementConfigs()[0].name() + "(" + ccg.measurementConfigs()[0].unit() + ")");
-        startFlagTextField.setText(fcg.startFlag());
-        endFlagTextField.setText(fcg.endFlag());
+//        ConnectionConfig ccg = cc.getCurrentConnectionConfig();
+//        connectionName.setText(ccg.connectionName());
+//        baudRate.setText(Integer.toString(ccg.baudRate()));
+//        connectionOptions.setValue(ccg.port().getSystemPortName());
+//
+//        FloatConfig fcg = ccg.floatConfig();
+//        dataFormat.setText(fcg.teamData() + "," + fcg.pkt() + "," + ccg.measurementConfigs()[0].name() + "(" + ccg.measurementConfigs()[0].unit() + ")");
+//        startFlagTextField.setText(fcg.startFlag());
+//        endFlagTextField.setText(fcg.endFlag());
 
     }
 
