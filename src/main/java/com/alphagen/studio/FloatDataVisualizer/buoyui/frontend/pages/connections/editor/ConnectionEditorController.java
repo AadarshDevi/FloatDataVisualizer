@@ -426,14 +426,14 @@ public class ConnectionEditorController {
     public void autoFill() {
 
         // fixme: removed this
-        connectionName.setText("Serial Connection ");
-        baudRate.setText("115200");
+//        connectionName.setText("Serial Connection ");
+//        baudRate.setText("115200");
         connectionOptions.getItems().stream()
                 .findFirst()
                 .ifPresent(connectionOptions::setValue);
-        dataFormat.setText("PN12-MiramarWaterJets,pkt-,Time(s),Depth(m),Pressure(kPa)");
-        startFlagTextField.setText("--start-data-transfer");
-        endFlagTextField.setText("--end-data-transfer");
+//        dataFormat.setText("PN12-MiramarWaterJets,pkt-,Time(s),Depth(m),Pressure(kPa)");
+//        startFlagTextField.setText("--start-data-transfer");
+//        endFlagTextField.setText("--end-data-transfer");
 
 //        switch (intelApi.getOS()) {
 //            case WINDOWS:
