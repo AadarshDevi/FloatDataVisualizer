@@ -13,6 +13,7 @@ import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.connections
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.connections.editor.ConnectionEditorController;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.grapher.GrapherController;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.util.StageUtil;
+import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import com.fazecast.jSerialComm.SerialPort;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
