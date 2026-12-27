@@ -2,9 +2,9 @@ package com.alphagen.studio.FloatDataVisualizer.buoyui.backend.settings;
 
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.theme.Theme;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.theme.ThemeProcessor;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.constants.FolderConstants;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import lombok.Getter;
+import org.apache.logging.log4j.LogManager;
 
 import java.io.*;
 import java.util.Properties;
