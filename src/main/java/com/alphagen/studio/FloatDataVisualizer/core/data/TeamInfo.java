@@ -2,6 +2,8 @@ package com.alphagen.studio.FloatDataVisualizer.core.data;
 
 import lombok.Builder;
 
+import java.io.Serializable;
+
 /**
  * The team name and number stored as a record.
  * <p>
@@ -11,10 +13,7 @@ import lombok.Builder;
  * @param name   name of the team
  */
 @Builder
-public record TeamInfo(
-        String number,
-        String name
-) {
+public record TeamInfo(String number, String name) implements Serializable {
     @Override
     public String toString() {
         return number + "-" + name;

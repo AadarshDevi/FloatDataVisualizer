@@ -1,6 +1,9 @@
 package com.alphagen.studio.FloatDataVisualizer.intel;
 
 public record Version(int major, int minor, int patch, String build) {
+import java.io.Serializable;
+
+public record Version(int major, int minor, int patch, String build) implements Serializable {
     public static Version valueOf(String connectionVersion) {
         String[] split = connectionVersion.split(".");
         return new Version(Integer.parseInt(split[0]), Integer.parseInt(split[1]), Integer.parseInt(split[2]), null);

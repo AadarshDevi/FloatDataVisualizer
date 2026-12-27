@@ -10,6 +10,7 @@ import lombok.Builder;
 import lombok.Singular;
 import org.apache.logging.log4j.LogManager;
 
+import java.io.Serializable;
 import java.util.Arrays;
 import java.util.List;
 
@@ -49,7 +50,7 @@ public record ConnectionConfig(
         TeamInfo teamInfo,
         @Singular List<SensorUnit> sensors,
         @Singular List<Integer> commands
-) {
+) implements Serializable {
 
     /**
      * Converts the old BuoyUI.ConnectionConfig to the newer Core.ConnectionConfig
