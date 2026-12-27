@@ -273,7 +273,8 @@ public class GrapherController {
         readerRunnableManager.start();
 
         for (int i = 3; i < graphPane.getTabs().size(); i++) {
-            ((ScatterPlotController) graphPane.getTabs().get(i).getProperties().get("plot_controller")).reset();
+            ScatterPlotController scatterplot = ((ScatterPlotController) graphPane.getTabs().get(i).getProperties().get("plot_controller"));
+            if (scatterplot != null) scatterplot.reset();
         }
 
         tableView.getItems().removeAll(tableView.getItems());
