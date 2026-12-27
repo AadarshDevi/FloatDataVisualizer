@@ -1,8 +1,15 @@
 package com.alphagen.studio.FloatDataVisualizer.intel;
 
-public record Version(int major, int minor, int patch, String build) {
 import java.io.Serializable;
 
+/**
+ * A version of some object or project or anything that needs a version number
+ *
+ * @param major the major version, increased for braking (incompatible) changes
+ * @param minor the minor version, increased for new but backwards-compatible changes
+ * @param patch the patch version, increased for any backwards-compatibility bug fixes
+ * @param build the identifier of the specific build, like the build number
+ */
 public record Version(int major, int minor, int patch, String build) implements Serializable {
     public static Version valueOf(String connectionVersion) {
         String[] split = connectionVersion.split(".");
