@@ -1,5 +1,6 @@
-package com.alphagen.studio.FloatDataVisualizer.intel;
+package com.alphagen.studio.FloatDataVisualizer.intel.file;
 
+import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -16,7 +17,7 @@ public class SettingsManager extends FileManager {
     }
 
     public void readSettings() {
-        
+
     }
 
     public record AppSettings(

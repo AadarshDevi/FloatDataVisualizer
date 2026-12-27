@@ -1,14 +1,15 @@
-package com.alphagen.studio.FloatDataVisualizer.intel;
+package com.alphagen.studio.FloatDataVisualizer.intel.file;
 
 import com.alphagen.studio.FloatDataVisualizer.comms.ProcessCode;
 import com.alphagen.studio.FloatDataVisualizer.comms.Response;
+import com.alphagen.studio.FloatDataVisualizer.intel.AppData;
+import com.alphagen.studio.FloatDataVisualizer.intel.IntelSystem;
 import lombok.Getter;
-import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.nio.file.Path;
 
-public class FileSystem2 {
+public class FileSystem2 extends FileManager {
 
     private static final Path SYSTEM_HOME = Path.of(System.getProperty("user.home"));
     private static Logger logger;
@@ -77,10 +78,6 @@ public class FileSystem2 {
                     .resolve("logs");
             default -> null;
         };
-    }
-
-    public void setLogger() {
-        logger = LogManager.getLogger(FileSystem2.class);
     }
 
     public Response generateSystemFolders() {

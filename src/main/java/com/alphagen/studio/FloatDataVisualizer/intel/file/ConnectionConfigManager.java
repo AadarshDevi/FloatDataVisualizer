@@ -1,8 +1,9 @@
-package com.alphagen.studio.FloatDataVisualizer.intel;
+package com.alphagen.studio.FloatDataVisualizer.intel.file;
 
 import com.alphagen.studio.FloatDataVisualizer.comms.ProcessCode;
 import com.alphagen.studio.FloatDataVisualizer.comms.Response;
 import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
+import com.alphagen.studio.FloatDataVisualizer.intel.InputManager;
 import lombok.Getter;
 
 import java.io.IOException;

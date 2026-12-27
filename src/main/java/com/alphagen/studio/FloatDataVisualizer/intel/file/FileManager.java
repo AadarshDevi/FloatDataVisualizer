@@ -1,4 +1,4 @@
-package com.alphagen.studio.FloatDataVisualizer.intel;
+package com.alphagen.studio.FloatDataVisualizer.intel.file;
 
 import com.alphagen.studio.FloatDataVisualizer.comms.ProcessCode;
 import com.alphagen.studio.FloatDataVisualizer.comms.Response;
@@ -44,7 +44,7 @@ public class FileManager {
         return true;
     }
 
-    protected static void setLogger() {
+    public static void setLogger() {
         logger = LogManager.getLogger(FileManager.class);
     }
 
