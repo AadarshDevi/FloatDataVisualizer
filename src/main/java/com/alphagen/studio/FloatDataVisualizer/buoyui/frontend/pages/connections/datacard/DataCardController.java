@@ -130,16 +130,17 @@ public class DataCardController extends Controller {
     }
 
     public void invalidConnection() {
-        if (connectionConfig == null || !SerialPort.getCommPort(connectionConfig.port()).openPort()) {
-            isWorking = false;
-            isDisabled = true;
-            dataCard.setOpacity(0.4);
-        } else {
-            isWorking = true;
-            isDisabled = false;
-            SerialPort.getCommPort(connectionConfig.port()).closePort();
-            dataCard.setOpacity(1);
+        boolean works = false;
+
+        if (connectionConfig != null) {
+            SerialPort port = SerialPort.getCommPort(connectionConfig.port());
+            works = port.openPort();
+            if (port.isOpen()) port.closePort();
         }
+
+        isWorking = works;
+        isDisabled = !works;
+        dataCard.setOpacity(works ? 1 : 0.4);
     }
 
     @FXML
