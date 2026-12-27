@@ -12,6 +12,7 @@ import com.alphagen.studio.FloatDataVisualizer.core.data.TeamInfo;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import com.fazecast.jSerialComm.SerialPort;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -53,6 +54,8 @@ public class ConnectionEditorController {
     TextField endFlagTextField;
     @FXML
     BorderPane root;
+    @FXML
+    Button autoFillButton;
     private IntelAPI intelApi;
 
     @FXML
@@ -60,6 +63,8 @@ public class ConnectionEditorController {
         intelApi = IntelAPI.getInstance();
         resetErrorLabels();
         updatePorts(SerialPort.getCommPorts());
+        autoFillButton.setVisible(false);
+        autoFillButton.setManaged(false);
     }
 
     public void resetErrorLabels() {
