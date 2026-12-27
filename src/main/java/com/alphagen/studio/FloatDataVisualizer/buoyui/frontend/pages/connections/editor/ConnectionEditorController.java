@@ -119,6 +119,7 @@ public class ConnectionEditorController {
             return;
         }
 
+        String[] splitData = dataFormat.getText().split(",");
         ConnectionConfig connection = new ConnectionConfig(
                 connectionName.getText(),
                 Integer.parseInt(baudRate.getText()),
