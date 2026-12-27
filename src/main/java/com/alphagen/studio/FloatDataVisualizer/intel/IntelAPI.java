@@ -93,4 +93,8 @@ public class IntelAPI {
     public Path getConnectionsFolder() {
         return FILE_SYSTEM.getConnectionsFolder();
     }
+
+    public void deleteConnection(String connectionName) {
+        CONNECTION_MANAGER.deleteConnection(connectionName);
+    }
 }
