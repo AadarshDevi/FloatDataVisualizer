@@ -32,8 +32,10 @@ public class ScatterPlotController {
     @Getter
     @FXML
     public ScatterChart<Number, Number> scatterPlot;
-    @FXML public ContextMenu contextMenu;
-    @FXML public BorderPane root;
+    @FXML
+    public ContextMenu contextMenu;
+    @FXML
+    public BorderPane root;
     @Getter
     @FXML
     ScrollPane scrollPane;
