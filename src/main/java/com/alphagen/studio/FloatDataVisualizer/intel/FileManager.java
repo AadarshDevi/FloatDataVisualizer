@@ -123,11 +123,8 @@ public class FileManager {
                 Files.deleteIfExists(config);
             }
         } catch (IOException e) {
-            if (logger != null) {
-                logger.error("Unable to get files from folder: {}", folderPath.toString());
-                logger.error(e.getStackTrace());
-                return Response.builder().message("Path given is not a valid folder").processCode(ProcessCode.INVALID_FOLDER_PATH).build();
-            }
+            if (logger != null) logger.error("Unable to get files from folder: {}", folderPath.toString(), e);
+            return Response.builder().message("Path given is not a valid folder").processCode(ProcessCode.INVALID_FOLDER_PATH).build();
         }
         return Response.builder().processCode(ProcessCode.SUCCESS).build();
     }
