@@ -142,7 +142,7 @@ public class ConnectionEditorController {
                 List.of()
         );
         Connections.setCurrentConnection(connection);
-        System.out.println("Connection created: " + connection.connectionName());
+        System.out.println("Connection created: " + connection.name());
         Stage stage = StageManager.getConnectionCreatorStage();
         stage.close();
     }
