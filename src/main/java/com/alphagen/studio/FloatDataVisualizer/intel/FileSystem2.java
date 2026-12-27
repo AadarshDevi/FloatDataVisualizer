@@ -6,14 +6,14 @@ import lombok.Getter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class FileSystem2 {
 
     private static final Path SYSTEM_HOME = Path.of(System.getProperty("user.home"));
     private static Logger logger;
+    @Getter
+    private final String APP_CONNECTION_CONFIG_DATA_FOLDER = "connections";
     @Getter
     private final Path APP_SETTINGS_FOLDER;
     @Getter
@@ -22,6 +22,7 @@ public class FileSystem2 {
     private final Path APP_LOG_FOLDER;
     private final String APP_FOLDER_NAME = AppData.APP_NAME;
     private final String APP_FOLDER_VERSION = AppData.APP_RELEASE_VERSION.toString();
+    private Path connectionsFolder;
 
     {
         System.out.printf("[%s v%s]\n", APP_FOLDER_NAME, APP_FOLDER_VERSION);
@@ -118,32 +119,8 @@ public class FileSystem2 {
         return settingsPath;
     }
 
-    static class FileManager {
-        // code
-        public static boolean createFolder(Path path) {
-            try {
-                if (Files.exists(path) && Files.isDirectory(path)) return true;
-                Files.createDirectories(path);
-            } catch (IOException e) {
-                if (logger != null) {
-                    logger.error("Unable to create folder: {}", e.getMessage());
-                    logger.error(e.getStackTrace());
-                }
-                return false;
-            }
-            return true;
-        }
-
-        public static boolean createFile(Path path) {
-            try {
-                if (Files.exists(path) && Files.isRegularFile(path)) return true;
-                Files.createFile(path);
-            } catch (IOException e) {
-                logger.error("Unable to create Settings file: {}", e.getMessage());
-                logger.error(e.getStackTrace());
-                return false;
-            }
-            return true;
-        }
+    public Path getConnectionsFolder() {
+        if (connectionsFolder == null) connectionsFolder = getDataFolder(getAPP_CONNECTION_CONFIG_DATA_FOLDER());
+        return connectionsFolder;
     }
 }

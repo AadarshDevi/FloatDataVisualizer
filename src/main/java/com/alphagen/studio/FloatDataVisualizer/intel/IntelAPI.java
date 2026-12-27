@@ -1,9 +1,11 @@
 package com.alphagen.studio.FloatDataVisualizer.intel;
 
 import com.alphagen.studio.FloatDataVisualizer.comms.Response;
+import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
 import lombok.Getter;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 public class IntelAPI {
     private static IntelAPI instance;
@@ -11,10 +13,16 @@ public class IntelAPI {
     private final FileSystem2 FILE_SYSTEM;
     @Getter
     private final IntelSystem INTEL_SYSTEM;
+    @Getter
+    private final SettingsManager SETTINGS_MANAGER;
+    @Getter
+    private final ConnectionConfigManager CONNECTION_MANAGER;
 
     public IntelAPI() {
         INTEL_SYSTEM = new IntelSystem();
         FILE_SYSTEM = new FileSystem2(INTEL_SYSTEM.getOPERATING_SYSTEM());
+        SETTINGS_MANAGER = new SettingsManager();
+        CONNECTION_MANAGER = new ConnectionConfigManager();
     }
 
     public static IntelAPI getInstance() {
@@ -33,12 +41,10 @@ public class IntelAPI {
         return FILE_SYSTEM.getAPP_SETTINGS_FOLDER();
     }
 
-    public Path getConnectionsFolder() {
-        return FILE_SYSTEM.getDataFolder("connections");
-    }
-
-    public void setFileSystemLogger() {
+    public void setupAPI() {
         FILE_SYSTEM.setLogger();
+        FileManager.setLogger();
+        CONNECTION_MANAGER.setConnectionFolderPath(FILE_SYSTEM.getConnectionsFolder());
     }
 
     public Path getSettingsFile() {
@@ -49,6 +55,10 @@ public class IntelAPI {
         return FILE_SYSTEM.generateSystemFolders();
     }
 
+    public IntelSystem.OperatingSystem getOS() {
+        return INTEL_SYSTEM.getOPERATING_SYSTEM();
+    }
+
     // todo: write a good shutdown method
     public void shutdown() {
         // save configs and data
@@ -56,5 +66,33 @@ public class IntelAPI {
         // close ui
         // close all processes in core
         // exit with JFX Platform or JDK System
+    }
+
+    public Response createConnection(ConnectionConfig connectionConfig) {
+        return CONNECTION_MANAGER.createConnection(connectionConfig);
+    }
+
+    public Response checkConnectionName(String connectionName) {
+        return CONNECTION_MANAGER.checkConnectionName(connectionName, FILE_SYSTEM.getConnectionsFolder());
+    }
+
+    public Response deleteAll() {
+        return CONNECTION_MANAGER.deleteAll();
+    }
+
+    public ArrayList<ConnectionConfig> getAllConnections() {
+        return CONNECTION_MANAGER.getConnections();
+    }
+
+    public Path getConnectionsFolder() {
+        return FILE_SYSTEM.getConnectionsFolder();
+    }
+
+    public void deleteConnection(String connectionName) {
+        CONNECTION_MANAGER.deleteConnection(connectionName);
+    }
+
+    public Version getConnectionVersion() {
+        return new Version(3, 0, 0, null);
     }
 }

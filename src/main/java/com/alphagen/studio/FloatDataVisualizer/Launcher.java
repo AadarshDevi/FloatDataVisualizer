@@ -12,7 +12,7 @@ public class Launcher {
     static void main(String[] args) {
         IntelAPI intelAPI = IntelAPI.getInstance();
         System.setProperty("app.log.dir", intelAPI.getLogFolder().toString());
-        intelAPI.setFileSystemLogger();
+        intelAPI.setupAPI();
 
         final Logger LOGGER = LogManager.getLogger(Launcher.class);
 
@@ -21,7 +21,7 @@ public class Launcher {
             // todo use a better exit app
             LOGGER.error("Unable to create folder: {}", folderCreationResponse.message());
             LOGGER.error("Exited FloatData Visualizer with code {}", ProcessCode.FOLDER_CREATION_EXCEPTION);
-            System.exit(ProcessCode.FOLDER_CREATION_EXCEPTION);
+            System.exit(ProcessCode.FOLDER_CREATION_EXCEPTION.name().hashCode());
         }
 
         LOGGER.info("Starting FloatDataVisualizer...");

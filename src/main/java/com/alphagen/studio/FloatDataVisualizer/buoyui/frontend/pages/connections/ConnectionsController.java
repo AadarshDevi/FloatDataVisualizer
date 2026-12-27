@@ -3,9 +3,6 @@ package com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.connection
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.theme.Theme;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.theme.ThemeProcessor;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.constants.Debug;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.constants.FolderConstants;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionConfig;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.FloatConfig;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.settings.SettingsManager;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.Connections;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.ControllerManager;
@@ -15,6 +12,10 @@ import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.PageConstan
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.connections.datacard.DataCardController;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.connections.editor.ConnectionEditorController;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.util.StageUtil;
+import com.alphagen.studio.FloatDataVisualizer.comms.ProcessCode;
+import com.alphagen.studio.FloatDataVisualizer.comms.Response;
+import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
+import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import com.fazecast.jSerialComm.SerialPort;
 import javafx.application.Platform;
 import javafx.collections.ObservableList;
@@ -38,7 +39,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.io.IOException;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Optional;
 import java.util.concurrent.ExecutorService;
@@ -47,27 +47,41 @@ import java.util.concurrent.Executors;
 public class ConnectionsController {
 
     private static final Logger LOGGER = LogManager.getLogger(ConnectionsController.class);
-    @Getter private final ExecutorService serialPortWatcher = Executors.newSingleThreadExecutor();
-    @FXML public TilePane connections;
-    @FXML public Button import_connection_s;
-    @FXML public Button button_theme_change; // todo: implement
-    @FXML public Button button_fullscreen;
-    @FXML public Button button_user_manual; // todo: implement
-    @FXML public SVGPath fullscreen;
-    @FXML public SVGPath windowedScreen;
-    @FXML public ScrollPane scrollPane;
-    @FXML public SVGPath lightTheme; // todo: implement
-    @FXML public SVGPath darkTheme; // todo: implement
+    @Getter
+    private final ExecutorService serialPortWatcher = Executors.newSingleThreadExecutor();
+    @FXML
+    public TilePane connections;
+    @FXML
+    public Button import_connection_s;
+    @FXML
+    public Button button_theme_change; // todo: implement
+    @FXML
+    public Button button_fullscreen;
+    @FXML
+    public Button button_user_manual; // todo: implement
+    @FXML
+    public SVGPath fullscreen;
+    @FXML
+    public SVGPath windowedScreen;
+    @FXML
+    public ScrollPane scrollPane;
+    @FXML
+    public SVGPath lightTheme; // todo: implement
+    @FXML
+    public SVGPath darkTheme; // todo: implement
+    IntelAPI intelAPI;
     @Setter
     @Getter
     private ConnectionConfig currentConnectionConfig;
     @Setter
-    @Getter
-    private FloatConfig currentFloatConfig;
-    @FXML private BorderPane root;
+//    @Getter
+//    private FloatConfig currentFloatConfig;
+    @FXML
+    private BorderPane root;
 
     @FXML
     public void initialize() {
+        intelAPI = IntelAPI.getInstance();
         if (!Debug.useWindowModes) {
             button_fullscreen.setDisable(true);
             button_fullscreen.setVisible(false);
@@ -140,8 +154,6 @@ public class ConnectionsController {
             button.getStylesheets().clear(); // testme: theme
             button.getStylesheets().add(ThemeProcessor.getThemeCSS().toString()); // testme: theme
         }
-
-//		System.out.println("New theme: " + ThemeProcessor.getTheme());
     }
 
     public void setThemeCSS() {
@@ -166,7 +178,6 @@ public class ConnectionsController {
         Stage appStage = StageManager.getMainStage();
         double oldWidth = scrollPane.getWidth() - 24;
         double oldHeight = scrollPane.getHeight();
-//		System.out.println("oldWidth: " + oldWidth + " oldHeight: " + oldHeight);
         if (appStage.isFullScreen()) {
             appStage.setFullScreen(false);
             fullscreen.setVisible(true);
@@ -179,7 +190,6 @@ public class ConnectionsController {
 
         double newWidth = scrollPane.getWidth() - 24;
         double newHeight = (oldHeight * newWidth) / oldWidth;
-//		System.out.println("newWidth: " + newWidth + " newHeight: " + newHeight);
         connections.setPrefWidth(newWidth);
         connections.setPrefHeight(newHeight);
     }
@@ -232,9 +242,8 @@ public class ConnectionsController {
         Button dataCard = DataCardManager.createDataCard(Connections.getCurrentConnection());
         connections.getChildren().add(dataCard);
 
-        Path filePath = FolderConstants.CONNECTIONS.resolve(currentConnectionConfig.connectionName() + FolderConstants.FLOAT_CONNECTION_FILE_EXTENSION);
-        boolean success = Connections.Processor.writeConnection(filePath, currentConnectionConfig);
-        if (!success) {
+        Response response = intelAPI.createConnection(currentConnectionConfig);
+        if (response.processCode() != ProcessCode.SUCCESS) {
             LOGGER.error("Connection Writing Failed");
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Connection Exception");
@@ -244,7 +253,7 @@ public class ConnectionsController {
             System.exit(-1);
         }
 
-        Connections.Processor.readAllConnections();
+        intelAPI.getAllConnections(); // todo: will not repopulate connections
         ControllerManager.setConnectionEditorController(null);
     }
 
@@ -277,8 +286,8 @@ public class ConnectionsController {
         LOGGER.info("Deleting All Connections...");
         connections.getChildren().removeAll(connections.getChildren());
 
-        boolean success = Connections.getInstance().deleteAll();
-        System.out.println((success) ? "All Connections Deleted Successfully" : "Connections Deletion Failed");
+        Response deleteAllResponse = intelAPI.deleteAll();
+        System.out.println((deleteAllResponse.processCode() == ProcessCode.SUCCESS) ? "All Connections Deleted Successfully" : "Connections Deletion Failed");
 
         alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Delete All Connections");
@@ -352,7 +361,7 @@ public class ConnectionsController {
 
     public void repopulateConnections() {
         connections.getChildren().removeAll(connections.getChildren());
-        Connections.Processor.readAllConnections();
+        intelAPI.getAllConnections(); // todo: this will not repopulate connections
     }
 
     @FXML

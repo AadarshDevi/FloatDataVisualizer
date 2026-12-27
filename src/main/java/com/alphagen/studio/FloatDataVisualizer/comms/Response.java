@@ -10,5 +10,5 @@ import lombok.Builder;
  * @param attachment  any objects that need to be sent over back. Most of the time, there is type casting involved.
  */
 @Builder
-public record Response(String message, int processCode, Object attachment) {
+public record Response(String message, ProcessCode processCode, Object attachment) {
 }

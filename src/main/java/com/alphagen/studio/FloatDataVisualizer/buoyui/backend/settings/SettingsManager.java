@@ -2,8 +2,9 @@ package com.alphagen.studio.FloatDataVisualizer.buoyui.backend.settings;
 
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.theme.Theme;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.theme.ThemeProcessor;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.constants.FolderConstants;
+import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import lombok.Getter;
+import org.apache.logging.log4j.LogManager;
 
 import java.io.*;
 import java.util.Properties;
@@ -30,7 +31,7 @@ public class SettingsManager {
 
         properties = new Properties();
         try {
-            properties.load(new FileInputStream(new File(FolderConstants.SETTINGS.toUri())));
+            properties.load(new FileInputStream(IntelAPI.getInstance().getSettingsFile().toFile().toString()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -49,12 +50,18 @@ public class SettingsManager {
 
     // todo: write settings
     public void writeSettings() {
-        try (PrintWriter pw = new PrintWriter(new File(FolderConstants.SETTINGS.toUri()))) {
-            pw.println(SettingsField.theme + "=" + ThemeProcessor.getTheme());
-            pw.println(SettingsField.terminalAutoscroll + "=" + settingsData.getAutoscrollTerminal());
-            pw.println(SettingsField.tableAutoScroll + "=" + settingsData.getAutoscrollTable());
+        try (BufferedWriter writer = new BufferedWriter(new PrintWriter(new FileOutputStream(IntelAPI.getInstance().getSettingsFile().toFile())))) {
+            writer.write(SettingsField.theme + "=" + ThemeProcessor.getTheme());
+            writer.newLine();
+            writer.write(SettingsField.terminalAutoscroll + "=" + settingsData.getAutoscrollTerminal());
+            writer.newLine();
+            writer.write(SettingsField.tableAutoScroll + "=" + settingsData.getAutoscrollTable());
         } catch (FileNotFoundException e) {
-            System.err.println("Unable to find settings file.");
+            LogManager.getLogger(SettingsManager.class).error("Unable to find Settings file: {}", e.getMessage());
+            LogManager.getLogger(SettingsManager.class).error(e.getStackTrace());
+        } catch (IOException e) {
+            LogManager.getLogger(SettingsManager.class).error("IOException: {}", e.getMessage());
+            LogManager.getLogger(SettingsManager.class).error(e.getStackTrace());
         }
     }
 

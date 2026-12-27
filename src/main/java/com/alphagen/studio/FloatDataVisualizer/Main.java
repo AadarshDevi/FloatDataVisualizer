@@ -3,15 +3,12 @@ package com.alphagen.studio.FloatDataVisualizer;
 
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.settings.SettingsManager;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.StageManager;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.util.StageUtil;
 import com.alphagen.studio.FloatDataVisualizer.core.CoreAPI;
-import com.alphagen.studio.FloatDataVisualizer.floatui.aquasition.AcquisitionPage;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.image.Image;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -46,14 +43,16 @@ public class Main extends Application {
         // todo: read settings file
         SettingsManager sm = SettingsManager.getInstance();
 
-        AcquisitionPage acquisitionPage = new AcquisitionPage();
-        acquisitionPage.loadConnections();
-        Scene scene = new Scene(acquisitionPage);
-        scene.setFill(Color.TRANSPARENT);
 
-        StageUtil.customTitleBarDrag(stage, scene, acquisitionPage.getTitleBar());
+//        AcquisitionPage acquisitionPage = new AcquisitionPage();
+//        acquisitionPage.loadConnections();
+//        Scene scene = new Scene(acquisitionPage);
+//        scene.setFill(Color.TRANSPARENT);
+//
+//        StageUtil.customTitleBarDrag(stage, scene, acquisitionPage.getTitleBar());
 
         StageManager.setConnectionsScene();
+        Scene scene = StageManager.getConnectionsScene();
         stage.setScene(scene);
         stage.setTitle("Float Data Visualizer");
         stage.getIcons().add(new Image(Objects.requireNonNull(Launcher.class.getResourceAsStream("buoyui/logos/ImageLogo.png"))));

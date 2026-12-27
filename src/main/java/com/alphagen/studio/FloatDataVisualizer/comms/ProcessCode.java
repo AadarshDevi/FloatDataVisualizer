@@ -1,6 +1,10 @@
 package com.alphagen.studio.FloatDataVisualizer.comms;
 
-public class ProcessCode {
-    public static final int FOLDER_CREATION_EXCEPTION = 500;
-    public static final int SUCCESS = 100;
+public enum ProcessCode {
+    FOLDER_CREATION_EXCEPTION,
+    SUCCESS,
+    INVALID_CONNECTION_NAME,
+    INVALID_FOLDER_PATH,
+    INVALID_CONNECTION,
+    CONNECTION_WRITE_ERROR
 }
