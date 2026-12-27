@@ -46,7 +46,6 @@ public class IntelAPI {
     }
 
     public void setupAPI() {
-        FILE_SYSTEM.setLogger();
         FileManager.setLogger();
         CONNECTION_MANAGER.setConnectionFolderPath(FILE_SYSTEM.getConnectionsFolder());
     }
