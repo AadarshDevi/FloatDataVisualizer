@@ -61,14 +61,16 @@ public class ConnectionConfigManager extends FileManager {
         Response readConnectionsResponse = readFiles(connectionsFolderPath, FLOAT_CONNECTION_FILE_EXTENSION);
 
         if (readConnectionsResponse.processCode() != ProcessCode.SUCCESS) {
-            return null;
+            logger.error("Unable to get connections");
+            return new ArrayList<>(0);
         }
 
         @SuppressWarnings("unchecked")
         ArrayList<Path> paths = (ArrayList<Path>) readConnectionsResponse.attachment();
 
         if (paths.isEmpty()) {
-            return null;
+            logger.error("connections folder is empty");
+            return new ArrayList<>(0);
         }
 
         ArrayList<ConnectionConfig> connectionConfigs = new ArrayList<>();
@@ -77,9 +79,13 @@ public class ConnectionConfigManager extends FileManager {
             try (ObjectInputStream objectInputStream = new ObjectInputStream(Files.newInputStream(path))) {
                 connectionConfigs.add((ConnectionConfig) objectInputStream.readObject());
             } catch (IOException e) {
-                throw new RuntimeException(e);
+                logger.error("Unable to read or write connection config: {}", path);
+                return new ArrayList<>(0);
+//                throw new RuntimeException(e);
             } catch (ClassNotFoundException e) {
-                throw new RuntimeException(e);
+                logger.error("Unable to deserialize ConnectionConfig: {}", path);
+                return new ArrayList<>(0);
+//                throw new RuntimeException(e);
             }
         }
 
