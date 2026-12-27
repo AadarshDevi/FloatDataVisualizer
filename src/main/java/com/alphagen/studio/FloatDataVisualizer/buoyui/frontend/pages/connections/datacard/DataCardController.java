@@ -78,10 +78,10 @@ public class DataCardController extends Controller {
 
         System.out.println("Deleting Connection");
 
-        IntelAPI.getInstance().deleteConnection(connectionConfig.connectionName());
+        IntelAPI.getInstance().deleteConnection(connectionConfig.name());
 
         ControllerManager.getConnectionsController().deleteConnection(dataCard);
-        System.out.println("Deleted Connection: " + connectionConfig.connectionName());
+        System.out.println("Deleted Connection: " + connectionConfig.name());
 
         alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Connection Deleted");
@@ -93,12 +93,12 @@ public class DataCardController extends Controller {
         this.connectionConfig = connectionConfig;
         ControllerManager.getConnectionsController().setCurrentConnectionConfig(this.connectionConfig);
         setBaudRate(connectionConfig.baudRate());
-        setConnectionName(connectionConfig.connectionName());
+        setConnectionName(connectionConfig.name());
         setPort(connectionConfig.port());
-        setConnectionType(connectionConfig.portType());
+        setConnectionType(connectionConfig.type());
         invalidConnection();
 
-        tool_tip_connection_name.setText(connectionConfig.connectionName());
+        tool_tip_connection_name.setText(connectionConfig.name());
     }
 
     private void setBaudRate(int baudRateNum) {
@@ -186,7 +186,7 @@ public class DataCardController extends Controller {
     public void serialGraph() {
 
         if (isDisabled && !isWorking) {
-            System.err.println("Connection Disabled: " + connectionConfig.connectionName());
+            System.err.println("Connection Disabled: " + connectionConfig.name());
             return;
         }
 
@@ -222,7 +222,7 @@ public class DataCardController extends Controller {
         do {
 
             // load custom
-            TextInputDialog textInputDialog = new TextInputDialog(connectionConfig.connectionName());
+            TextInputDialog textInputDialog = new TextInputDialog(connectionConfig.name());
             textInputDialog.setTitle("Rename Connection");
             textInputDialog.setHeaderText(null);
             textInputDialog.setContentText("Enter new connection name");
