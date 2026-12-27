@@ -15,49 +15,49 @@ public class DataPointProcessor implements Runnable {
     private final LinkedBlockingQueue<String> rawArray = new LinkedBlockingQueue<>();
     private final LinkedBlockingQueue<DataPoint> storedArray = new LinkedBlockingQueue<>();
 
-	@Override
-	public void run() {
+    @Override
+    public void run() {
 
-		while (!Thread.currentThread().isInterrupted()) {
-			String raw;
-			try {
-				raw = rawArray.take();
-			} catch (InterruptedException e) {
-				throw new RuntimeException(e);
-			}
+        while (!Thread.currentThread().isInterrupted()) {
+            String raw;
+            try {
+                raw = rawArray.take();
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
 
-			try {
+            try {
 //				System.out.println(" >>> " + raw);
 
-				String[] parsed = raw.split(",");
+                String[] parsed = raw.split(",");
 
-				String[] array;
-				if (parsed.length > 4) {
-					array = Arrays.copyOfRange(parsed, 3, parsed.length);
-				} else {
-					array = new String[]{
-						parsed[3]
-					};
-				}
+                String[] array;
+                if (parsed.length > 4) {
+                    array = Arrays.copyOfRange(parsed, 3, parsed.length);
+                } else {
+                    array = new String[]{
+                            parsed[3]
+                    };
+                }
 
-				DataPoint dp = DataPoint.builder()
-					.teamInfo(parsed[0])
-					.packetNum(Integer.parseInt(parsed[1].replaceAll(
-						Connections.getCurrentConnection()
-							.floatConfig().pkt(),
-						""
-					)))
-					.time(Double.parseDouble(parsed[2].trim()))
-					.measurements(Arrays.stream(array)
-						.mapToDouble(Double::parseDouble)
-						.toArray())
-					.build();
+                DataPoint dp = DataPoint.builder()
+                        .teamInfo(parsed[0])
+                        .packetNum(Integer.parseInt(parsed[1].replaceAll(
+                                Connections.getCurrentConnection()
+                                        .packetNum(),
+                                ""
+                        )))
+                        .time(Double.parseDouble(parsed[2].trim()))
+                        .measurements(Arrays.stream(array)
+                                .mapToDouble(Double::parseDouble)
+                                .toArray())
+                        .build();
 
-				parsedArray.add(dp);
+                parsedArray.add(dp);
 
-			} catch (Exception e) {
-				System.err.println(Arrays.toString(e.getStackTrace()));
-			}
-		}
-	}
+            } catch (Exception e) {
+                System.err.println(Arrays.toString(e.getStackTrace()));
+            }
+        }
+    }
 }
