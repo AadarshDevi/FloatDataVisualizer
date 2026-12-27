@@ -1,24 +1,8 @@
 package com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers;
 
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.AppData;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.Platform;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionConfig;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.ConnectionType;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.FloatConfig;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.MeasurementConfig;
-import com.fazecast.jSerialComm.SerialPort;
-import com.fazecast.jSerialComm.SerialPortInvalidPortException;
+import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
 import lombok.Getter;
 import lombok.Setter;
-
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.PrintWriter;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.Properties;
 
 //import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.PlatformDetector;
 //import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.constants.FolderConstants;
