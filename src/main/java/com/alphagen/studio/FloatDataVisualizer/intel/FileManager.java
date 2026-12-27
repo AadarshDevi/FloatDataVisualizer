@@ -14,8 +14,7 @@ import java.util.ArrayList;
 public class FileManager {
     protected static Logger logger;
 
-    // code
-    public static boolean createFolder(Path folderPath) {
+    protected static boolean createFolder(Path folderPath) {
         if (nullPath(folderPath)) return false;
         try {
             if (Files.exists(folderPath) && Files.isDirectory(folderPath)) return true;
@@ -30,7 +29,7 @@ public class FileManager {
         return true;
     }
 
-    public static boolean createFile(Path filePath) {
+    protected static boolean createFile(Path filePath) {
         if (nullPath(filePath)) return false;
         try {
             if (Files.exists(filePath) && Files.isRegularFile(filePath)) return true;
@@ -45,15 +44,15 @@ public class FileManager {
         return true;
     }
 
-    public static void setLogger() {
+    protected static void setLogger() {
         logger = LogManager.getLogger(FileManager.class);
     }
 
-    public static boolean fileExists(Path path) {
+    protected static boolean fileExists(Path path) {
         return !nullPath(path) && Files.exists(path) && Files.isRegularFile(path);
     }
 
-    public static boolean deleteFile(Path filePath) {
+    protected static boolean deleteFile(Path filePath) {
         if (nullPath(filePath)) return false;
         try {
             if (Files.exists(filePath) && Files.isRegularFile(filePath)) {
@@ -69,7 +68,7 @@ public class FileManager {
         return true;
     }
 
-    public static boolean deleteFolder(Path folderPath) {
+    protected static boolean deleteFolder(Path folderPath) {
         if (nullPath(folderPath)) return false;
         try {
             if (Files.exists(folderPath) && Files.isDirectory(folderPath)) {
@@ -85,7 +84,7 @@ public class FileManager {
         return true;
     }
 
-    public static Response readFiles(Path folderPath, String fileExtension) {
+    protected static Response readFiles(Path folderPath, String fileExtension) {
         if (nullPath(folderPath))
             return Response.builder().message("Folder Path null").processCode(ProcessCode.INVALID_FOLDER_PATH).build();
 
@@ -110,11 +109,11 @@ public class FileManager {
     }
 
 
-    public static Response deleteAllFiles(Path folderPath, String fileExtension) {
+    protected static Response deleteAllFiles(Path folderPath, String fileExtension) {
         if (nullPath(folderPath))
             return Response.builder().message("Folder Path null").processCode(ProcessCode.INVALID_FOLDER_PATH).build();
 
-        if (validFolder(folderPath))
+        if (!validFolder(folderPath))
             return Response.builder().message("Path given is not a valid folder").processCode(ProcessCode.INVALID_FOLDER_PATH).build();
 
         try (DirectoryStream<Path> configs = Files.newDirectoryStream(folderPath)) {
@@ -137,11 +136,11 @@ public class FileManager {
         return path == null;
     }
 
-    public static boolean validFile(Path filePath) {
+    protected static boolean validFile(Path filePath) {
         return Files.exists(filePath) && Files.isRegularFile(filePath);
     }
 
-    public static boolean validFolder(Path folderPath) {
+    protected static boolean validFolder(Path folderPath) {
         return Files.exists(folderPath) && Files.isDirectory(folderPath);
     }
 }
