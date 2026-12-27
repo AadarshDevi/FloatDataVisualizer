@@ -78,28 +78,17 @@ public class ConnectionEditorController {
         connectionOptions.setValue(null);
         connectionOptions.getItems().clear();
 
-        switch (intelApi.getOS()) {
-            case WINDOWS:
-                connectionOptions.getItems().addAll(
-                        Stream.of(ports)
-                                .map(SerialPort::getSystemPortName)
-                                .toList()
-                );
-                break;
-            case MACOS:
-                for (SerialPort port : ports)
-                    if (port.getSystemPortName().contains("cu.usb"))
-                        connectionOptions.getItems().add(port.getSystemPortName());
-                break;
-            case LINUX:
-                // todo Linux port stuff
-                for (SerialPort port : ports) {
-                    if (port.getSystemPortName().startsWith("ttyUSB")) {
-                        System.out.println(port.getSystemPortName());
-                        connectionOptions.getItems().add(port.getSystemPortName());
-                    }
-                }
-                break;
+        Predicate<String> isValidPort = switch (intelApi.getOS()) {
+            case WINDOWS -> name -> true;
+            case MACOS -> name -> name.startsWith("cu.usb");
+            case LINUX -> name -> name.startsWith("ttyUSB") || name.startsWith("ttyACM");
+            default -> name -> false;
+        };
+
+        for (SerialPort port : ports) {
+            if (!isValidPort.test(port.getSystemPortName())) continue;
+            connectionOptions.getItems().add(port.getDescriptivePortName());
+            portMap.put(port.getDescriptivePortName(), port.getSystemPortName());
         }
     }
 
