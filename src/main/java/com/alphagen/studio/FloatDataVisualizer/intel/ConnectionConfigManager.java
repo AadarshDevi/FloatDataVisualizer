@@ -173,4 +173,31 @@ public class ConnectionConfigManager extends FileManager {
                 )
                 .build();
     }
+
+    public Response deleteConnection(String connectionName) {
+        if (!InputManager.isValidString(connectionName)) {
+            return Response.builder()
+                    .message("Invalid connection name")
+                    .processCode(ProcessCode.INVALID_CONNECTION_NAME)
+                    .build();
+        }
+
+        Path connectionPath = Path.of(connectionName);
+
+        if (!validFile(connectionPath)) {
+            return Response.builder()
+                    .message("Connection doesn't exist in the path")
+                    .processCode(ProcessCode.INVALID_CONNECTION)
+                    .build();
+        }
+
+        try {
+            deleteFile(connectionPath);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        return Response.builder()
+                .processCode(ProcessCode.SUCCESS)
+                .build();
+    }
 }
