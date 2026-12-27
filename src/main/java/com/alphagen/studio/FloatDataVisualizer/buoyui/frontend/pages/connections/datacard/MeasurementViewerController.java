@@ -10,9 +10,12 @@ import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 
 public class MeasurementViewerController {
-	@FXML public TableView<MeasurementConfig> measurementTable;
-	@FXML public TableColumn<MeasurementConfig, String> table_col_name;
-	@FXML public TableColumn<MeasurementConfig, String> table_col_unit;
+    @FXML
+    public TableView<SensorUnit> measurementTable;
+    @FXML
+    public TableColumn<SensorUnit, String> table_col_name;
+    @FXML
+    public TableColumn<SensorUnit, String> table_col_unit;
 
 	public void setData(ConnectionConfig connectionConfig) {
 		measurementTable.getItems().addAll(connectionConfig.measurementConfigs());
