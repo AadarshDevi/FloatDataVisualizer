@@ -6,11 +6,11 @@ import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.FloatConfig;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.MeasurementConfig;
 import com.alphagen.studio.FloatDataVisualizer.comms.ProcessCode;
 import com.alphagen.studio.FloatDataVisualizer.comms.Response;
-import com.fazecast.jSerialComm.SerialPort;
+import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
 import lombok.Getter;
 
 import java.io.IOException;
-import java.io.InputStream;
+import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -78,13 +78,11 @@ public class ConnectionConfigManager extends FileManager {
         ArrayList<ConnectionConfig> connectionConfigs = new ArrayList<>();
 
         for (Path path : paths) {
-            try (InputStream inputStream = Files.newInputStream(path)) {
-                Properties properties = new Properties();
-                properties.load(inputStream);
-
-                connectionConfigs.add(parseConnection(properties));
-
+            try (ObjectInputStream objectInputStream = new ObjectInputStream(Files.newInputStream(path))) {
+                connectionConfigs.add((ConnectionConfig) objectInputStream.readObject());
             } catch (IOException e) {
+                throw new RuntimeException(e);
+            } catch (ClassNotFoundException e) {
                 throw new RuntimeException(e);
             }
         }
