@@ -129,14 +129,14 @@ public class DataCardController extends Controller {
     }
 
     public void invalidConnection() {
-        if (connectionConfig == null || !connectionConfig.port().openPort()) {
+        if (connectionConfig == null || !SerialPort.getCommPort(connectionConfig.port()).openPort()) {
             isWorking = false;
             isDisabled = true;
             dataCard.setOpacity(0.4);
         } else {
             isWorking = true;
             isDisabled = false;
-            connectionConfig.port().closePort();
+            SerialPort.getCommPort(connectionConfig.port()).closePort();
             dataCard.setOpacity(1);
         }
     }
