@@ -75,7 +75,7 @@ public class ConnectionConfigManager extends FileManager {
                 Properties properties = new Properties();
                 properties.load(inputStream);
 
-                ConnectionConfig connectionConfig = parseConnection(properties);
+                connectionConfigs.add(parseConnection(properties));
 
             } catch (IOException e) {
                 throw new RuntimeException(e);
