@@ -26,6 +26,7 @@ import java.util.function.Predicate;
 
 public class ConnectionEditorController {
 
+    private final Map<String, String> portMap = new LinkedHashMap<>();
     @FXML
     Label error_label_connection_name;
     @FXML
