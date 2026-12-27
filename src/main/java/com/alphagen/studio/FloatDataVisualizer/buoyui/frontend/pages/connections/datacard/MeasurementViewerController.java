@@ -17,18 +17,18 @@ public class MeasurementViewerController {
     @FXML
     public TableColumn<SensorUnit, String> table_col_unit;
 
-	public void setData(ConnectionConfig connectionConfig) {
-		measurementTable.getItems().addAll(connectionConfig.measurementConfigs());
-	}
+    public void setData(ConnectionConfig connectionConfig) {
+        measurementTable.getItems().addAll(connectionConfig.sensors());
+    }
 
-	@FXML
-	public void initialize() {
-		table_col_name.setCellValueFactory(cellData -> new ReadOnlyObjectWrapper<>(cellData.getValue().name()));
-		table_col_unit.setCellValueFactory(cellData -> new ReadOnlyObjectWrapper<>(cellData.getValue().unit()));
-	}
+    @FXML
+    public void initialize() {
+        table_col_name.setCellValueFactory(cellData -> new ReadOnlyObjectWrapper<>(cellData.getValue().name()));
+        table_col_unit.setCellValueFactory(cellData -> new ReadOnlyObjectWrapper<>(cellData.getValue().unit()));
+    }
 
-	public void closeMeasurementViewer() {
-		Stage stage = StageManager.getConnectionCreatorStage();
-		stage.close();
-	}
+    public void closeMeasurementViewer() {
+        Stage stage = StageManager.getConnectionCreatorStage();
+        stage.close();
+    }
 }
