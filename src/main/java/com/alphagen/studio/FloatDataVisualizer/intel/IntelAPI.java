@@ -81,9 +81,6 @@ public class IntelAPI {
     }
 
     public ArrayList<ConnectionConfig> getAllConnections() {
-        if (CONNECTION_MANAGER.getConnections() == null) {
-            return null;
-        }
         return CONNECTION_MANAGER.getConnections();
     }
 
