@@ -102,8 +102,7 @@ public class FileManager {
             }
         } catch (IOException e) {
             if (logger != null) {
-                logger.error("Unable to get files from folder: {}", folderPath.toString());
-                logger.error(e.getStackTrace());
+                logger.error("Unable to get files from folder: {}", folderPath.toString(), e);
                 return Response.builder().message("Path given is not a valid folder").processCode(ProcessCode.INVALID_FOLDER_PATH).build();
             }
         }
