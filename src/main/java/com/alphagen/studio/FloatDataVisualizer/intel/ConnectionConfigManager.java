@@ -80,6 +80,9 @@ public class ConnectionConfigManager extends FileManager {
 
         return null;
     }
+
+    private ConnectionConfig parseConnection(Properties properties) {
+
         return null;
     }
 }
