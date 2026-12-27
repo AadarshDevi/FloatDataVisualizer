@@ -28,8 +28,9 @@ public class ConnectionConfigManager extends FileManager {
             objectOutputStream.writeObject(connectionConfig);
         } catch (IOException e) {
             // logs
+            return Response.builder().processCode(ProcessCode.CONNECTION_WRITE_ERROR).build();
         }
-        return Response.builder().build(); // fixme: set output
+        return Response.builder().processCode(ProcessCode.SUCCESS).build();
     }
 
     public Response checkConnectionName(String connectionName, Path dataPath) {
