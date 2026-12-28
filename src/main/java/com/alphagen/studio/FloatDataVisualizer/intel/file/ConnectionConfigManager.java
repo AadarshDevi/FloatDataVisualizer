@@ -23,7 +23,7 @@ public class ConnectionConfigManager extends FileManager {
         this.connectionsFolderPath = connectionsFolderPath;
     }
 
-    public Response createConnection(com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig connectionConfig) {
+    public Response createConnection(ConnectionConfig connectionConfig) {
         Path connectionConfigPath = getConnectionPath(connectionConfig.name());
         try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(Files.newOutputStream(connectionConfigPath))) {
             objectOutputStream.writeObject(connectionConfig);
