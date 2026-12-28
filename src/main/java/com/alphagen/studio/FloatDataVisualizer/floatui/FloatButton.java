@@ -2,6 +2,7 @@ package com.alphagen.studio.FloatDataVisualizer.floatui;
 
 import com.alphagen.studio.FloatDataVisualizer.floatui.loaders.FontLibrary;
 import com.alphagen.studio.FloatDataVisualizer.floatui.loaders.SVGLibrary;
+import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import javafx.animation.Interpolator;
 import javafx.animation.Transition;
 import javafx.geometry.Insets;
@@ -10,7 +11,6 @@ import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
-import javafx.scene.paint.Paint;
 import javafx.util.Duration;
 
 /**
@@ -41,9 +41,18 @@ import javafx.util.Duration;
  */
 public class FloatButton extends Button {
 
-    Paint lightThemeBackgroundColor = Paint.valueOf("#ffffff");
-    Paint lightThemeHoverBackgroundColor = Paint.valueOf("#eeeeee");
-    Paint darkThemeBackgroundColor = Paint.valueOf("#ffffff");
+    Color lightThemeBackgroundColor = Color.valueOf("#ffffff");
+    Color lightThemeHoverBackgroundColor = Color.valueOf("#eeeeee");
+    Color darkThemeBackgroundColor = Color.valueOf("#151b2d");
+    Color darkThemeHoverBackgroundColor = Color.valueOf("#212e54");
+
+    Color currBackground = null;
+    Color currHover = null;
+    Color currText = null;
+
+    Color lightThemeTextColor = Color.valueOf("#000000");
+    Color darkThemeTextColor = Color.valueOf("#ececec");
+
 
     CornerRadii radii = new CornerRadii(7);
     Insets insets = Insets.EMPTY;
@@ -56,13 +65,11 @@ public class FloatButton extends Button {
 
         @Override
         protected void interpolate(double frac) {
-            Color color = ((Color) lightThemeBackgroundColor).interpolate(
-                    (Color) lightThemeHoverBackgroundColor,
-                    frac
-            );
+            Color color = currBackground.interpolate(currHover, frac);
             setBackground(new Background(new BackgroundFill(color, radii, insets)));
         }
     };
+    private Theme theme;
 
     public FloatButton(String text, String svgPath) {
         this();
@@ -76,6 +83,10 @@ public class FloatButton extends Button {
     }
 
     public FloatButton() {
+        theme = Theme.LIGHT;
+        currHover = lightThemeHoverBackgroundColor;
+        currBackground = lightThemeBackgroundColor;
+
         setBackground(new Background(new BackgroundFill(
                 lightThemeBackgroundColor,
                 radii,
@@ -87,5 +98,35 @@ public class FloatButton extends Button {
             hoverFade.setRate(is ? 1 : -1);
             hoverFade.play();
         });
+    }
+
+    public void changeTheme(Theme theme) {
+        this.theme = theme;
+        BackgroundFill fill = getBackground().getFills().getFirst();
+        CornerRadii curRadii = fill.getRadii();
+        Insets curInsets = fill.getInsets();
+
+        currBackground = switch (theme) {
+            case LIGHT -> lightThemeBackgroundColor;
+            case DARK -> darkThemeBackgroundColor;
+        };
+
+        currHover = switch (theme) {
+            case LIGHT -> lightThemeHoverBackgroundColor;
+            case DARK -> darkThemeHoverBackgroundColor;
+        };
+
+        setBackground(new Background(new BackgroundFill(
+                currBackground,
+                curRadii,
+                curInsets
+        )));
+
+        currText = switch (theme) {
+            case LIGHT -> lightThemeTextColor;
+            case DARK -> darkThemeTextColor;
+        };
+
+        setTextFill(currText);
     }
 }
