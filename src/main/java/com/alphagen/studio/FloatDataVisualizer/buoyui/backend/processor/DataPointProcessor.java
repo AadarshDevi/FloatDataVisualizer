@@ -1,7 +1,8 @@
 package com.alphagen.studio.FloatDataVisualizer.buoyui.backend.processor;
 
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.DataPoint;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.Connections;
+import com.alphagen.studio.FloatDataVisualizer.data.DataPacket;
+import com.alphagen.studio.FloatDataVisualizer.data.TeamInfo;
 import lombok.Getter;
 
 import java.util.Arrays;
@@ -10,10 +11,10 @@ import java.util.concurrent.LinkedBlockingQueue;
 public class DataPointProcessor implements Runnable {
 
     @Getter
-    private final LinkedBlockingQueue<DataPoint> parsedArray = new LinkedBlockingQueue<>();
+    private final LinkedBlockingQueue<DataPacket> parsedArray = new LinkedBlockingQueue<>();
     @Getter
     private final LinkedBlockingQueue<String> rawArray = new LinkedBlockingQueue<>();
-    private final LinkedBlockingQueue<DataPoint> storedArray = new LinkedBlockingQueue<>();
+    private final LinkedBlockingQueue<DataPacket> storedArray = new LinkedBlockingQueue<>();
 
     @Override
     public void run() {
@@ -27,8 +28,6 @@ public class DataPointProcessor implements Runnable {
             }
 
             try {
-//				System.out.println(" >>> " + raw);
-
                 String[] parsed = raw.split(",");
 
                 String[] array;
@@ -40,15 +39,14 @@ public class DataPointProcessor implements Runnable {
                     };
                 }
 
-                DataPoint dp = DataPoint.builder()
-                        .teamInfo(parsed[0])
+                DataPacket dp = DataPacket.builder()
+                        .teamInfo(new TeamInfo(null, null)) // fixme
                         .packetNum(Integer.parseInt(parsed[1].replaceAll(
                                 Connections.getCurrentConnection()
                                         .packetNum(),
                                 ""
                         )))
-                        .time(Double.parseDouble(parsed[2].trim()))
-                        .measurements(Arrays.stream(array)
+                        .data(Arrays.stream(array)
                                 .mapToDouble(Double::parseDouble)
                                 .toArray())
                         .build();

@@ -2,7 +2,6 @@ package com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.grapher;
 
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.theme.ThemeProcessor;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.constants.Debug;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.DataPoint;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.processor.DataPointProcessor;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.settings.SettingsManager;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.Connections;
@@ -15,6 +14,7 @@ import com.alphagen.studio.FloatDataVisualizer.core.processor.SerialConnection;
 import com.alphagen.studio.FloatDataVisualizer.core.threader.ConnectionManager;
 import com.alphagen.studio.FloatDataVisualizer.core.threader.RunnableManager;
 import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
+import com.alphagen.studio.FloatDataVisualizer.data.DataPacket;
 import com.alphagen.studio.FloatDataVisualizer.data.SensorUnit;
 import javafx.application.Platform;
 import javafx.beans.property.SimpleDoubleProperty;
@@ -64,13 +64,13 @@ public class GrapherController {
     @FXML
     public Label connection_name_label;
     @FXML
-    public TableView<DataPoint> tableView;
+    public TableView<DataPacket> tableView;
     @FXML
     public Label startFlagLabel;
     @FXML
     public Label endFlagLabel;
     @FXML
-    public TableColumn<DataPoint, String> timeTableCol;
+    public TableColumn<DataPacket, String> timeTableCol;
     @FXML
     public Label teamInfoLabel;
     @FXML
@@ -137,16 +137,16 @@ public class GrapherController {
         startFlagLabel.setText(connectionConfig.startFlag());
 
         @SuppressWarnings("unchecked")
-        TableColumn<DataPoint, String> teamCol = (TableColumn<DataPoint, String>) tableView.getColumns().getFirst();
-        teamCol.setCellValueFactory(dp -> new SimpleStringProperty(dp.getValue().teamInfo()));
+        TableColumn<DataPacket, String> teamCol = (TableColumn<DataPacket, String>) tableView.getColumns().getFirst();
+        teamCol.setCellValueFactory(dp -> new SimpleStringProperty(dp.getValue().teamInfo().toString()));
 
         @SuppressWarnings("unchecked") // todo
-        TableColumn<DataPoint, Number> packetNum = (TableColumn<DataPoint, Number>) tableView.getColumns().get(1);
+        TableColumn<DataPacket, Number> packetNum = (TableColumn<DataPacket, Number>) tableView.getColumns().get(1);
         packetNum.setCellValueFactory(dp -> new SimpleIntegerProperty(dp.getValue().packetNum()));
 
         @SuppressWarnings("unchecked") // todo
-        TableColumn<DataPoint, Double> timeCol = (TableColumn<DataPoint, Double>) tableView.getColumns().get(2);
-        timeCol.setCellValueFactory(dp -> new SimpleDoubleProperty(dp.getValue().time()).asObject());
+        TableColumn<DataPacket, Double> timeCol = (TableColumn<DataPacket, Double>) tableView.getColumns().get(2);
+        timeCol.setCellValueFactory(dp -> new SimpleDoubleProperty(dp.getValue().data()[0]).asObject());
 
         SensorUnit timeConfig = connectionConfig.sensors().getFirst();
 
@@ -179,7 +179,7 @@ public class GrapherController {
             graphPane.getTabs().add(tab);
 
             // Table
-            TableColumn<DataPoint, Double> col = new TableColumn<>();
+            TableColumn<DataPacket, Double> col = new TableColumn<>();
             col.setText(sensorUnit.name() + " (" + sensorUnit.unit() + ")");
             col.setMinWidth(150);
             col.setPrefWidth(150);
@@ -189,7 +189,7 @@ public class GrapherController {
             int finalI = i;
             col.setCellValueFactory(dp -> {
                 try {
-                    double num = dp.getValue().measurements()[finalI - 1];
+                    double num = dp.getValue().data()[finalI - 1]; // fixme
                     return new SimpleDoubleProperty(num).asObject();
                 } catch (ArrayIndexOutOfBoundsException _) {
                     logger.info("Column will not get data because it receives less data");
@@ -235,12 +235,6 @@ public class GrapherController {
             });
             stage.setScene(scene);
             stage.show();
-
-//            GraphTab tab = new GraphTab(new SensorUnit("Depth", "m"), new SensorUnit("Pressure", "kPa"), (thisTab, data) -> {
-//                System.out.println("Added Data");
-//            });
-//            graphPane.getTabs().add(tab);
-
         });
         Tab buttonTab = new Tab();
         buttonTab.setGraphic(button);
@@ -272,8 +266,8 @@ public class GrapherController {
         readerRunnableManager.start();
 
         for (int i = 3; i < graphPane.getTabs().size(); i++) {
-            ScatterPlotController scatterplot = ((ScatterPlotController) graphPane.getTabs().get(i).getProperties().get("plot_controller"));
-            if (scatterplot != null) scatterplot.reset();
+            ScatterPlotController scatterPlot = ((ScatterPlotController) graphPane.getTabs().get(i).getProperties().get("plot_controller"));
+            if (scatterPlot != null) scatterPlot.reset();
         }
 
         tableView.getItems().removeAll(tableView.getItems());
@@ -284,7 +278,7 @@ public class GrapherController {
         database = new RunnableManager(dpp);
         userInterfaceUpdater = new RunnableManager(() -> {
             logger.info("Grapher > Running UI Updater");
-            LinkedBlockingQueue<DataPoint> rawArray = dpp.getParsedArray();
+            LinkedBlockingQueue<DataPacket> rawArray = dpp.getParsedArray();
 
             long deadline = System.currentTimeMillis() + 500;
             while (!serialConnection.isConnected() && System.currentTimeMillis() < deadline) {
@@ -307,7 +301,7 @@ public class GrapherController {
                     break;
                 }
 
-                DataPoint dp;
+                DataPacket dp;
                 try {
                     dp = rawArray.poll(250, TimeUnit.MILLISECONDS);
                 } catch (InterruptedException e) {
@@ -318,12 +312,12 @@ public class GrapherController {
                 if (dp == null) continue;
 
                 Platform.runLater(() -> {
-                    double[] measures = dp.measurements();
+                    double[] measures = dp.data();
                     for (int i = 3; i < graphPane.getTabs().size(); i++) {
                         int measureIndex = i - 3;
                         ScatterPlotController spc = (ScatterPlotController) graphPane.getTabs().get(i).getProperties().get("plot_controller");
                         try {
-                            spc.addData(dp.packetNum(), dp.time(), measures[measureIndex], measureIndex);
+                            spc.addData(dp.packetNum(), dp.data()[0], measures[measureIndex], measureIndex);
                         } catch (ArrayIndexOutOfBoundsException | NullPointerException _) {
                         }
                     }
@@ -333,9 +327,9 @@ public class GrapherController {
                         tableView.scrollTo(tableView.getItems().size() - 1); // table autoscroll
 
                     if (sm.getAutoscrollTerminal())
-                        terminalTextArea.appendText(dp.toRaw() + "\n"); // textarea autoscroll
+                        terminalTextArea.appendText(dp + "\n"); // textarea autoscroll
                     else
-                        terminalTextArea.setText(terminalTextArea.getText() + dp.toRaw() + "\n");
+                        terminalTextArea.setText(terminalTextArea.getText() + dp + "\n");
                 });
             }
         });
@@ -379,7 +373,7 @@ public class GrapherController {
     @FXML
     public void exportData() {
 
-        ObservableList<DataPoint> list = tableView.getItems();
+        ObservableList<DataPacket> list = tableView.getItems();
 
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Export Screenshot");
@@ -405,11 +399,11 @@ public class GrapherController {
             }
             bufferedWriter.newLine();
 
-            for (DataPoint dp : list) {
-                double[] measurements = dp.measurements();
+            for (DataPacket dp : list) {
+                double[] measurements = dp.data();
 
                 //noinspection UnnecessaryCallToStringValueOf
-                bufferedWriter.write(Double.toString(dp.time()));
+                bufferedWriter.write(Double.toString(dp.data()[0]));
                 bufferedWriter.write(",");
 
                 for (int i = 0; i < measurements.length; i++) {
@@ -429,7 +423,7 @@ public class GrapherController {
 
     @FXML
     public void exportRaw() {
-        ObservableList<DataPoint> list = tableView.getItems();
+        ObservableList<DataPacket> list = tableView.getItems();
 
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Export Screenshot");
@@ -443,8 +437,8 @@ public class GrapherController {
             file = new File(rawPath.getAbsolutePath() + ".csv");
 
         try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file))) {
-            for (DataPoint dp : list) {
-                bufferedWriter.write(dp.toRaw());
+            for (DataPacket dp : list) {
+                bufferedWriter.write(dp.toString());
                 bufferedWriter.newLine();
             }
         } catch (IOException e) {
@@ -489,34 +483,5 @@ public class GrapherController {
 
         configVBox.setPrefWidth(newWidth);
         configVBox.setPrefHeight(newHeight);
-
-//		if (StageManager.getMainStage().isFullScreen()) {
-//
-//			double scrollWidth = graphPane.getWidth() - 24;
-//			double scrollHeight = graphPane.getHeight() - 24;
-//			logger.info("scrollWidth: " + scrollWidth + " scrollHeight: " + scrollHeight);
-//
-//			spc.getScatterPlot().setPrefSize(scrollWidth, scrollHeight);
-//			spc.getScatterPlot().setMinSize(scrollWidth, scrollHeight);
-//
-//			double oldWidth = spc.getScatterPlot().getWidth();
-//			double oldHeight = spc.getScatterPlot().getHeight();
-//			logger.info("oldWidth: " + oldWidth + " oldHeight: " + oldHeight);
-//
-//			oldWidth = spc.getScatterPlot().getPrefWidth() - 24;
-//			oldHeight = spc.getScatterPlot().getPrefHeight();
-//			logger.info("oldPrefWidth: " + oldWidth + " oldPrefWidth: " + oldHeight);
-//
-//			double newWidth = spc.getScrollPane().getWidth() - 24;
-//			double newHeight = (oldHeight * newWidth) / oldWidth;
-//			logger.info("newWidth: " + newWidth + " newHeight: " + newHeight);
-//
-//			spc.getScatterPlot().setPrefWidth(newWidth);
-//			spc.getScatterPlot().setPrefHeight(newHeight);
-//
-//			spc.getScatterPlot().setMinWidth(newWidth);
-//			spc.getScatterPlot().setMinHeight(newHeight);
-//			logger.info();
-//		}
     }
 }
