@@ -86,12 +86,14 @@ public class FloatButton extends Button {
         theme = Theme.LIGHT;
         currHover = lightThemeHoverBackgroundColor;
         currBackground = lightThemeBackgroundColor;
+        currText = lightThemeTextColor;
 
         setBackground(new Background(new BackgroundFill(
-                lightThemeBackgroundColor,
+                currBackground,
                 radii,
                 insets
         )));
+        setTextFill(currText);
         setFont(FontLibrary.getJETBRAINS_MONO_PARAGRAPH_FONT_16());
         setGraphicTextGap(10);
         hoverProperty().addListener((obs, was, is) -> {
@@ -116,17 +118,19 @@ public class FloatButton extends Button {
             case DARK -> darkThemeHoverBackgroundColor;
         };
 
-        setBackground(new Background(new BackgroundFill(
-                currBackground,
-                curRadii,
-                curInsets
-        )));
-
         currText = switch (theme) {
             case LIGHT -> lightThemeTextColor;
             case DARK -> darkThemeTextColor;
         };
 
+        Color targetColor = isHover() ? currHover : currBackground;
+        setBackground(new Background(new BackgroundFill(
+                targetColor,
+                curRadii,
+                curInsets
+        )));
+
         setTextFill(currText);
+        hoverFade.setRate(isHover() ? 1 : -1);
     }
 }
