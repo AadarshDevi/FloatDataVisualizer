@@ -2,12 +2,16 @@ package com.alphagen.studio.FloatDataVisualizer.floatui;
 
 import com.alphagen.studio.FloatDataVisualizer.floatui.loaders.FontLibrary;
 import com.alphagen.studio.FloatDataVisualizer.floatui.loaders.SVGLibrary;
+import javafx.animation.Interpolator;
+import javafx.animation.Transition;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
+import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
+import javafx.util.Duration;
 
 public class FloatButton extends Button {
 
