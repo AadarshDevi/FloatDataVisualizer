@@ -16,7 +16,6 @@ import com.alphagen.studio.FloatDataVisualizer.core.threader.ConnectionManager;
 import com.alphagen.studio.FloatDataVisualizer.core.threader.RunnableManager;
 import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
 import com.alphagen.studio.FloatDataVisualizer.data.SensorUnit;
-import com.alphagen.studio.FloatDataVisualizer.floatui.aquasition.visualizer.GraphTab;
 import javafx.application.Platform;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -237,10 +236,10 @@ public class GrapherController {
             stage.setScene(scene);
             stage.show();
 
-            GraphTab tab = new GraphTab(new SensorUnit("Depth", "m"), new SensorUnit("Pressure", "kPa"), (thisTab, data) -> {
-                System.out.println("Added Data");
-            });
-            graphPane.getTabs().add(tab);
+//            GraphTab tab = new GraphTab(new SensorUnit("Depth", "m"), new SensorUnit("Pressure", "kPa"), (thisTab, data) -> {
+//                System.out.println("Added Data");
+//            });
+//            graphPane.getTabs().add(tab);
 
         });
         Tab buttonTab = new Tab();
