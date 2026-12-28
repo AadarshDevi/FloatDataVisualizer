@@ -11,7 +11,7 @@ import java.io.InputStream;
 public class FontManager {
 
     private static final Logger logger = LogManager.getLogger(FontManager.class);
-    private static final String FONTS_ROOT_PATH = "/com/alphagen/studio/FloatDataVisualizer/floatui/fonts";
+    private static final String FONTS_ROOT_PATH = "/com/alphagen/studio/FloatDataVisualizer/fonts";
 
     public static Font getFont(String fontPath, int fontSize) {
         Font font;
