@@ -1,4 +1,4 @@
-package com.alphagen.studio.FloatDataVisualizer.core.system.threader;
+package com.alphagen.studio.FloatDataVisualizer.core.threader;
 
 
 import org.apache.logging.log4j.LogManager;

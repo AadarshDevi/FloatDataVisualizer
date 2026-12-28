@@ -1,4 +1,4 @@
-package com.alphagen.studio.FloatDataVisualizer.core.system.threader;
+package com.alphagen.studio.FloatDataVisualizer.core.threader;
 
 
 import com.alphagen.studio.FloatDataVisualizer.core.processor.CommunicationConnection;

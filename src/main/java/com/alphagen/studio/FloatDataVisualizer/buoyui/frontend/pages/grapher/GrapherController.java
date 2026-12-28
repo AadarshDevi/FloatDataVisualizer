@@ -12,8 +12,8 @@ import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.CardConstan
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.grapher.scatterplot.ScatterPlotController;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.util.MeasurementLabel;
 import com.alphagen.studio.FloatDataVisualizer.core.processor.SerialConnection;
-import com.alphagen.studio.FloatDataVisualizer.core.system.threader.ConnectionManager;
-import com.alphagen.studio.FloatDataVisualizer.core.system.threader.RunnableManager;
+import com.alphagen.studio.FloatDataVisualizer.core.threader.ConnectionManager;
+import com.alphagen.studio.FloatDataVisualizer.core.threader.RunnableManager;
 import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
 import com.alphagen.studio.FloatDataVisualizer.data.SensorUnit;
 import com.alphagen.studio.FloatDataVisualizer.floatui.aquasition.visualizer.GraphTab;
