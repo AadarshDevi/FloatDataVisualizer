@@ -22,6 +22,22 @@ public class FloatButton extends Button {
     CornerRadii radii = new CornerRadii(7);
     Insets insets = Insets.EMPTY;
 
+    Transition hoverFade = new Transition() {
+        {
+            setCycleDuration(Duration.millis(190));
+            setInterpolator(Interpolator.EASE_BOTH);
+        }
+
+        @Override
+        protected void interpolate(double frac) {
+            Color color = ((Color) lightThemeBackgroundColor).interpolate(
+                    (Color) lightThemeHoverBackgroundColor,
+                    frac
+            );
+            setBackground(new Background(new BackgroundFill(color, radii, insets)));
+        }
+    };
+
     public FloatButton(String text, String svgPath) {
         this();
         setGraphic(SVGLibrary.getSVG(svgPath));
