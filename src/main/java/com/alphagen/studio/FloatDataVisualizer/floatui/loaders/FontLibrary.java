@@ -14,13 +14,7 @@ public class FontLibrary {
     private static final String CASCADIA_MONO_BOLD_PATH = GlobalPath.ROOT_PATH + "/font/cascadia-mono/CascadiaMono-Bold.ttf";
 
     @Getter
-    private static final Font HEADING_FONT_22 = getFont(JETBRAINS_MONO_EXTRA_BOLD_PATH, 22);
-    @Getter
-    private static final Font PARAGRAPH_FONT_16 = getFont(JETBRAINS_MONO_EXTRA_BOLD_PATH, 16);
-    @Getter
-    private static final Font PARAGRAPH_FONT_12 = getFont(JETBRAINS_MONO_EXTRA_BOLD_PATH, 12);
-    @Getter
-    private static final Font PARAGRAPH_FONT_15 = getFont(JETBRAINS_MONO_EXTRA_BOLD_PATH, 15);
+    private static final Font JETBRAINS_MONO_PARAGRAPH_FONT_16 = getFont(JETBRAINS_MONO_EXTRA_BOLD_PATH, 16);
 
     public static Font getFont(String fontPath, int fontSize) {
         Font font;
