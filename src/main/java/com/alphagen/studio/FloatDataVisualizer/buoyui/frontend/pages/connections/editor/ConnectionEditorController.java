@@ -366,33 +366,7 @@ public class ConnectionEditorController {
         return true;
     }
 
-//    private MeasurementConfig[] getMeasurementConfigs() {
-//        String[] floatData = dataFormat.getText().trim().split(",");
-//		System.out.print("Connection: " + connectionName.getText().trim());
-//        System.out.println("Connection Measurement Count: " + (floatData.length - 2));
-//        MeasurementConfig[] measurementConfigs = new MeasurementConfig[floatData.length - 2];
-//        for (int i = 2; i < floatData.length; i++) {
-//            String measurement = floatData[i].trim();
-//			System.out.print("Complete Measurement: " + measurement);
-//            String measurementName = measurement.substring(0, measurement.indexOf("("));
-//            String measurementUnit = measurement.substring(measurement.indexOf("(")).replace("(", "").replace(")", "");
-//            measurementConfigs[i - 2] = new MeasurementConfig(measurementName, measurementUnit);
-//			System.out.printf(" > Measurement Breakdown: %-20s %s\n", measurementName, measurementUnit);
-//        }
-//        System.out.println();
-//        return measurementConfigs;
-//    }
-
     private boolean isValidMeasurementData(String[] measurementData) {
-//		String[] measureData = null;
-//		try {
-//			measurementData[2].split("\\(");
-//		} catch (ArrayIndexOutOfBoundsException _) {
-//			error_label_data_format.setText(ExceptionMessage.MEASUREMENT_DATA_FORMAT_TIME_INVALID);
-//			dataFormat.getStyleClass().add(DynamicCSS.ERROR);
-//			return false;
-//		}
-
         if (measurementData.length != 2) {
             error_label_data_format.setText(ExceptionMessage.MEASUREMENT_DATA_FORMAT_TIME_INVALID);
             dataFormat.getStyleClass().add(DynamicCSS.ERROR);
