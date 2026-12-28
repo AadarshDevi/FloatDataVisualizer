@@ -85,7 +85,7 @@ public class StageManager {
         grapherUI.getStylesheets().clear(); // testme: theme
         grapherUI.getStylesheets().add(ThemeProcessor.getThemeCSS().toString()); // testme: theme
 //		StageManager.createInvisPane(scene, grapherUI);
-        StageUtil.customTitleBarDrag(StageManager.getMainStage(), scene, grapherUI);
+        StageUtil.customTitleBarDrag(getMainStage(), scene, grapherUI);
 //		StageManager.getMainStage().initStyle(StageStyle.TRANSPARENT);
         graphingScene = scene;
         return gc;
