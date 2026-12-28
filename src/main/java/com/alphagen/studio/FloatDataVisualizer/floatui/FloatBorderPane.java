@@ -26,7 +26,7 @@ public class FloatBorderPane extends BorderPane {
     public static final CornerRadii borderRadius = new CornerRadii(15);
     Paint lightThemeBackgroundColor = Paint.valueOf("#ffffff");
 
-    CornerRadii radii = new CornerRadii(20);
+    CornerRadii radii = new CornerRadii(15);
     Insets insets = Insets.EMPTY;
 
     public FloatBorderPane() {
