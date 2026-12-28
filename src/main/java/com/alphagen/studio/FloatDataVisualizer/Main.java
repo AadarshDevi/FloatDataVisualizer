@@ -36,6 +36,7 @@ public class Main extends Application {
         bp.setPrefSize(800, 600);
         bp.setCenter(new FloatButton("Create"));
         Scene scene = new Scene(bp);
+        scene.setFill(null);
         stage.setScene(scene);
         stage.setTitle("Float Data Visualizer");
         stage.show();
