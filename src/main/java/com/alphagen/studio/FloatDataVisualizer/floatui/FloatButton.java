@@ -13,6 +13,32 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.util.Duration;
 
+/**
+ * FloatButton replaces JavaFX Button with CSS
+ * <p>
+ * {@snippet lang = "CSS":
+ *
+ * .buttons {
+ *    -fx-background-color: #ffffff;
+ *    -fx-background-radius: 7px;
+ *
+ *    -fx-border-width: 1px;
+ *    -fx-border-radius: 7px;
+ *    -fx-border-color: transparent;
+ *
+ *    -fx-font-family: "Bahnschrift SemiBold Condensed";
+ *    -fx-text-fill: #000000;
+ *    -fx-font-weight: bold;
+ *    -fx-font-size: 15px;
+ *
+ *    transition: -fx-background-color 0.25s;
+ * }
+ *
+ * .buttons:hover {
+ *    -fx-background-color: #eeeeee;
+ * }
+ *}
+ */
 public class FloatButton extends Button {
 
     Paint lightThemeBackgroundColor = Paint.valueOf("#ffffff");
