@@ -37,7 +37,7 @@ public class FloatBorderPane extends BorderPane {
 
     public FloatBorderPane() {
 
-        currentBackgroundColor = lightThemeBorderColor;
+        currentBackgroundColor = lightThemeBackgroundColor;
         currentBorderColor = lightThemeBorderColor;
 
         setBackground(new Background(new BackgroundFill(
