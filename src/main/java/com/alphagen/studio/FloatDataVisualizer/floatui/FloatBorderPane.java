@@ -4,6 +4,20 @@ import javafx.geometry.Insets;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Paint;
 
+/**
+ * FloatBorderPane is the equivalent of the CSS version.
+ * <p>
+ * The CSS this replaces is:
+ * {@snippet lang = "CSS":
+ * .root{
+ * -fx-background-radius: 20px;
+ *    -fx-background-color: #ffffff;
+ *    -fx-border-radius: 15px;
+ *    -fx-border-width: 2px;
+ *    -fx-border-color: #f4f6fa;
+ * }
+ *}
+ */
 public class FloatBorderPane extends BorderPane {
 
     public static final Paint lightThemeBorderColor = Paint.valueOf("#f4f6fa");
