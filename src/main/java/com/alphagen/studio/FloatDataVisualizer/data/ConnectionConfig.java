@@ -43,6 +43,7 @@ public record ConnectionConfig(
         TeamInfo teamInfo,
         @Singular List<SensorUnit> sensors,
         String packetNum,
-        @Singular List<Integer> commands
+        @Singular List<String> commands,
+        @Singular List<int[]> graphs
 ) implements Serializable {
 }
