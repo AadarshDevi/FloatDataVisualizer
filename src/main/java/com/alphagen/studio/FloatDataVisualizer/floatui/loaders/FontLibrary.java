@@ -19,11 +19,11 @@ public class FontLibrary {
         Font font;
         try (InputStream fontStream = FontLibrary.class.getResourceAsStream(fontPath)) {
             if (fontStream == null)
-                throw new IOException("Cascadia Mono Font Unavailable to load.");
+                throw new IOException("JetBrains Mono Font Unavailable to load.");
 
             font = Font.loadFont(fontStream, fontSize);
             if (font == null)
-                throw new IOException("Cascadia Mono Font Unavailable to load.");
+                throw new IOException("JetBrains Mono Font Unavailable to load.");
         } catch (IOException e) {
             font = Font.font("Monospace", fontSize);
             logger.warn("Loading Monospace Font...");
