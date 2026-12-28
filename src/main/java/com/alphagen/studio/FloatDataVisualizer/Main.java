@@ -34,16 +34,24 @@ public class Main extends Application {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setHeaderText(null);
 
-        // todo: read settings file
-        SettingsManager sm = SettingsManager.getInstance();
-
-        StageManager.setConnectionsScene();
-        Scene scene = StageManager.getConnectionsScene();
+        FloatBorderPane bp = new FloatBorderPane();
+        bp.setPrefSize(800, 600);
+        bp.setCenter(new FloatButton("Create"));
+        Scene scene = new Scene(bp);
         stage.setScene(scene);
         stage.setTitle("Float Data Visualizer");
-        stage.getIcons().add(new Image(Objects.requireNonNull(Launcher.class.getResourceAsStream("buoyui/logos/ImageLogo.png"))));
-
-        logger.info("Opening App");
         stage.show();
+
+        // todo: read settings file
+//        SettingsManager sm = SettingsManager.getInstance();
+//
+//        StageManager.setConnectionsScene();
+//        Scene scene = StageManager.getConnectionsScene();
+//        stage.setScene(scene);
+//        stage.setTitle("Float Data Visualizer");
+//        stage.getIcons().add(new Image(Objects.requireNonNull(Launcher.class.getResourceAsStream("buoyui/logos/ImageLogo.png"))));
+//
+//        logger.info("Opening App");
+//        stage.show();
     }
 }
