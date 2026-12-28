@@ -144,6 +144,7 @@ public class ConnectionEditorController {
                         .map(param -> new SensorUnit(param[0].trim(), param[1].trim()))
                         .toList(),
                 splitData[1],
+                List.of(),
                 List.of()
         );
         Connections.setCurrentConnection(connection);
