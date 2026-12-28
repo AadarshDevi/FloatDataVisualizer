@@ -1,16 +1,18 @@
 package com.alphagen.studio.FloatDataVisualizer;
 
 
+import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.settings.SettingsManager;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.StageManager;
-import com.alphagen.studio.FloatDataVisualizer.floatui.FloatBorderPane;
-import com.alphagen.studio.FloatDataVisualizer.floatui.FloatButton;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import java.util.Objects;
 
 public class Main extends Application {
     private static final Logger logger = LogManager.getLogger(Main.class);
