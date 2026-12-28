@@ -45,14 +45,16 @@ public class FloatButton extends Button {
     }
 
     public FloatButton() {
-        setBackground(new Background(
-                new BackgroundFill(
-                        lightThemeBackgroundColor,
-                        radii,
-                        insets
-                )
-        ));
-        setFont(FontLibrary.getPARAGRAPH_FONT_15());
+        setBackground(new Background(new BackgroundFill(
+                lightThemeBackgroundColor,
+                radii,
+                insets
+        )));
+        setFont(FontLibrary.getJETBRAINS_MONO_PARAGRAPH_FONT_16());
         setGraphicTextGap(10);
+        hoverProperty().addListener((obs, was, is) -> {
+            hoverFade.setRate(is ? 1 : -1);
+            hoverFade.play();
+        });
     }
 }
