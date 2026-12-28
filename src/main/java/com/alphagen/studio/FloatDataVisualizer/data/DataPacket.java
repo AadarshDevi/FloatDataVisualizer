@@ -1,5 +1,7 @@
 package com.alphagen.studio.FloatDataVisualizer.data;
 
+import lombok.Builder;
+
 /**
  * The data packet received by the float
  * <p>
@@ -9,6 +11,7 @@ package com.alphagen.studio.FloatDataVisualizer.data;
  * @param packetNum the number of the data packet
  * @param data      the data stored as an array
  */
+@Builder
 public record DataPacket(
         TeamInfo teamInfo,
         int packetNum,
