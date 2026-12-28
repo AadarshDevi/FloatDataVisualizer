@@ -20,8 +20,8 @@ import java.util.List;
  * @param os        operating system the connection was created on
  * @param version   version of the connection config format
  * @param type      type of communication with the data receiver
- * @param port      port of the connection fixme
- * @param baudRate  baud rate of the connection fixme
+ * @param port      port of the connection
+ * @param baudRate  baud rate of the connection
  * @param startFlag flag used to tell the app to start reading data
  * @param endFlag   flag used to tell the app to stop reading data
  * @param teamInfo  name and number of the team
