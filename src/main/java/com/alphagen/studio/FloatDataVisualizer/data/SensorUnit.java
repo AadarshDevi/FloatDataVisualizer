@@ -1,7 +1,5 @@
 package com.alphagen.studio.FloatDataVisualizer.data;
 
-import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.MeasurementConfig;
-
 import java.io.Serializable;
 
 /**
@@ -13,14 +11,6 @@ import java.io.Serializable;
  * @param unit units of the data recorded
  */
 public record SensorUnit(String name, String unit) implements Serializable {
-    public static SensorUnit toSensorUnit(MeasurementConfig config) {
-        return new SensorUnit(config.name(), config.unit());
-    }
-
-    public MeasurementConfig toMeasurementConfig() {
-        return new MeasurementConfig(name, unit);
-    }
-
     @Override
     public String toString() {
         return name + " (" + unit + ")";
