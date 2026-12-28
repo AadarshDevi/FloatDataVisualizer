@@ -44,6 +44,11 @@ public class FloatButton extends Button {
         setText(text);
     }
 
+    public FloatButton(String text) {
+        this();
+        setText(text);
+    }
+
     public FloatButton() {
         setBackground(new Background(new BackgroundFill(
                 lightThemeBackgroundColor,
