@@ -16,6 +16,7 @@ import javafx.util.Duration;
 public class FloatButton extends Button {
 
     Paint lightThemeBackgroundColor = Paint.valueOf("#ffffff");
+    Paint lightThemeHoverBackgroundColor = Paint.valueOf("#eeeeee");
     Paint darkThemeBackgroundColor = Paint.valueOf("#ffffff");
 
     CornerRadii radii = new CornerRadii(7);
