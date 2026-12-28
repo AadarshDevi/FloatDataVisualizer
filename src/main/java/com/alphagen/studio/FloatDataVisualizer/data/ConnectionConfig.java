@@ -1,4 +1,4 @@
-package com.alphagen.studio.FloatDataVisualizer.core.data;
+package com.alphagen.studio.FloatDataVisualizer.data;
 
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.FloatConfig;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data.MeasurementConfig;

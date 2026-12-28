@@ -1,7 +1,7 @@
 package com.alphagen.studio.FloatDataVisualizer.intel;
 
 import com.alphagen.studio.FloatDataVisualizer.comms.Response;
-import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
+import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
 import com.alphagen.studio.FloatDataVisualizer.intel.file.ConnectionConfigManager;
 import com.alphagen.studio.FloatDataVisualizer.intel.file.FileManager;
 import com.alphagen.studio.FloatDataVisualizer.intel.file.FileSystem2;

@@ -1,7 +1,7 @@
 package com.alphagen.studio.FloatDataVisualizer.intel;
 
 
-import com.alphagen.studio.FloatDataVisualizer.core.data.OperatingSystem;
+import com.alphagen.studio.FloatDataVisualizer.data.OperatingSystem;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 

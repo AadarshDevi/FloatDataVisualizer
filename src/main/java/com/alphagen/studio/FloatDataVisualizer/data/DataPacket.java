@@ -1,4 +1,4 @@
-package com.alphagen.studio.FloatDataVisualizer.core.data;
+package com.alphagen.studio.FloatDataVisualizer.data;
 
 /**
  * The data packet received by the float

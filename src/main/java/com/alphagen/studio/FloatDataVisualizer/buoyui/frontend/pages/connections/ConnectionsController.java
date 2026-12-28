@@ -14,7 +14,7 @@ import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.connections
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.util.StageUtil;
 import com.alphagen.studio.FloatDataVisualizer.comms.ProcessCode;
 import com.alphagen.studio.FloatDataVisualizer.comms.Response;
-import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
+import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import com.fazecast.jSerialComm.SerialPort;
 import javafx.application.Platform;
@@ -300,7 +300,7 @@ public class ConnectionsController {
         for (ConnectionConfig connectionConfig : connectionsList) {
             Button dataCard = DataCardManager.createDataCard(connectionConfig);
             // todo replace buoy with core
-//            ConnectionModule module = new ConnectionModule(com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig.toNew(connectionConfig));
+//            ConnectionModule module = new ConnectionModule(com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig.toNew(connectionConfig));
             DataCardController dcc = (DataCardController) dataCard.getProperties().get("dcc");
             dcc.invalidConnection();
             dataCard.getStylesheets().clear(); // testme: theme

@@ -1,8 +1,8 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui.aquasition.visualizer;
 
 
-import com.alphagen.studio.FloatDataVisualizer.core.data.DataPacket;
-import com.alphagen.studio.FloatDataVisualizer.core.data.SensorUnit;
+import com.alphagen.studio.FloatDataVisualizer.data.DataPacket;
+import com.alphagen.studio.FloatDataVisualizer.data.SensorUnit;
 import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.chart.NumberAxis;

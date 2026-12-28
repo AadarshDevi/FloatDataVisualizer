@@ -3,7 +3,7 @@ package com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.theme.ThemeProcessor;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.CardConstants;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.connections.datacard.DataCardController;
-import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
+import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 

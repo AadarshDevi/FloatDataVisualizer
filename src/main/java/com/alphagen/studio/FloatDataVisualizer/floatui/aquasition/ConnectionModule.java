@@ -1,8 +1,8 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui.aquasition;
 
 
-import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
-import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionType;
+import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
+import com.alphagen.studio.FloatDataVisualizer.data.ConnectionType;
 import com.alphagen.studio.FloatDataVisualizer.floatui.FontManager;
 import com.alphagen.studio.FloatDataVisualizer.floatui.component.SVG;
 import javafx.geometry.Insets;

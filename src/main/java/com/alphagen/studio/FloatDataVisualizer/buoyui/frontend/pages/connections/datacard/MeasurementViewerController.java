@@ -1,8 +1,8 @@
 package com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.connections.datacard;
 
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.StageManager;
-import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
-import com.alphagen.studio.FloatDataVisualizer.core.data.SensorUnit;
+import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
+import com.alphagen.studio.FloatDataVisualizer.data.SensorUnit;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;

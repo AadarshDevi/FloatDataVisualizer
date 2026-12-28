@@ -1,4 +1,4 @@
-package com.alphagen.studio.FloatDataVisualizer.core.data;
+package com.alphagen.studio.FloatDataVisualizer.data;
 
 public enum SystemTheme {
     LIGHT,

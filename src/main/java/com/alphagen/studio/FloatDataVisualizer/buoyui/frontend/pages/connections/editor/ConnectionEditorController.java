@@ -5,10 +5,10 @@ import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.Connecti
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.StageManager;
 import com.alphagen.studio.FloatDataVisualizer.comms.ProcessCode;
 import com.alphagen.studio.FloatDataVisualizer.comms.Response;
-import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionConfig;
-import com.alphagen.studio.FloatDataVisualizer.core.data.ConnectionType;
-import com.alphagen.studio.FloatDataVisualizer.core.data.SensorUnit;
-import com.alphagen.studio.FloatDataVisualizer.core.data.TeamInfo;
+import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
+import com.alphagen.studio.FloatDataVisualizer.data.ConnectionType;
+import com.alphagen.studio.FloatDataVisualizer.data.SensorUnit;
+import com.alphagen.studio.FloatDataVisualizer.data.TeamInfo;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import com.fazecast.jSerialComm.SerialPort;
 import javafx.fxml.FXML;

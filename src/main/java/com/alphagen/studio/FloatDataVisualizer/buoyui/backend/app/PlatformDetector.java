@@ -1,6 +1,6 @@
 //package com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app;
 //
-//import com.alphagen.studio.FloatDataVisualizer.core.data.OperatingSystem;
+//import com.alphagen.studio.FloatDataVisualizer.data.OperatingSystem;
 //import com.alphagen.studio.FloatDataVisualizer.core.system.UserSystem;
 //import lombok.Getter;
 //import org.apache.logging.log4j.LogManager;
@@ -32,7 +32,7 @@
 /// /            OSPLATFORM = Platform.WIN11;
 //            PROJECTROOT = Paths.get(System.getenv("APPDATA")).resolve("FloatDataVisualizer").resolve(AppData.RELEASE_VERSION);
 //        } else if (osName.toLowerCase().contains("mac") || osName.toLowerCase().contains("darwin")) {
-////            OSPLATFORM = Platform.MACOS;
+/// /            OSPLATFORM = Platform.MACOS;
 //            PROJECTROOT = Paths.get(System.getProperty("user.home")).resolve("Library").resolve("Application Support").resolve("FloatDataVisualizer").resolve(AppData.RELEASE_VERSION);
 //        } else if (osName.toLowerCase().contains("linux")) {
 ////            OSPLATFORM = Platform.LINUX;
