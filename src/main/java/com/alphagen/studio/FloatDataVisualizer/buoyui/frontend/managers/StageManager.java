@@ -59,10 +59,10 @@ public class StageManager {
 
         Scene scene = new Scene(buoyUI);
         buoyUI.getProperties().put("grapher", cc);
-        StageUtil.customTitleBarDrag(StageManager.getMainStage(), scene, buoyUI);
+        StageUtil.customTitleBarDrag(getMainStage(), scene, buoyUI);
         buoyUI.getStylesheets().clear();  // testme: theme
         buoyUI.getStylesheets().add(ThemeProcessor.getThemeCSS().toString()); // testme: theme
-        StageManager.getMainStage().initStyle(StageStyle.TRANSPARENT);
+        getMainStage().initStyle(StageStyle.TRANSPARENT);
         connectionsScene = scene;
     }
 
