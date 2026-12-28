@@ -10,8 +10,7 @@ import java.io.InputStream;
 
 public class FontLibrary {
     private static final Logger logger = LogManager.getLogger(FontLibrary.class);
-    private static final String JETBRAINS_MONO_EXTRA_BOLD_PATH = GlobalPath.ROOT_PATH + "/font/jetbrains-mono/JetBrainsMono-VariableFont_wght.ttf";
-    private static final String CASCADIA_MONO_BOLD_PATH = GlobalPath.ROOT_PATH + "/font/cascadia-mono/CascadiaMono-Bold.ttf";
+    private static final String JETBRAINS_MONO_EXTRA_BOLD_PATH = GlobalPath.ROOT_PATH + "/fonts/jetbrains-mono/JetBrainsMono-ExtraBold.ttf";
 
     @Getter
     private static final Font JETBRAINS_MONO_PARAGRAPH_FONT_16 = getFont(JETBRAINS_MONO_EXTRA_BOLD_PATH, 16);
