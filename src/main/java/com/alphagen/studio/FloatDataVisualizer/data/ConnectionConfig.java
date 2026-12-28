@@ -26,7 +26,9 @@ import java.util.List;
  * @param endFlag   flag used to tell the app to stop reading data
  * @param teamInfo  name and number of the team
  * @param sensors   the data being measured
- * @param commands  commands that would be sent to data receiver
+ * @param packetNum the string that is used to remove the packet stuff to get the packet number
+ * @param graphs    list of int[2] that will have indices of the data that will be used by the graph page
+ * @param commands  list of commands that would be sent to data receiver
  * @see TeamInfo
  * @see SensorUnit
  */
