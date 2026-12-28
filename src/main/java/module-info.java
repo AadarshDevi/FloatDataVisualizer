@@ -30,11 +30,11 @@ module com.alphagen.studio.FloatDataVisualizer {
     exports com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers;
     exports com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.util;
     exports com.alphagen.studio.FloatDataVisualizer.buoyui.lib.fxml;
-    exports com.alphagen.studio.FloatDataVisualizer.buoyui.backend.data;
     exports com.alphagen.studio.FloatDataVisualizer.buoyui.backend.util;
     exports com.alphagen.studio.FloatDataVisualizer.buoyui.backend.constants;
     exports com.alphagen.studio.FloatDataVisualizer.buoyui.backend.processor;
     exports com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app;
     exports com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages;
     exports com.alphagen.studio.FloatDataVisualizer.buoyui.backend.app.theme;
+    exports com.alphagen.studio.FloatDataVisualizer.data;
 }
