@@ -1,14 +1,12 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui.page;
 
-import javafx.scene.layout.BorderPane;
+import com.alphagen.studio.FloatDataVisualizer.floatui.ConnectionsPage;
 
 public class PageView {
     private static PageView instance;
-    BorderPane root;
+    private ConnectionsPage connectionsPane;
 
     public PageView() {
-        root = new BorderPane();
-        
     }
 
     public static PageView getInstance() {
@@ -16,7 +14,10 @@ public class PageView {
         return instance;
     }
 
-    public void setConnectionsPage() {
+    public ConnectionsPage setConnectionsPage() {
+        if (connectionsPane == null) connectionsPane = new ConnectionsPage();
+        connectionsPane.readConnections();
+        return connectionsPane;
     }
 
     public void setSettingsPage() {
