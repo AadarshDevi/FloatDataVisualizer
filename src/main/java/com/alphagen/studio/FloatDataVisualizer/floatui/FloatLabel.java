@@ -93,12 +93,14 @@ public class FloatLabel extends Label {
             }
         }
 
-        Color targetColor = isHover() ? currHover : currBackground;
-        setBackground(new Background(new BackgroundFill(
-                targetColor,
-                curRadii,
-                curInsets
-        )));
+        if (!getBackground().getFills().isEmpty()) {
+            Color targetColor = isHover() ? currHover : currBackground;
+            setBackground(new Background(new BackgroundFill(
+                    targetColor,
+                    curRadii,
+                    curInsets
+            )));
+        }
 
         setTextFill(currText);
         hoverFade.setRate(isHover() ? 1 : -1);
