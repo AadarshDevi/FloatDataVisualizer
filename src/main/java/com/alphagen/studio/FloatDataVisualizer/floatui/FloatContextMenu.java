@@ -112,6 +112,10 @@ public class FloatContextMenu extends ContextMenu {
                         // set the graphic
                         label.setGraphic(floatMenuItem);
                     }
+
+                    if (label.getGraphic() instanceof FloatMenuItem floatMenuItem) {
+                        floatMenuItem.changeTheme(theme);
+                    }
                 }
 
                 // if the menu item is styled already
