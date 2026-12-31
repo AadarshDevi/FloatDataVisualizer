@@ -179,6 +179,7 @@ public class ConnectionsPage extends RootPane {
                 tilePane.setPrefColumns(2);
                 for (ConnectionConfig connection : connections) {
                     ConnectionTile tile = new ConnectionTile(connection);
+                    tile.setOnAction(System.out::println);
                     tilePane.getChildren().add(tile);
                 }
             }
