@@ -14,6 +14,8 @@ public class FontLibrary {
 
     @Getter
     private static final Font JETBRAINS_MONO_PARAGRAPH_FONT_16 = getFont(JETBRAINS_MONO_EXTRA_BOLD_PATH, 16);
+    @Getter
+    private static final Font JETBRAINS_MONO_PARAGRAPH_FONT_12 = getFont(JETBRAINS_MONO_EXTRA_BOLD_PATH, 12);
 
     public static Font getFont(String fontPath, int fontSize) {
         Font font;
