@@ -90,6 +90,39 @@ public class FloatScrollPane extends ScrollPane {
         return (Region) lookup(regionName);
     }
 
+    public void styleArrowButton(ScrollBar scrollBar, Color background, int radiiSize, int insetsSize) {
+        if (scrollBar == null) return;
+        if (!(scrollBar.lookup(".increment-button") instanceof Region incrementButton)) return;
+
+        boolean nodeSide = scrollBar.getEffectiveNodeOrientation() == NodeOrientation.RIGHT_TO_LEFT;
+        Orientation axis = scrollBar.getOrientation();
+
+        CornerRadii radii = null;
+
+        if (axis == Orientation.HORIZONTAL) {
+            if (nodeSide) {
+                radii = new CornerRadii(radiiSize, 0, 0, radiiSize, false);
+            } else {
+                radii = new CornerRadii(0, radiiSize, radiiSize, 0, false);
+            }
+        } else if (axis == Orientation.VERTICAL) {
+            if (nodeSide) {
+                radii = new CornerRadii(radiiSize, radiiSize, 0, 0, false);
+            } else {
+                radii = new CornerRadii(0, 0, radiiSize, radiiSize, false);
+            }
+        }
+
+        incrementButton.setBackground(new Background(new BackgroundFill(
+                background,
+                radii,
+                Insets.EMPTY
+        )));
+
+        scrollBar.setBorder(Border.EMPTY);
+        scrollBar.setEffect(null);
+    }
+
     private void styleRegion(Region lookupRegion, String lookup, Color background, CornerRadii radii) {
         styleRegion(lookupRegion, lookup, background, radii, 0);
     }
