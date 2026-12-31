@@ -1,5 +1,6 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui;
 
+import com.alphagen.studio.FloatDataVisualizer.floatui.control.FloatButton;
 import com.alphagen.studio.FloatDataVisualizer.floatui.control.FloatLabel;
 import com.alphagen.studio.FloatDataVisualizer.floatui.loaders.FontLibrary;
 import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatHBox;
@@ -21,8 +22,11 @@ public class ConnectionsPage extends RootPane {
     private final FloatLabel appName;
     private final FloatLabel appVersion;
     private final FloatLabel pageName;
+    private final IntelAPI intelApi;
 
     public ConnectionsPage() {
+
+        intelApi = IntelAPI.getInstance();
 
         // set top
         topContainer = new FloatHBox();
