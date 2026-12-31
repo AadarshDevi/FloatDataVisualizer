@@ -73,7 +73,15 @@ public class FloatLabel extends Label {
         CornerRadii curRadii = fill.getRadii();
         Insets curInsets = fill.getInsets();
 
+        BackgroundFill fill;
+        Insets curInsets = null;
+        CornerRadii curRadii = null;
 
+        if (!getBackground().getFills().isEmpty()) {
+            fill = getBackground().getFills().getFirst();
+            curRadii = fill.getRadii();
+            curInsets = fill.getInsets();
+        }
 
         switch (theme) {
             case DARK -> {
