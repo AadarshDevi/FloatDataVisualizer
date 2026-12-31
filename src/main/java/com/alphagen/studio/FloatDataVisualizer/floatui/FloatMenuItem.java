@@ -10,7 +10,7 @@ import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.Region;
 
 public class FloatMenuItem extends FloatLabel {
-    
+
     public FloatMenuItem(String text, Label label, Node graphic, Region menu) {
 
         super(text, graphic);
@@ -30,7 +30,7 @@ public class FloatMenuItem extends FloatLabel {
         label.setPadding(new Insets(0, 4, 0, 4));
 
         menu.hoverProperty().addListener((obs, was, is) -> {
-            setBackground(new Background(new BackgroundFill(
+            menu.setBackground(new Background(new BackgroundFill(
                     is ? currHover : currBackground,
                     radii,
                     insets
