@@ -52,9 +52,12 @@ public class FloatContextMenu extends ContextMenu {
 
     public FloatContextMenu() {
 
-        currentBackgroundColor = lightThemeBackgroundColor;
-        currentBorderColor = lightThemeBorderColor;
-        currentHoverBackgroundColor = lightThemeHoverBackgroundColor;
+        // set current colors
+        currMenuItemBackground = lightThemeMenuItemBackgroundColor;
+        currMenuItemHoverBackground = lightThemeMenuItemHoverBackgroundColor;
+        currContextMenuBackground = lightThemeContextMenuBackgroundColor;
+        currContextMenuBorder = lightThemeContextMenuBorderColor;
+        currTextColor = lightThemeTextColor;
 
 
         addEventHandler(WindowEvent.WINDOW_SHOWN, event -> {
