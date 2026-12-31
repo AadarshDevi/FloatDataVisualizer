@@ -14,7 +14,7 @@ public class PageView {
         return instance;
     }
 
-    public ConnectionsPage setConnectionsPage() {
+    public ConnectionsPage getConnectionsPage() {
         if (connectionsPane == null) connectionsPane = new ConnectionsPage();
         connectionsPane.readConnections();
         return connectionsPane;
