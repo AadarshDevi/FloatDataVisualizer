@@ -10,6 +10,12 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.stage.WindowEvent;
 
+/**
+ * Custom ContextMenu styled with Java
+ *
+ *
+ *
+ */
 public class FloatContextMenu extends ContextMenu {
 
     public final Color lightThemeBorderColor = Color.valueOf("#f4f6fa");
