@@ -67,6 +67,15 @@ public class FloatBorderPane extends BorderPane {
 
         if (radius == 0) {
             setBorder(Border.EMPTY);
+        } else {
+            BorderStroke border = getBorder().getStrokes().getFirst();
+
+            setBorder(new Border(new BorderStroke(
+                    border.getTopStroke(),
+                    border.getTopStyle(),
+                    new CornerRadii(radius),
+                    border.getWidths()
+            )));
         }
     }
 
