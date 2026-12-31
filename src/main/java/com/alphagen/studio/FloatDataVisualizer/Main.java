@@ -68,6 +68,7 @@ public class Main extends Application {
         scene2.setFill(null);
         stage.setScene(scene2);
         stage.setTitle("Float Data Visualizer");
+        testButton.fire();
         stage.show();
 
         // todo: read settings file
