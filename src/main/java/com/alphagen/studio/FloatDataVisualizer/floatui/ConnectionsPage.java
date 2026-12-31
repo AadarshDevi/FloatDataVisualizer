@@ -93,6 +93,11 @@ public class ConnectionsPage extends RootPane {
 
     }
 
+    public ConnectionsPage(Theme theme) {
+        this();
+        changeTheme(theme);
+    }
+
     public void readConnections() {
 
     }
