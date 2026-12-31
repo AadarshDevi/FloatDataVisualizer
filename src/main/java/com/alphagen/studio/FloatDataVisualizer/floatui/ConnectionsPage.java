@@ -123,7 +123,73 @@ public class ConnectionsPage extends RootPane {
     }
 
     public void readConnections() {
+//        ArrayList<ConnectionConfig> connections = intelApi.getAllConnections();
+        ArrayList<ConnectionConfig> connections = new ArrayList<>();
+        connections.add(new ConnectionConfig(
+                "Serial Test I",
+                IntelSystem.OperatingSystem.WINDOWS,
+                new Version(3, 1, 1, null),
+                ConnectionType.SERIAL,
+                "\\\\.\\COM3",
+                115200,
+                "--start-data-flag",
+                "--end-data-flag",
+                new TeamInfo(
+                        "PN12",
+                        "MiramarWaterJets"
+                ),
+                List.of(
+                        new SensorUnit("Time", "s"),
+                        new SensorUnit("Depth", "m"),
+                        new SensorUnit("Pressure", "kPa"),
+                        new SensorUnit("Temperature", "K")
+                ),
+                "pkt-",
+                List.of(),
+                List.of()
+        ));
+        connections.add(new ConnectionConfig(
+                "Serial Test II",
+                IntelSystem.OperatingSystem.WINDOWS,
+                new Version(3, 1, 1, null),
+                ConnectionType.SERIAL,
+                "\\\\.\\COM3",
+                115200,
+                "--start-flag",
+                "--end-flag",
+                new TeamInfo(
+                        "PN12",
+                        "MWJ"
+                ),
+                List.of(
+                        new SensorUnit("Time", "s"),
+                        new SensorUnit("Depth", "m"),
+                        new SensorUnit("Temperature", "K")
+                ),
+                "pkt-",
+                List.of(),
+                List.of()
+        ));
 
+        switch (view) {
+            case LIST_VIEW -> {
+
+            }
+            case TILE_VIEW -> {
+                tilePane.setPrefColumns(2);
+                for (ConnectionConfig connection : connections) {
+                    ConnectionTile tile = new ConnectionTile(connection);
+                    tilePane.getChildren().add(tile);
+                }
+            }
+        }
+
+    }
+
+    public void toListVIew() {
+    }
+
+    public void toTileVIew() {
     }
 
     @Override
@@ -141,5 +207,10 @@ public class ConnectionsPage extends RootPane {
         createConnectionButton.changeTheme(theme);
         readManualButton.changeTheme(theme);
         settingsButton.changeTheme(theme);
+    }
+
+    public enum ConnectionView {
+        TILE_VIEW,
+        LIST_VIEW
     }
 }
