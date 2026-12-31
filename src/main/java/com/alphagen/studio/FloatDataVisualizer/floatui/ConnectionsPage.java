@@ -12,6 +12,7 @@ import javafx.geometry.Pos;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.paint.Color;
 
 public class ConnectionsPage extends RootPane {
     private final FloatScrollPane scrollPane;
@@ -61,6 +62,28 @@ public class ConnectionsPage extends RootPane {
 
         // set bottom
         FloatHBox bottomContainer = new FloatHBox();
+        bottomContainer.setAlignment(Pos.BASELINE_CENTER);
+        bottomContainer.setSpacing(10);
+        bottomContainer.setPadding(new Insets(10));
+
+        FloatHBox mainButtonsContainer = new FloatHBox();
+        mainButtonsContainer.setAlignment(Pos.BASELINE_CENTER);
+        mainButtonsContainer.setSpacing(10);
+        HBox.setHgrow(mainButtonsContainer, Priority.ALWAYS);
+
+        SpecialFloatButton quitButton = new SpecialFloatButton("Quit", Color.valueOf("#db441e"), Color.valueOf("#ed775a"), Color.WHITE);
+        quitButton.setOnAction(e -> {
+            intelApi.shutdown();
+        });
+
+        FloatButton createConnectionButton = new FloatButton("Create");
+        FloatButton readManualButton = new FloatButton("Manual");
+        FloatButton settingsButton = new FloatButton("Settings");
+
+        mainButtonsContainer.getChildren().addAll(createConnectionButton, readManualButton);
+        bottomContainer.getChildren().addAll(settingsButton, mainButtonsContainer, quitButton);
+        setBottom(bottomContainer);
+
     }
 
     public void readConnections() {
