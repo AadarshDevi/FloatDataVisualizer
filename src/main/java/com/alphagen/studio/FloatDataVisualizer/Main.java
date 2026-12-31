@@ -40,6 +40,7 @@ public class Main extends Application {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setHeaderText(null);
 
+        // todo: test pane start
         AtomicReference<Theme> themeAtomicReference = new AtomicReference<>();
         themeAtomicReference.set(Theme.LIGHT);
         FloatBorderPane bp = new FloatBorderPane();
@@ -79,6 +80,7 @@ public class Main extends Application {
         stage.setTitle("Float Data Visualizer");
         testButton.fire();
         stage.show();
+        // todo: test pane end
 
         // todo: read settings file
 //        SettingsManager sm = SettingsManager.getInstance();
