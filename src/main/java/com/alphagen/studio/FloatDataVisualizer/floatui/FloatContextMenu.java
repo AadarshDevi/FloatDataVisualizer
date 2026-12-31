@@ -108,7 +108,7 @@ public class FloatContextMenu extends ContextMenu {
                         String text = label.getText();
 
                         // menu item hover color
-                        FloatMenuItem floatMenuItem = new FloatMenuItem(text, label);
+                        FloatMenuItem floatMenuItem = new FloatMenuItem(text, label, menuItem);
 
                         // set the graphic
                         label.setGraphic(floatMenuItem);
