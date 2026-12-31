@@ -10,8 +10,7 @@ import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.Region;
 
 public class FloatMenuItem extends FloatLabel {
-
-
+    
     public FloatMenuItem(String text, Label label, Node graphic, Region menu) {
 
         super(text, graphic);
