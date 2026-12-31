@@ -13,7 +13,13 @@ public class FontLibrary {
     private static final String JETBRAINS_MONO_EXTRA_BOLD_PATH = GlobalPath.ROOT_PATH + "/fonts/jetbrains-mono/JetBrainsMono-ExtraBold.ttf";
 
     @Getter
+    private static final Font JETBRAINS_MONO_PARAGRAPH_FONT_24 = getFont(JETBRAINS_MONO_EXTRA_BOLD_PATH, 24);
+    @Getter
+    private static final Font JETBRAINS_MONO_PARAGRAPH_FONT_18 = getFont(JETBRAINS_MONO_EXTRA_BOLD_PATH, 18);
+    @Getter
     private static final Font JETBRAINS_MONO_PARAGRAPH_FONT_16 = getFont(JETBRAINS_MONO_EXTRA_BOLD_PATH, 16);
+    @Getter
+    private static final Font JETBRAINS_MONO_PARAGRAPH_FONT_14 = getFont(JETBRAINS_MONO_EXTRA_BOLD_PATH, 14);
     @Getter
     private static final Font JETBRAINS_MONO_PARAGRAPH_FONT_12 = getFont(JETBRAINS_MONO_EXTRA_BOLD_PATH, 12);
 
