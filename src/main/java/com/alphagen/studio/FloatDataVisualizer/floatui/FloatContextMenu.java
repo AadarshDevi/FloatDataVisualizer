@@ -65,10 +65,8 @@ public class FloatContextMenu extends ContextMenu {
             // context menu
             Region contextMenu = (Region) getSkin().getNode();
 
-            if (contextMenu.getScene() != null) {
-                contextMenu.getScene().setFill(Color.TRANSPARENT);
-            }
             // remove the background of the context menu scene
+            if (contextMenu.getScene() != null) contextMenu.getScene().setFill(Color.TRANSPARENT);
 
             // context menu background
             contextMenu.setBackground(new Background(new BackgroundFill(
@@ -107,34 +105,26 @@ public class FloatContextMenu extends ContextMenu {
                         // get label text
                         String text = label.getText();
 
-                        FloatLabel floatLabel = new FloatLabel(text);
-                        floatLabel.setFont(FontLibrary.getJETBRAINS_MONO_PARAGRAPH_FONT_12());
-                        floatLabel.setWrapText(false);
-                        floatLabel.setMinWidth(Region.USE_PREF_SIZE);
-                        floatLabel.setBackground(Background.EMPTY);
                         // menu item hover color
+                        FloatMenuItem floatMenuItem = new FloatMenuItem(text, label);
 
-                        label.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
-                        label.setGraphic(floatLabel);
-                        label.setBackground(Background.EMPTY);
-                        label.setPadding(new Insets(0, 4, 0, 4));
                         // set the graphic
+                        label.setGraphic(floatMenuItem);
                     }
                 }
 
-                if (menuItem.getProperties().putIfAbsent("styled", true) == null) {
-                    menuItem.hoverProperty().addListener((obs, was, is) -> {
-                        menuItem.setBackground(is ? new Background(new BackgroundFill(
-                                lightThemeHoverBackgroundColor,
-                                radii,
-                                insets
-                        )) : new Background(new BackgroundFill(
-                                currentBackgroundColor,
-                                radii,
-                                insets
-                        )));
-                    });
-                }
+                // if the menu item is styled already
+//                if (menuItem.getProperties().putIfAbsent("styled", true) == null) {
+//
+//                    // use menu item hover property to change the hover color
+//                    menuItem.hoverProperty().addListener((obs, was, is) -> {
+//                        menuItem.setBackground(new Background(new BackgroundFill(
+//                                is ? currMenuItemHoverBackground : currMenuItemBackground,
+//                                menuItemBackgroundRadii,
+//                                insets
+//                        )));
+//                    });
+//                }
             }
         });
     }
