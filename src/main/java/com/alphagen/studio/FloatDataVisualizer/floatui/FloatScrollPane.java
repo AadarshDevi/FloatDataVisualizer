@@ -70,6 +70,7 @@ public class FloatScrollPane extends ScrollPane {
         Platform.runLater(() -> {
             styleRegion(this, ".viewport", currBackground, radii);
             styleRegion(this, ".corner", currBackground, new CornerRadii(0));
+            styleCorner(currBackground, new CornerRadii(0), new Insets(0, 0, 10, 0));
             Set<Region> scrollBars = getRegions(".scroll-bar");
             if (scrollBars == null) return;
             for (Region scrollBar : scrollBars) {
