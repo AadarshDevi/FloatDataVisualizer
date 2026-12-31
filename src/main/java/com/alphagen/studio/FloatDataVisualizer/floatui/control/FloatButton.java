@@ -41,22 +41,22 @@ import javafx.util.Duration;
  */
 public class FloatButton extends Button {
 
-    Color lightThemeBackgroundColor = Color.valueOf("#ffffff");
-    Color lightThemeHoverBackgroundColor = Color.valueOf("#eeeeee");
-    Color darkThemeBackgroundColor = Color.valueOf("#151b2d");
-    Color darkThemeHoverBackgroundColor = Color.valueOf("#212e54");
+    protected Color lightThemeBackgroundColor = Color.valueOf("#ffffff");
+    protected Color lightThemeHoverBackgroundColor = Color.valueOf("#eeeeee");
+    protected Color darkThemeBackgroundColor = Color.valueOf("#151b2d");
+    protected Color darkThemeHoverBackgroundColor = Color.valueOf("#212e54");
 
-    Color currBackground = null;
-    Color currHover = null;
-    Color currText = null;
+    protected Color currBackground = null;
+    protected Color currHover = null;
+    protected Color currText = null;
 
-    Color lightThemeTextColor = Color.valueOf("#000000");
-    Color darkThemeTextColor = Color.valueOf("#ececec");
+    protected Color lightThemeTextColor = Color.valueOf("#000000");
+    protected Color darkThemeTextColor = Color.valueOf("#ececec");
 
-    CornerRadii radii = new CornerRadii(7);
-    Insets insets = Insets.EMPTY;
+    protected CornerRadii radii = new CornerRadii(7);
+    protected Insets insets = Insets.EMPTY;
 
-    Transition hoverFade = new Transition() {
+    protected Transition hoverFade = new Transition() {
         {
             setCycleDuration(Duration.millis(190));
             setInterpolator(Interpolator.EASE_BOTH);
