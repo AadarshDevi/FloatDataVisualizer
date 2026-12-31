@@ -3,10 +3,13 @@ package com.alphagen.studio.FloatDataVisualizer.floatui;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
+import javafx.geometry.NodeOrientation;
+import javafx.geometry.Orientation;
 import javafx.scene.control.ScrollBar;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -64,20 +67,27 @@ public class FloatScrollPane extends ScrollPane {
 
     private void applyViewport() {
 
+        Rectangle scrollPaneClip = new Rectangle();
+        scrollPaneClip.widthProperty().bind(widthProperty());
+        scrollPaneClip.heightProperty().bind(heightProperty());
+        scrollPaneClip.setArcHeight(20);
+        scrollPaneClip.setArcWidth(20);
+        setClip(scrollPaneClip);
+
         Platform.runLater(() -> {
             styleRegion(this, ".viewport", currBackground, radii);
-            styleRegion(this, ".corner", currBackground, new CornerRadii(0));
-            styleCorner(currBackground, new CornerRadii(0), new Insets(0, 0, 10, 0));
+            styleCorner(currBackground, new CornerRadii(0), Insets.EMPTY);
             Set<Region> scrollBars = getRegions(".scroll-bar");
             if (scrollBars == null) return;
-            for (Region scrollBar : scrollBars) {
-                styleThumb((ScrollBar) scrollBar, thumbBackgroundColor, thumbRadii, 3);
-                styleRegion(scrollBar, ".increment-arrow", thumbBackgroundColor, new CornerRadii(0));
-                styleRegion(scrollBar, ".decrement-arrow", thumbBackgroundColor, new CornerRadii(0));
-                styleRegion(scrollBar, ".track", currBackground, new CornerRadii(0));
-                styleRegion(scrollBar, ".track-background", currBackground, new CornerRadii(0));
-                styleRegion(scrollBar, ".increment-button", currBackground, new CornerRadii(0));
-                styleRegion(scrollBar, ".decrement-button", currBackground, new CornerRadii(0));
+            for (Region region : scrollBars) {
+                ScrollBar scrollBar = (ScrollBar) region;
+                styleThumb(scrollBar, thumbBackgroundColor, thumbRadii, 3);
+                styleRegion(region, ".increment-arrow", thumbBackgroundColor, new CornerRadii(0));
+                styleRegion(region, ".decrement-arrow", thumbBackgroundColor, new CornerRadii(0));
+                styleRegion(region, ".track", currBackground, new CornerRadii(0));
+                styleRegion(region, ".track-background", currBackground, new CornerRadii(0));
+                styleRegion(region, ".increment-button", currBackground, new CornerRadii(0));
+                styleRegion(region, ".decrement-button", currBackground, new CornerRadii(0));
             }
         });
     }
@@ -92,32 +102,47 @@ public class FloatScrollPane extends ScrollPane {
 
     public void styleArrowButton(ScrollBar scrollBar, Color background, int radiiSize, int insetsSize) {
         if (scrollBar == null) return;
-        if (!(scrollBar.lookup(".increment-button") instanceof Region incrementButton)) return;
 
-        boolean nodeSide = scrollBar.getEffectiveNodeOrientation() == NodeOrientation.RIGHT_TO_LEFT;
+        int r = Math.max(0, radiiSize);
+        Insets fillInsets = new Insets(Math.max(0, insetsSize));
+        boolean isRtl = scrollBar.getEffectiveNodeOrientation() == NodeOrientation.RIGHT_TO_LEFT;
         Orientation axis = scrollBar.getOrientation();
 
-        CornerRadii radii = null;
+        if (scrollBar.lookup(".decrement-button") instanceof Region decBtn) {
+            CornerRadii decRadii;
+            if (axis == Orientation.VERTICAL) {
+                // Top button
+                decRadii = new CornerRadii(r, r, 0, 0, false);
+            } else if (isRtl) {
+                // Right button in RTL
+                decRadii = new CornerRadii(0, r, r, 0, false);
+            } else {
+                // Left button in LTR
+                decRadii = new CornerRadii(r, 0, 0, r, false);
+            }
 
-        if (axis == Orientation.HORIZONTAL) {
-            if (nodeSide) {
-                radii = new CornerRadii(radiiSize, 0, 0, radiiSize, false);
-            } else {
-                radii = new CornerRadii(0, radiiSize, radiiSize, 0, false);
-            }
-        } else if (axis == Orientation.VERTICAL) {
-            if (nodeSide) {
-                radii = new CornerRadii(radiiSize, radiiSize, 0, 0, false);
-            } else {
-                radii = new CornerRadii(0, 0, radiiSize, radiiSize, false);
-            }
+            decBtn.setBackground(new Background(new BackgroundFill(background, decRadii, fillInsets)));
+            decBtn.setBorder(Border.EMPTY);
+            decBtn.setEffect(null);
         }
 
-        incrementButton.setBackground(new Background(new BackgroundFill(
-                background,
-                radii,
-                Insets.EMPTY
-        )));
+        if (scrollBar.lookup(".increment-button") instanceof Region incBtn) {
+            CornerRadii incRadii;
+            if (axis == Orientation.VERTICAL) {
+                // Bottom button
+                incRadii = new CornerRadii(0, 0, r, r, false);
+            } else if (isRtl) {
+                // Left button in RTL
+                incRadii = new CornerRadii(r, 0, 0, r, false);
+            } else {
+                // Right button in LTR
+                incRadii = new CornerRadii(0, r, r, 0, false);
+            }
+
+            incBtn.setBackground(new Background(new BackgroundFill(background, incRadii, fillInsets)));
+            incBtn.setBorder(Border.EMPTY);
+            incBtn.setEffect(null);
+        }
 
         scrollBar.setBorder(Border.EMPTY);
         scrollBar.setEffect(null);
@@ -138,8 +163,6 @@ public class FloatScrollPane extends ScrollPane {
         )));
         region.setEffect(null);
         region.setBorder(null);
-
-
     }
 
     private void styleThumb(ScrollBar scrollBar, Color background, CornerRadii radii, int insets) {
