@@ -75,7 +75,6 @@ public class FloatScrollPane extends ScrollPane {
                 styleRegion(scrollBar, ".increment-arrow", thumbBackgroundColor, new CornerRadii(0));
                 styleRegion(scrollBar, ".decrement-arrow", thumbBackgroundColor, new CornerRadii(0));
                 styleRegion(scrollBar, ".track", currBackground, new CornerRadii(0));
-//                styleRegion(scrollBar, ".corner", currBackground, new CornerRadii(0));
                 styleRegion(scrollBar, ".track-background", currBackground, new CornerRadii(0));
                 styleRegion(scrollBar, ".increment-button", currBackground, new CornerRadii(0));
                 styleRegion(scrollBar, ".decrement-button", currBackground, new CornerRadii(0));
