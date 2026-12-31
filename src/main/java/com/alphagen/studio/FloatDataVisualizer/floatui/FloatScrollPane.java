@@ -112,9 +112,9 @@ public class FloatScrollPane extends ScrollPane {
 
     }
 
-    private void styleThumb(ScrollBar thumb, Color background, CornerRadii radii, int insets) {
-        if (thumb == null) return;
-        if (!(thumb.lookup(".thumb") instanceof Region region)) return;
+    private void styleThumb(ScrollBar scrollBar, Color background, CornerRadii radii, int insets) {
+        if (scrollBar == null) return;
+        if (!(scrollBar.lookup(".thumb") instanceof Region thumb)) return;
 
         Insets scrollBarThumbInsets = switch (scrollBar.getOrientation()) {
             case VERTICAL -> new Insets(0, insets, 0, insets);
