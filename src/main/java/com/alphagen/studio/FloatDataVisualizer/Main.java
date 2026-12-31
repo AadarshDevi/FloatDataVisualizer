@@ -4,6 +4,7 @@ package com.alphagen.studio.FloatDataVisualizer;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.StageManager;
 import com.alphagen.studio.FloatDataVisualizer.floatui.FloatBorderPane;
 import com.alphagen.studio.FloatDataVisualizer.floatui.FloatButton;
+import com.alphagen.studio.FloatDataVisualizer.floatui.FloatContextMenu;
 import com.alphagen.studio.FloatDataVisualizer.floatui.FloatHBox;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
@@ -12,6 +13,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.MenuItem;
 import javafx.stage.Stage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -47,6 +49,9 @@ public class Main extends Application {
         hBox.setAlignment(Pos.CENTER);
         FloatButton testButton = new FloatButton("Change");
         FloatButton exitButton = new FloatButton("Quit");
+        FloatContextMenu context = new FloatContextMenu();
+        context.getItems().addAll(new MenuItem("Quit"), new MenuItem("Dark"), new MenuItem("Switch"), new MenuItem("Theme"));
+        exitButton.setContextMenu(context);
         exitButton.setOnAction(e -> {
             System.exit(0);
         });
