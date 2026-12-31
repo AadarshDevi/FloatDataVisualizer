@@ -1,6 +1,7 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui.page;
 
 import com.alphagen.studio.FloatDataVisualizer.floatui.ConnectionsPage;
+import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 
 public class PageView {
     private static PageView instance;
