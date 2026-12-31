@@ -98,4 +98,8 @@ public class IntelAPI {
     public Version getConnectionVersion() {
         return new Version(3, 0, 0, null);
     }
+
+    public String getAppVersion() {
+        return AppData.APP_RELEASE_VERSION.toString();
+    }
 }
