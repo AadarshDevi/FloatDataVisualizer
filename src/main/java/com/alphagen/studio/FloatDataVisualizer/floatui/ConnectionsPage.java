@@ -25,6 +25,13 @@ public class ConnectionsPage extends RootPane {
     private final FloatLabel pageName;
     private final IntelAPI intelApi;
 
+    private final FloatHBox bottomContainer;
+    private final FloatHBox mainButtonsContainer;
+    private final SpecialFloatButton quitButton;
+    private final FloatButton createConnectionButton;
+    private final FloatButton readManualButton;
+    private final FloatButton settingsButton;
+
     public ConnectionsPage() {
 
         intelApi = IntelAPI.getInstance();
@@ -61,24 +68,24 @@ public class ConnectionsPage extends RootPane {
         setCenter(scrollPane);
 
         // set bottom
-        FloatHBox bottomContainer = new FloatHBox();
+        bottomContainer = new FloatHBox();
         bottomContainer.setAlignment(Pos.BASELINE_CENTER);
         bottomContainer.setSpacing(10);
         bottomContainer.setPadding(new Insets(10));
 
-        FloatHBox mainButtonsContainer = new FloatHBox();
+        mainButtonsContainer = new FloatHBox();
         mainButtonsContainer.setAlignment(Pos.BASELINE_CENTER);
         mainButtonsContainer.setSpacing(10);
         HBox.setHgrow(mainButtonsContainer, Priority.ALWAYS);
 
-        SpecialFloatButton quitButton = new SpecialFloatButton("Quit", Color.valueOf("#db441e"), Color.valueOf("#ed775a"), Color.WHITE);
+        quitButton = new SpecialFloatButton("Quit", Color.valueOf("#db441e"), Color.valueOf("#ed775a"), Color.WHITE);
         quitButton.setOnAction(e -> {
             intelApi.shutdown();
         });
 
-        FloatButton createConnectionButton = new FloatButton("Create");
-        FloatButton readManualButton = new FloatButton("Manual");
-        FloatButton settingsButton = new FloatButton("Settings");
+        createConnectionButton = new FloatButton("Create");
+        readManualButton = new FloatButton("Manual");
+        settingsButton = new FloatButton("Settings");
 
         mainButtonsContainer.getChildren().addAll(createConnectionButton, readManualButton);
         bottomContainer.getChildren().addAll(settingsButton, mainButtonsContainer, quitButton);
