@@ -13,6 +13,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.MenuItem;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Background;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -55,6 +56,7 @@ public class Main extends Application {
             System.exit(0);
         });
         FloatScrollPane scrollPane = new FloatScrollPane();
+        BorderPane.setMargin(scrollPane, new Insets(0, 0, 10, 0));
         AnchorPane anchorPane = new AnchorPane();
         anchorPane.setPrefSize(2048, 2048);
         anchorPane.setBackground(Background.EMPTY);
