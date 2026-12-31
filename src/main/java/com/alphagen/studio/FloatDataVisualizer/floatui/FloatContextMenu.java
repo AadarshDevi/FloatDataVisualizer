@@ -1,5 +1,6 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui;
 
+import com.alphagen.studio.FloatDataVisualizer.floatui.control.FloatMenuItem;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
