@@ -28,16 +28,4 @@ public class FloatMenuItem extends FloatLabel {
     public FloatMenuItem(String text, Label label) {
         this(text, label, null);
     }
-
-//    @Override
-//    public void changeTheme(Theme theme) {
-//        switch (theme) {
-//            case DARK -> {
-//                currText = darkThemeTextColor;
-//            }
-//            case LIGHT -> {
-//
-//            }
-//        }
-//    }
 }
