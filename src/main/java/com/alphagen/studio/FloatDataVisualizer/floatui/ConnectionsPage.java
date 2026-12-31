@@ -49,6 +49,7 @@ public class ConnectionsPage extends RootPane {
     public ConnectionsPage() {
 
         intelApi = IntelAPI.getInstance();
+        view = intelApi.getConnectionView();
 
         // set top
         topContainer = new FloatHBox();
