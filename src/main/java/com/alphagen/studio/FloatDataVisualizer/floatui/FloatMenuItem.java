@@ -33,6 +33,14 @@ public class FloatMenuItem extends FloatLabel {
         label.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
         label.setBackground(Background.EMPTY);
         label.setPadding(new Insets(0, 4, 0, 4));
+
+        hoverProperty().addListener((obs, was, is) -> {
+            setBackground(new Background(new BackgroundFill(
+                    is ? currHover : currBackground,
+                    radii,
+                    insets
+            )));
+        });
     }
 
     public FloatMenuItem(String text, Label label) {
