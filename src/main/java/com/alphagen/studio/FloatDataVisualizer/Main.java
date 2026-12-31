@@ -2,10 +2,7 @@ package com.alphagen.studio.FloatDataVisualizer;
 
 
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.StageManager;
-import com.alphagen.studio.FloatDataVisualizer.floatui.FloatBorderPane;
-import com.alphagen.studio.FloatDataVisualizer.floatui.FloatButton;
-import com.alphagen.studio.FloatDataVisualizer.floatui.FloatContextMenu;
-import com.alphagen.studio.FloatDataVisualizer.floatui.FloatHBox;
+import com.alphagen.studio.FloatDataVisualizer.floatui.*;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import javafx.application.Application;
@@ -55,6 +52,7 @@ public class Main extends Application {
         exitButton.setOnAction(e -> {
             System.exit(0);
         });
+        FloatScrollPane scrollPane = new FloatScrollPane();
         hBox.getChildren().addAll(testButton, exitButton);
         testButton.setOnAction(e -> {
             themeAtomicReference.set((themeAtomicReference.get() == Theme.DARK) ? Theme.LIGHT : Theme.DARK);
