@@ -93,4 +93,24 @@ public class FloatContextMenu extends ContextMenu {
             }
         });
     }
+
+    public void changeTheme(Theme theme) {
+        this.theme = theme;
+        switch (theme) {
+            case LIGHT -> {
+                currContextMenuBackground = lightThemeContextMenuBackgroundColor;
+                currContextMenuBorder = lightThemeContextMenuBorderColor;
+                currMenuItemBackground = lightThemeMenuItemBackgroundColor;
+                currMenuItemHoverBackground = lightThemeMenuItemHoverBackgroundColor;
+                currTextColor = lightThemeTextColor;
+            }
+            case DARK -> {
+                currContextMenuBackground = darkThemeContextMenuBackgroundColor;
+                currContextMenuBorder = darkThemeContextMenuBorderColor;
+                currMenuItemBackground = darkThemeMenuItemBackgroundColor;
+                currMenuItemHoverBackground = darkThemeMenuItemHoverBackgroundColor;
+                currTextColor = darkThemeTextColor;
+            }
+        }
+    }
 }
