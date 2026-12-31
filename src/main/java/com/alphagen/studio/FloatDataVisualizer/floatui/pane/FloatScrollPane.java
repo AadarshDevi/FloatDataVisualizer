@@ -1,4 +1,4 @@
-package com.alphagen.studio.FloatDataVisualizer.floatui;
+package com.alphagen.studio.FloatDataVisualizer.floatui.pane;
 
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import javafx.application.Platform;

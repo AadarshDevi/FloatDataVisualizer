@@ -1,4 +1,4 @@
-package com.alphagen.studio.FloatDataVisualizer.floatui;
+package com.alphagen.studio.FloatDataVisualizer.floatui.control;
 
 import javafx.geometry.Insets;
 import javafx.scene.control.ListView;

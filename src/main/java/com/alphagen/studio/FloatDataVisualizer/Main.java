@@ -2,7 +2,11 @@ package com.alphagen.studio.FloatDataVisualizer;
 
 
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.StageManager;
-import com.alphagen.studio.FloatDataVisualizer.floatui.*;
+import com.alphagen.studio.FloatDataVisualizer.floatui.FloatContextMenu;
+import com.alphagen.studio.FloatDataVisualizer.floatui.page.PageView;
+import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatBorderPane;
+import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatHBox;
+import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatScrollPane;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import javafx.application.Application;
@@ -41,6 +45,7 @@ public class Main extends Application {
         alert.setHeaderText(null);
 
         // todo: test pane start
+        PageView.getInstance();
         AtomicReference<Theme> themeAtomicReference = new AtomicReference<>();
         themeAtomicReference.set(Theme.LIGHT);
         FloatBorderPane bp = new FloatBorderPane();
