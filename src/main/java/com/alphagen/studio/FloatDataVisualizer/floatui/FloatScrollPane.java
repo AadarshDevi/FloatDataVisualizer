@@ -128,4 +128,16 @@ public class FloatScrollPane extends ScrollPane {
         )));
     }
 
+    private void styleArrow(Color background, CornerRadii radii, Insets insets) {
+        Set<ScrollBar> scrollBars = lookupAll(".scroll-bar");
+    }
+
+    private void styleCorner(Color background, CornerRadii radii, Insets insets) {
+        Region corner = (Region) lookup(".corner");
+        if (corner == null) return;
+
+        corner.setBackground(new Background(new BackgroundFill(
+                background, radii, insets
+        )));
+    }
 }
