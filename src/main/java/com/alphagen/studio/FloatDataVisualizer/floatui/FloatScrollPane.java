@@ -127,8 +127,8 @@ public class FloatScrollPane extends ScrollPane {
                 scrollBarThumbInsets
         )));
 
-    private void styleArrow(Color background, CornerRadii radii, Insets insets) {
-        Set<ScrollBar> scrollBars = lookupAll(".scroll-bar");
+        scrollBar.setBorder(Border.EMPTY);
+        scrollBar.setEffect(null);
     }
 
     private void styleCorner(Color background, CornerRadii radii, Insets insets) {
