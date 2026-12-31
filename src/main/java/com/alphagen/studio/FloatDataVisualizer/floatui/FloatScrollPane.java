@@ -74,7 +74,7 @@ public class FloatScrollPane extends ScrollPane {
             Set<Region> scrollBars = getRegions(".scroll-bar");
             if (scrollBars == null) return;
             for (Region scrollBar : scrollBars) {
-                styleThumb(scrollBar, ".thumb", thumbRadii, 3, thumbBackgroundColor);
+                styleThumb((ScrollBar) scrollBar, thumbBackgroundColor, thumbRadii, 3);
                 styleRegion(scrollBar, ".increment-arrow", thumbBackgroundColor, new CornerRadii(0));
                 styleRegion(scrollBar, ".decrement-arrow", thumbBackgroundColor, new CornerRadii(0));
                 styleRegion(scrollBar, ".track", currBackground, new CornerRadii(0));
