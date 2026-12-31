@@ -2,28 +2,20 @@ package com.alphagen.studio.FloatDataVisualizer;
 
 
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.StageManager;
-import com.alphagen.studio.FloatDataVisualizer.floatui.FloatContextMenu;
-import com.alphagen.studio.FloatDataVisualizer.floatui.control.FloatButton;
+import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.util.StageUtil;
 import com.alphagen.studio.FloatDataVisualizer.floatui.page.PageView;
 import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatBorderPane;
-import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatHBox;
-import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatScrollPane;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
-import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import javafx.application.Application;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.scene.control.MenuItem;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BorderPane;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.Objects;
 
 public class Main extends Application {
     private static final Logger logger = LogManager.getLogger(Main.class);
