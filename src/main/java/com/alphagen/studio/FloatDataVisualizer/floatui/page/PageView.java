@@ -15,7 +15,7 @@ public class PageView {
     }
 
     public ConnectionsPage getConnectionsPage() {
-        if (connectionsPane == null) connectionsPane = new ConnectionsPage();
+        if (connectionsPane == null) connectionsPane = new ConnectionsPage(Theme.DARK);
         connectionsPane.readConnections();
         return connectionsPane;
     }
