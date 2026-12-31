@@ -3,6 +3,7 @@ package com.alphagen.studio.FloatDataVisualizer;
 
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.StageManager;
 import com.alphagen.studio.FloatDataVisualizer.floatui.FloatContextMenu;
+import com.alphagen.studio.FloatDataVisualizer.floatui.control.FloatButton;
 import com.alphagen.studio.FloatDataVisualizer.floatui.page.PageView;
 import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatBorderPane;
 import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatHBox;
