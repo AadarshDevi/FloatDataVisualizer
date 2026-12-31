@@ -1,6 +1,7 @@
 package com.alphagen.studio.FloatDataVisualizer;
 
 
+import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.settings.SettingsManager;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.StageManager;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.util.StageUtil;
 import com.alphagen.studio.FloatDataVisualizer.floatui.page.PageView;
@@ -42,11 +43,13 @@ public class Main extends Application {
         FloatBorderPane root = pageView.getConnectionsPage();
         Scene scene = new Scene(root);
         scene.setFill(null);
-        stage.setScene(scene);
-        stage.setTitle("Float Data Visualizer");
-        stage.getIcons().add(new Image(Objects.requireNonNull(Launcher.class.getResourceAsStream("buoyui/logos/ImageLogo.png"))));
-        StageUtil.customTitleBarDrag(stage, scene, root);
-        stage.show();
+        Stage stage2 = new Stage();
+        stage2.setScene(scene);
+        stage2.initStyle(StageStyle.TRANSPARENT);
+        stage2.setTitle("Float Data Visualizer");
+        stage2.getIcons().add(new Image(Objects.requireNonNull(Launcher.class.getResourceAsStream("buoyui/logos/ImageLogo.png"))));
+        StageUtil.customTitleBarDrag(stage2, scene, root);
+        stage2.show();
 
         // todo: test pane start
 //        PageView.getInstance();
