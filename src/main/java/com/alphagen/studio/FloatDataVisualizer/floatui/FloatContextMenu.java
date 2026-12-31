@@ -17,7 +17,6 @@ import javafx.stage.WindowEvent;
  */
 public class FloatContextMenu extends ContextMenu {
 
-
     private final Color lightThemeContextMenuBackgroundColor = Color.valueOf("#ffffff");
     private final Color lightThemeContextMenuBorderColor = Color.valueOf("#f4f6fa");
 
