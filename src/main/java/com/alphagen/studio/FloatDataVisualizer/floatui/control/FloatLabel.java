@@ -12,6 +12,7 @@ import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
+import lombok.Setter;
 
 public class FloatLabel extends Label {
 
@@ -26,6 +27,8 @@ public class FloatLabel extends Label {
     protected Color darkThemeTextColor = Color.valueOf("#ececec");
     protected CornerRadii radii = new CornerRadii(7);
     protected Insets insets = Insets.EMPTY;
+    @Setter
+    protected boolean hoverable = false;
     Transition hoverFade = new Transition() {
         {
             setCycleDuration(Duration.millis(190));
@@ -58,6 +61,7 @@ public class FloatLabel extends Label {
         setFont(FontLibrary.getJETBRAINS_MONO_PARAGRAPH_FONT_16());
         setGraphicTextGap(10);
         hoverProperty().addListener((obs, was, is) -> {
+            if (!hoverable) return;
             hoverFade.setRate(is ? 1 : -1);
             hoverFade.play();
         });
