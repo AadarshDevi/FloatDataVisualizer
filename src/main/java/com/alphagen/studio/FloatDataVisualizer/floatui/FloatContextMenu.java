@@ -118,18 +118,18 @@ public class FloatContextMenu extends ContextMenu {
                     }
                 }
 
-                // if the menu item is styled already
-//                if (menuItem.getProperties().putIfAbsent("styled", true) == null) {
-//
-//                    // use menu item hover property to change the hover color
-//                    menuItem.hoverProperty().addListener((obs, was, is) -> {
-//                        menuItem.setBackground(new Background(new BackgroundFill(
-//                                is ? currMenuItemHoverBackground : currMenuItemBackground,
-//                                menuItemBackgroundRadii,
-//                                insets
-//                        )));
-//                    });
-//                }
+//                 if the menu item is styled already
+                if (menuItem.getProperties().putIfAbsent("styled", true) == null) {
+
+                    // use menu item hover property to change the hover color
+                    menuItem.hoverProperty().addListener((obs, was, is) -> {
+                        menuItem.setBackground(new Background(new BackgroundFill(
+                                is ? currMenuItemHoverBackground : currMenuItemBackground,
+                                menuItemBackgroundRadii,
+                                insets
+                        )));
+                    });
+                }
             }
         });
     }
