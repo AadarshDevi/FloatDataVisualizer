@@ -26,7 +26,9 @@ public class FloatListView<T> extends ListView<T> {
 
     public FloatListView() {
         setBackground(new Background(new BackgroundFill(
-
+                currBackground,
+                radii,
+                insets
         )));
     }
 }
