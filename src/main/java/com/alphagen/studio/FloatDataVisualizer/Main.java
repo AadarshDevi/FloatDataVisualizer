@@ -95,15 +95,15 @@ public class Main extends Application {
         // todo: test pane end
 
         // todo: read settings file
-//        SettingsManager sm = SettingsManager.getInstance();
-//
-//        StageManager.setConnectionsScene();
-//        Scene scene = StageManager.getConnectionsScene();
-//        stage.setScene(scene);
-//        stage.setTitle("Float Data Visualizer");
-//        stage.getIcons().add(new Image(Objects.requireNonNull(Launcher.class.getResourceAsStream("buoyui/logos/ImageLogo.png"))));
-//
-//        logger.info("Opening App");
-//        stage.show();
+        SettingsManager sm = SettingsManager.getInstance();
+
+        StageManager.setConnectionsScene();
+        Scene scene4 = StageManager.getConnectionsScene();
+        stage.setScene(scene4);
+        stage.setTitle("Float Data Visualizer");
+        stage.getIcons().add(new Image(Objects.requireNonNull(Launcher.class.getResourceAsStream("buoyui/logos/ImageLogo.png"))));
+
+        logger.info("Opening App");
+        stage.show();
     }
 }
