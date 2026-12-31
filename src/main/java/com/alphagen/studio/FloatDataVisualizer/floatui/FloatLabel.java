@@ -69,9 +69,6 @@ public class FloatLabel extends Label {
 
     public void changeTheme(Theme theme) {
         this.theme = theme;
-        BackgroundFill fill = getBackground().getFills().getFirst();
-        CornerRadii curRadii = fill.getRadii();
-        Insets curInsets = fill.getInsets();
 
         BackgroundFill fill;
         Insets curInsets = null;
