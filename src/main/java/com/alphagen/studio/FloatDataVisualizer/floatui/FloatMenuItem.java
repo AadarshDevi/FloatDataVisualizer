@@ -12,7 +12,12 @@ public class FloatMenuItem extends FloatLabel {
 
 
     public FloatMenuItem(String text, Label label, Node graphic) {
+
         super(text, graphic);
+
+        currBackground = lightThemeBackgroundColor;
+        currHover = lightThemeHoverBackgroundColor;
+        currText = lightThemeTextColor;
 
         setFont(FontLibrary.getJETBRAINS_MONO_PARAGRAPH_FONT_12());
         setWrapText(false);
