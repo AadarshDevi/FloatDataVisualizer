@@ -23,11 +23,7 @@ public class FloatMenuItem extends FloatLabel {
         setFont(FontLibrary.getJETBRAINS_MONO_PARAGRAPH_FONT_12());
         setWrapText(false);
         setMinWidth(Region.USE_PREF_SIZE);
-        setBackground(new Background(new BackgroundFill(
-                currBackground,
-                radii,
-                insets
-        )));
+        setBackground(Background.EMPTY);
         setTextFill(currText);
 
         label.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
