@@ -126,7 +126,6 @@ public class FloatScrollPane extends ScrollPane {
                 radii,
                 scrollBarThumbInsets
         )));
-    }
 
     private void styleArrow(Color background, CornerRadii radii, Insets insets) {
         Set<ScrollBar> scrollBars = lookupAll(".scroll-bar");
