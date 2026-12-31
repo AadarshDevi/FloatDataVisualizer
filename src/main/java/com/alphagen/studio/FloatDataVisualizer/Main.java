@@ -11,6 +11,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.MenuItem;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -53,6 +54,10 @@ public class Main extends Application {
             System.exit(0);
         });
         FloatScrollPane scrollPane = new FloatScrollPane();
+        AnchorPane anchorPane = new AnchorPane();
+        anchorPane.setPrefSize(2048, 2048);
+        scrollPane.setContent(anchorPane);
+        bp.setCenter(scrollPane);
         hBox.getChildren().addAll(testButton, exitButton);
         testButton.setOnAction(e -> {
             themeAtomicReference.set((themeAtomicReference.get() == Theme.DARK) ? Theme.LIGHT : Theme.DARK);
@@ -61,6 +66,7 @@ public class Main extends Application {
             hBox.changeTheme(themeAtomicReference.get());
             exitButton.changeTheme(themeAtomicReference.get());
             context.changeTheme(themeAtomicReference.get());
+            scrollPane.changeTheme(themeAtomicReference.get());
         });
         bp.setBottom(hBox);
         Scene scene2 = new Scene(bp);
