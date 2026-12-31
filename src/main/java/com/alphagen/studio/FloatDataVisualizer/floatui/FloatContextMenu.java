@@ -59,18 +59,25 @@ public class FloatContextMenu extends ContextMenu {
         currTextColor = lightThemeTextColor;
 
 
+        // used to change how menu items and context menu when they are displayed
         addEventHandler(WindowEvent.WINDOW_SHOWN, event -> {
+
+            // context menu
             Region contextMenu = (Region) getSkin().getNode();
 
             if (contextMenu.getScene() != null) {
                 contextMenu.getScene().setFill(Color.TRANSPARENT);
             }
+            // remove the background of the context menu scene
 
+            // context menu background
             contextMenu.setBackground(new Background(new BackgroundFill(
                     currentBackgroundColor,
                     radii,
                     insets
             )));
+
+            // context menu border
             contextMenu.setBorder(new Border(new BorderStroke(
                     currentBorderColor,
                     borderStroke,
@@ -78,16 +85,26 @@ public class FloatContextMenu extends ContextMenu {
                     borderWidth
             )));
 
+            // getting each menu item from the context menu
             for (Node contextMenuNode : contextMenu.lookupAll(".menu-item")) {
+
+                // get menu item
                 Region menuItem = (Region) contextMenuNode;
+
+                // menu item background
                 menuItem.setBackground(new Background(new BackgroundFill(
                         currentBackgroundColor,
                         radii,
                         insets
                 )));
 
+                // change the way the menu item is displayed
                 if (menuItem.lookup(".label") instanceof Label label) {
+
+                    // check if a menu item doesnt have the style applied already
                     if (label.getProperties().putIfAbsent("floatLabelApplied", true) == null) {
+
+                        // get label text
                         String text = label.getText();
 
                         FloatLabel floatLabel = new FloatLabel(text);
@@ -95,11 +112,13 @@ public class FloatContextMenu extends ContextMenu {
                         floatLabel.setWrapText(false);
                         floatLabel.setMinWidth(Region.USE_PREF_SIZE);
                         floatLabel.setBackground(Background.EMPTY);
+                        // menu item hover color
 
                         label.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
                         label.setGraphic(floatLabel);
                         label.setBackground(Background.EMPTY);
                         label.setPadding(new Insets(0, 4, 0, 4));
+                        // set the graphic
                     }
                 }
 
