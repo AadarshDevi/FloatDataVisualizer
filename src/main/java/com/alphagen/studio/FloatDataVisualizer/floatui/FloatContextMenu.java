@@ -65,6 +65,7 @@ public class FloatContextMenu extends ContextMenu {
             // context menu
             Region contextMenu = (Region) getSkin().getNode();
             contextMenu.setMinWidth(100);
+            contextMenu.setPadding(new Insets(3));
 
             // remove the background of the context menu scene
             if (contextMenu.getScene() != null) contextMenu.getScene().setFill(Color.TRANSPARENT);
