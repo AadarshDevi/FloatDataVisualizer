@@ -41,7 +41,7 @@ public class Main extends Application {
         alert.setHeaderText(null);
 
         AtomicReference<Theme> themeAtomicReference = new AtomicReference<>();
-        themeAtomicReference.set(Theme.DARK);
+        themeAtomicReference.set(Theme.LIGHT);
         FloatBorderPane bp = new FloatBorderPane();
         bp.setPrefSize(1153, 661);
         bp.setPadding(new Insets(10));
