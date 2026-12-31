@@ -100,9 +100,17 @@ public class ConnectionsPage extends RootPane {
     @Override
     public void changeTheme(Theme theme) {
         super.changeTheme(theme);
+        scrollPane.changeTheme(theme);
         topContainer.changeTheme(theme);
         textContainer.changeTheme(theme);
         appName.changeTheme(theme);
         appVersion.changeTheme(theme);
+        pageName.changeTheme(theme);
+        bottomContainer.changeTheme(theme);
+        mainButtonsContainer.changeTheme(theme);
+        quitButton.changeTheme(theme);
+        createConnectionButton.changeTheme(theme);
+        readManualButton.changeTheme(theme);
+        settingsButton.changeTheme(theme);
     }
 }
