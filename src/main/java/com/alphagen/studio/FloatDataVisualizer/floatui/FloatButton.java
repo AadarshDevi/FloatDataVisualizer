@@ -53,7 +53,6 @@ public class FloatButton extends Button {
     Color lightThemeTextColor = Color.valueOf("#000000");
     Color darkThemeTextColor = Color.valueOf("#ececec");
 
-
     CornerRadii radii = new CornerRadii(7);
     Insets insets = Insets.EMPTY;
 
