@@ -73,20 +73,20 @@ public class FloatLabel extends Label {
         CornerRadii curRadii = fill.getRadii();
         Insets curInsets = fill.getInsets();
 
-        currBackground = switch (theme) {
-            case LIGHT -> lightThemeBackgroundColor;
-            case DARK -> darkThemeBackgroundColor;
-        };
 
-        currHover = switch (theme) {
-            case LIGHT -> lightThemeHoverBackgroundColor;
-            case DARK -> darkThemeHoverBackgroundColor;
-        };
 
-        currText = switch (theme) {
-            case LIGHT -> lightThemeTextColor;
-            case DARK -> darkThemeTextColor;
-        };
+        switch (theme) {
+            case DARK -> {
+                currBackground = darkThemeBackgroundColor;
+                currHover = darkThemeHoverBackgroundColor;
+                currText = darkThemeTextColor;
+            }
+            case LIGHT -> {
+                currBackground = lightThemeBackgroundColor;
+                currHover = lightThemeHoverBackgroundColor;
+                currText = lightThemeTextColor;
+            }
+        }
 
         Color targetColor = isHover() ? currHover : currBackground;
         setBackground(new Background(new BackgroundFill(
