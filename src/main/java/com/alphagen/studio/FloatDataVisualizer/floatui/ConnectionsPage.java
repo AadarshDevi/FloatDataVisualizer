@@ -80,6 +80,16 @@ public class ConnectionsPage extends RootPane {
         // set center
         scrollPane = new FloatScrollPane();
         BorderPane.setMargin(scrollPane, new Insets(0, 0, 10, 0));
+        scrollPane.setFitToWidth(true);
+
+        tilePane = new TilePane();
+        tilePane.setHgap(10);
+        tilePane.setVgap(10);
+        tilePane.setAlignment(Pos.CENTER);
+        tilePane.setTileAlignment(Pos.TOP_CENTER);
+        tilePane.setPadding(new Insets(16));
+        scrollPane.setContent(tilePane);
+
         setCenter(scrollPane);
 
         // set bottom
