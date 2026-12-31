@@ -1,18 +1,28 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui;
 
+import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
+import com.alphagen.studio.FloatDataVisualizer.data.ConnectionType;
+import com.alphagen.studio.FloatDataVisualizer.data.SensorUnit;
+import com.alphagen.studio.FloatDataVisualizer.data.TeamInfo;
 import com.alphagen.studio.FloatDataVisualizer.floatui.control.FloatButton;
 import com.alphagen.studio.FloatDataVisualizer.floatui.control.FloatLabel;
 import com.alphagen.studio.FloatDataVisualizer.floatui.loaders.FontLibrary;
 import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatHBox;
 import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatScrollPane;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
+import com.alphagen.studio.FloatDataVisualizer.intel.IntelSystem;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
+import com.alphagen.studio.FloatDataVisualizer.intel.Version;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.TilePane;
 import javafx.scene.paint.Color;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ConnectionsPage extends RootPane {
     private final FloatScrollPane scrollPane;
