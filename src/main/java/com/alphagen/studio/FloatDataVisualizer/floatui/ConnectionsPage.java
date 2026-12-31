@@ -63,7 +63,7 @@ public class ConnectionsPage extends RootPane {
 
         appName = new FloatLabel("FloatDataVisualizer");
         appName.setFont(FontLibrary.getJETBRAINS_MONO_PARAGRAPH_FONT_24());
-        appVersion = new FloatLabel(IntelAPI.getInstance().getAppVersion());
+        appVersion = new FloatLabel("v" + IntelAPI.getInstance().getAppVersion());
         appVersion.setFont(FontLibrary.getJETBRAINS_MONO_PARAGRAPH_FONT_14());
 
         textContainer.getChildren().addAll(appName, appVersion);
