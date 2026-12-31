@@ -1,9 +1,8 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui;
 
-import com.alphagen.studio.FloatDataVisualizer.floatui.loaders.FontLibrary;
+import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
-import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
