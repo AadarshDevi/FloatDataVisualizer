@@ -39,6 +39,16 @@ public class FloatContextMenu extends ContextMenu {
     private final CornerRadii menuItemBackgroundRadii = new CornerRadii(5);
     // others
     Insets insets = Insets.EMPTY;
+    BorderWidths contextMenuBorderWidth = new BorderWidths(2);
+    BorderStrokeStyle contextMenuBorderStrokeStyle = BorderStrokeStyle.SOLID;
+    // current background
+    private Color currMenuItemBackground;
+    private Color currMenuItemHoverBackground;
+    private Color currContextMenuBackground;
+    private Color currContextMenuBorder;
+    private Color currTextColor;
+
+    private Theme theme;
 
     public FloatContextMenu() {
 
