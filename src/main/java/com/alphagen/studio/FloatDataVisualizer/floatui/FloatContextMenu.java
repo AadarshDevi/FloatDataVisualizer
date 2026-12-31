@@ -18,18 +18,26 @@ import javafx.stage.WindowEvent;
  */
 public class FloatContextMenu extends ContextMenu {
 
-    public final Color lightThemeBorderColor = Color.valueOf("#f4f6fa");
-    public final BorderStrokeStyle borderStroke = BorderStrokeStyle.SOLID;
-    public final BorderWidths borderWidth = new BorderWidths(2.0);
-    public final CornerRadii borderRadius = new CornerRadii(15);
-    public final Color lightThemeBackgroundColor = Color.valueOf("#ffffff");
-    public final Color darkThemeBackgroundColor = Color.valueOf("#151b2d");
-    public final Color darkThemeBorderColor = Color.valueOf("#202943");
-    public final Color lightThemeHoverBackgroundColor = Color.valueOf("#eeeeee");
-    public Color currentBackgroundColor;
-    public Color currentHoverBackgroundColor;
-    public Color currentBorderColor;
-    CornerRadii radii = new CornerRadii(7);
+
+    private final Color lightThemeContextMenuBackgroundColor = Color.valueOf("#ffffff");
+    private final Color lightThemeContextMenuBorderColor = Color.valueOf("#f4f6fa");
+
+    private final Color darkThemeContextMenuBackgroundColor = Color.valueOf("#151b2d");
+    private final Color darkThemeContextMenuBorderColor = Color.valueOf("#202943");
+
+    // menu item
+    private final Color lightThemeMenuItemBackgroundColor = Color.valueOf("#ffffff");
+    private final Color lightThemeMenuItemHoverBackgroundColor = Color.valueOf("#028fffff");
+    private final Color lightThemeTextColor = Color.valueOf("#000000");
+
+    private final Color darkThemeMenuItemBackgroundColor = Color.valueOf("#151b2d");
+    private final Color darkThemeMenuItemHoverBackgroundColor = Color.valueOf("#028fffff");
+    private final Color darkThemeTextColor = Color.valueOf("#ffffff");
+    // context menu
+    private final CornerRadii contextMenuBorderRadii = new CornerRadii(5);
+    private final CornerRadii contextMenuBackgroundRadii = new CornerRadii(8);
+    private final CornerRadii menuItemBackgroundRadii = new CornerRadii(5);
+    // others
     Insets insets = Insets.EMPTY;
 
     public FloatContextMenu() {
