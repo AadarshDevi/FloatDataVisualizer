@@ -96,7 +96,6 @@ public class ConnectionsPage extends RootPane {
         bottomContainer = new FloatHBox();
         bottomContainer.setAlignment(Pos.BASELINE_CENTER);
         bottomContainer.setSpacing(10);
-        bottomContainer.setPadding(new Insets(10));
 
         mainButtonsContainer = new FloatHBox();
         mainButtonsContainer.setAlignment(Pos.BASELINE_CENTER);
