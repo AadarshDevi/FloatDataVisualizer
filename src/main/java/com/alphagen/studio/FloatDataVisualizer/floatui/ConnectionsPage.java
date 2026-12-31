@@ -42,6 +42,10 @@ public class ConnectionsPage extends RootPane {
     private final FloatButton readManualButton;
     private final FloatButton settingsButton;
 
+    private final TilePane tilePane;
+
+    private final ConnectionView view;
+
     public ConnectionsPage() {
 
         intelApi = IntelAPI.getInstance();
