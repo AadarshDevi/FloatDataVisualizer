@@ -70,17 +70,17 @@ public class FloatContextMenu extends ContextMenu {
 
             // context menu background
             contextMenu.setBackground(new Background(new BackgroundFill(
-                    currentBackgroundColor,
-                    radii,
+                    currContextMenuBackground,
+                    contextMenuBackgroundRadii,
                     insets
             )));
 
             // context menu border
             contextMenu.setBorder(new Border(new BorderStroke(
-                    currentBorderColor,
-                    borderStroke,
-                    borderRadius,
-                    borderWidth
+                    currContextMenuBorder,
+                    contextMenuBorderStrokeStyle,
+                    contextMenuBorderRadii,
+                    contextMenuBorderWidth
             )));
 
             // getting each menu item from the context menu
@@ -91,8 +91,8 @@ public class FloatContextMenu extends ContextMenu {
 
                 // menu item background
                 menuItem.setBackground(new Background(new BackgroundFill(
-                        currentBackgroundColor,
-                        radii,
+                        currMenuItemBackground,
+                        menuItemBackgroundRadii,
                         insets
                 )));
 
