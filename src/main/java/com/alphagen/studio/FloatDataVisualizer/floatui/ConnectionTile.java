@@ -20,6 +20,7 @@ public class ConnectionTile extends Button {
         borderPane.setPadding(new Insets(7));
 
         FloatLabel name = new FloatLabel(connection.name());
+        name.setHoverable(false);
         borderPane.setTop(name);
 
         setGraphic(borderPane);
