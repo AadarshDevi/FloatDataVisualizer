@@ -103,4 +103,12 @@ public class IntelAPI {
     public String getAppVersion() {
         return AppData.APP_RELEASE_VERSION.toString();
     }
+
+    public ConnectionsPage.ConnectionView getConnectionView() {
+        return SETTINGS_MANAGER.getConnectionView();
+    }
+
+    public ConnectionsPage.ConnectionView setConnectionView(ConnectionsPage.ConnectionView connectionView) {
+        return null;
+    }
 }
