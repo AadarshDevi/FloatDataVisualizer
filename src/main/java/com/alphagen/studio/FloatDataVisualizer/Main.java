@@ -29,6 +29,7 @@ public class Main extends Application {
         intelAPI.getSettingsFile();
 
         StageManager.setMainStage(stage);
+        stage.initStyle(StageStyle.TRANSPARENT);
 
         logger.info("Initializing Backend");
 
