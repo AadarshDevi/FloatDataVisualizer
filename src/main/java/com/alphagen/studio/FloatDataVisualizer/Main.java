@@ -46,7 +46,6 @@ public class Main extends Application {
         stage.setTitle("Float Data Visualizer");
         stage.getIcons().add(new Image(Objects.requireNonNull(Launcher.class.getResourceAsStream("buoyui/logos/ImageLogo.png"))));
         StageUtil.customTitleBarDrag(stage, scene, root);
-//        pageView.setConnectionsPage();
         stage.show();
 
         // todo: test pane start
