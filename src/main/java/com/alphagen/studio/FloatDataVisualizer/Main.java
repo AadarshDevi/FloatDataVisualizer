@@ -12,6 +12,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.MenuItem;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Background;
 import javafx.stage.Stage;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -56,6 +57,7 @@ public class Main extends Application {
         FloatScrollPane scrollPane = new FloatScrollPane();
         AnchorPane anchorPane = new AnchorPane();
         anchorPane.setPrefSize(2048, 2048);
+        anchorPane.setBackground(Background.EMPTY);
         scrollPane.setContent(anchorPane);
         bp.setCenter(scrollPane);
         hBox.getChildren().addAll(testButton, exitButton);
