@@ -62,6 +62,7 @@ public class Main extends Application {
             bp.changeTheme(themeAtomicReference.get());
             hBox.changeTheme(themeAtomicReference.get());
             exitButton.changeTheme(themeAtomicReference.get());
+            context.changeTheme(themeAtomicReference.get());
         });
         bp.setBottom(hBox);
         Scene scene2 = new Scene(bp);
