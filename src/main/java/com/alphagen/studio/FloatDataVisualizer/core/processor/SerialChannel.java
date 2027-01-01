@@ -19,7 +19,6 @@ import java.util.function.Consumer;
 public class SerialChannel extends CommunicationChannel {
     private static final Logger logger = LogManager.getLogger(SerialChannel.class);
     private final SerialPort serialPort;
-    private volatile boolean isConnected = false;
     private volatile boolean collectData = false;
 
     public SerialChannel(ConnectionConfig config, Consumer<String> consumer) {
@@ -164,7 +163,7 @@ public class SerialChannel extends CommunicationChannel {
     }
 
     @Override
-    public synchronized boolean isConnected() {
+    public boolean isConnected() {
         return isConnected;
     }
 
