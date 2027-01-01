@@ -29,9 +29,9 @@ public class ConnectionTile extends Button {
 
         FloatLabel name = new FloatLabel(connection.name());
         name.setHoverable(false);
-        borderPane.setTop(name);
+        pane.getChildren().add(name);
 
-        setGraphic(borderPane);
+        setGraphic(pane);
     }
 
     public void changeTheme(Theme theme) {
