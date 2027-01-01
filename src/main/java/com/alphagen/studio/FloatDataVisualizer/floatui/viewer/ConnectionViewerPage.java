@@ -8,13 +8,28 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.TilePane;
 
 public class ConnectionViewerPage extends FloatPage {
-    public ConnectionViewerPage(@NonNull String pageName) {
-        super(pageName);
-    }
 
-    @Override
-    public boolean init() {
-        return false;
+    private final FloatScrollPane scrollPane;
+    private final TilePane tilePane;
+
+    public ConnectionViewerPage() {
+        super("ConnectionViewer");
+
+        // set center
+        scrollPane = new FloatScrollPane();
+        BorderPane.setMargin(scrollPane, new Insets(0, 0, 10, 0));
+        scrollPane.setFitToWidth(true);
+
+        tilePane = new TilePane();
+        tilePane.setHgap(10);
+        tilePane.setVgap(10);
+        tilePane.setAlignment(Pos.CENTER);
+        tilePane.setTileAlignment(Pos.TOP_CENTER);
+        tilePane.setPadding(new Insets(16));
+        scrollPane.setContent(tilePane);
+
+        setCenter(scrollPane);
+
     }
 
     @Override

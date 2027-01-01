@@ -9,26 +9,21 @@ import com.alphagen.studio.FloatDataVisualizer.floatui.control.FloatLabel;
 import com.alphagen.studio.FloatDataVisualizer.floatui.control.SpecialFloatButton;
 import com.alphagen.studio.FloatDataVisualizer.floatui.loaders.FontLibrary;
 import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatHBox;
-import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatScrollPane;
 import com.alphagen.studio.FloatDataVisualizer.floatui.pane.RootPane;
-import com.alphagen.studio.FloatDataVisualizer.floatui.viewer.ConnectionTile;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelSystem;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import com.alphagen.studio.FloatDataVisualizer.intel.Version;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-import javafx.scene.layout.TilePane;
 import javafx.scene.paint.Color;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class RootPage extends RootPane {
-    private final FloatScrollPane scrollPane;
 
     private final FloatHBox topContainer;
     private final FloatHBox textContainer;
@@ -45,9 +40,8 @@ public class RootPage extends RootPane {
     private final FloatButton readManualButton;
     private final FloatButton settingsButton;
 
-    private final TilePane tilePane;
-
     private final ConnectionView view;
+    private FloatPage floatPage;
 
     public RootPage() {
 
@@ -80,20 +74,6 @@ public class RootPage extends RootPane {
 
         setTop(topContainer);
 
-        // set center
-        scrollPane = new FloatScrollPane();
-        BorderPane.setMargin(scrollPane, new Insets(0, 0, 10, 0));
-        scrollPane.setFitToWidth(true);
-
-        tilePane = new TilePane();
-        tilePane.setHgap(10);
-        tilePane.setVgap(10);
-        tilePane.setAlignment(Pos.CENTER);
-        tilePane.setTileAlignment(Pos.TOP_CENTER);
-        tilePane.setPadding(new Insets(16));
-        scrollPane.setContent(tilePane);
-
-        setCenter(scrollPane);
 
         // set bottom
         bottomContainer = new FloatHBox();
@@ -199,7 +179,7 @@ public class RootPage extends RootPane {
     @Override
     public void changeTheme(Theme theme) {
         super.changeTheme(theme);
-        scrollPane.changeTheme(theme);
+//        floatPage.changeTheme(theme);
         topContainer.changeTheme(theme);
         textContainer.changeTheme(theme);
         appName.changeTheme(theme);
