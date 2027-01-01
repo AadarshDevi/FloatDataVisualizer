@@ -1,6 +1,5 @@
-package com.alphagen.studio.FloatDataVisualizer.core;
+package com.alphagen.studio.FloatDataVisualizer.core.comm;
 
-import com.alphagen.studio.FloatDataVisualizer.core.processor.CommunicationConnection;
 import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
 
 import java.util.function.Consumer;
