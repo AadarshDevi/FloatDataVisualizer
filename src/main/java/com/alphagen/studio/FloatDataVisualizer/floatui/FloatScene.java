@@ -8,7 +8,10 @@ import javafx.scene.Scene;
 public class FloatScene extends Scene implements Themeable {
 
     public FloatScene(Parent root) {
-        super(root);
+        final int APP_WIDTH = 1153;
+        final int APP_HEIGHT = 661;
+
+        super(root, APP_WIDTH, APP_HEIGHT);
         setFill(null);
     }
 
