@@ -19,9 +19,13 @@ public class ConnectionTile extends Button {
         setPrefSize(540, 110);
         setBackground(null);
 
-        FloatBorderPane borderPane = new FloatBorderPane();
-        borderPane.changeCornerRadii(4);
-        borderPane.setPadding(new Insets(7));
+        VBox pane = new VBox();
+        pane.setBackground(new Background(new BackgroundFill(
+                Paint.valueOf("#"),
+                new CornerRadii(5),
+                Insets.EMPTY
+        )));
+        pane.setPadding(new Insets(7));
 
         FloatLabel name = new FloatLabel(connection.name());
         name.setHoverable(false);
