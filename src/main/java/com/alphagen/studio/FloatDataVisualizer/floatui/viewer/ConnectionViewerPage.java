@@ -3,8 +3,8 @@ package com.alphagen.studio.FloatDataVisualizer.floatui.viewer;
 import com.alphagen.studio.FloatDataVisualizer.floatui.pages.FloatPage;
 import lombok.NonNull;
 
-public class ConnectionViewer extends FloatPage {
-    public ConnectionViewer(@NonNull String pageName) {
+public class ConnectionViewerPage extends FloatPage {
+    public ConnectionViewerPage(@NonNull String pageName) {
         super(pageName);
     }
 
