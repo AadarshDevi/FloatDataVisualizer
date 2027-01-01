@@ -14,4 +14,14 @@ public class Core {
         if (instance == null) instance = new Core();
         return instance;
     }
+
+    public void start() {
+    }
+
+    public void stop() {
+    }
+
+    public ArrayList<String> getPorts() {
+        return new ArrayList<>(portListener.getPorts());
+    }
 }
