@@ -10,7 +10,7 @@ import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.StageMan
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.CardConstants;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.grapher.scatterplot.ScatterPlotController;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.util.MeasurementLabel;
-import com.alphagen.studio.FloatDataVisualizer.core.processor.SerialConnection;
+import com.alphagen.studio.FloatDataVisualizer.core.processor.SerialChannel;
 import com.alphagen.studio.FloatDataVisualizer.core.threader.ConnectionManager;
 import com.alphagen.studio.FloatDataVisualizer.core.threader.RunnableManager;
 import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
@@ -92,7 +92,7 @@ public class GrapherController {
     @FXML
     public VBox configVBox;
     private ConnectionManager readerRunnableManager;
-    private SerialConnection serialConnection;
+    private SerialChannel serialChannel;
     private SettingsManager sm;
     private RunnableManager database;
     @Setter
@@ -200,7 +200,7 @@ public class GrapherController {
             // todo for selective export
         }
 
-        serialConnection = new SerialConnection(connectionConfig, data -> {
+        serialChannel = new SerialChannel(connectionConfig, data -> {
             try {
                 logger.info(data);
                 dpp.getRawArray().put(data);
@@ -208,7 +208,7 @@ public class GrapherController {
                 throw new RuntimeException(e);
             }
         });
-        readerRunnableManager = new ConnectionManager(serialConnection);
+        readerRunnableManager = new ConnectionManager(serialChannel);
 
         Button button = new Button("+");
         button.setBackground(new Background(new BackgroundFill(Paint.valueOf("#151b2d00"), new CornerRadii(5), Insets.EMPTY)));
@@ -281,7 +281,7 @@ public class GrapherController {
             LinkedBlockingQueue<DataPacket> rawArray = dpp.getParsedArray();
 
             long deadline = System.currentTimeMillis() + 500;
-            while (!serialConnection.isConnected() && System.currentTimeMillis() < deadline) {
+            while (!serialChannel.isConnected() && System.currentTimeMillis() < deadline) {
                 if (Thread.currentThread().isInterrupted()) {
                     return;
                 }
@@ -295,7 +295,7 @@ public class GrapherController {
 
             while (!Thread.currentThread().isInterrupted()) {
 
-                if (!serialConnection.isConnected()) {
+                if (!serialChannel.isConnected()) {
                     logger.warn("Serial Connection Disconnected");
                     Platform.runLater(this::stopingDataTransfer);
                     break;
