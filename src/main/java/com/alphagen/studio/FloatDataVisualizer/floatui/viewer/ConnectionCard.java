@@ -28,14 +28,14 @@ public class ConnectionCard extends Button {
         pane.setPadding(new Insets(7));
 
         FloatLabel name = new FloatLabel(connection.name());
-        FloatLabel port = new FloatLabel("Port: " + connection.port());
-        FloatLabel baudRate = new FloatLabel("Baud Rate: " + connection.port());
+        FloatLabel infoCard1 = new FloatLabel("Port: " + connection.port());
+        FloatLabel infoCard2 = new FloatLabel("Baud Rate: " + connection.port());
 
         name.setHoverable(false);
-        port.setHoverable(false);
+        infoCard1.setHoverable(false);
+        infoCard2.setHoverable(false);
 
-        pane.getChildren().addAll(name, port, baudRate);
-
+        pane.getChildren().addAll(name, infoCard1, infoCard2);
         setGraphic(pane);
     }
 
