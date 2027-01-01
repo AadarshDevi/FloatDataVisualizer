@@ -64,15 +64,15 @@ public class PageManager extends FloatScene {
     }
 
     public boolean addPages(@NonNull Collection<FloatPage> pages) {
-
+        return false; // fixme
     }
 
     public boolean removePages(@NonNull FloatPage... pages) {
-
+        return false; // fixme
     }
 
     public boolean removePages(@NonNull Collection<FloatPage> pages) {
-
+        return false; // fixme
     }
 
     private boolean isRemovable() {
