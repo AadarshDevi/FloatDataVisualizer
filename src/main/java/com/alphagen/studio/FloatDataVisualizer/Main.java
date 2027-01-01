@@ -50,7 +50,6 @@ public class Main extends Application {
         stage2.getIcons().add(new Image(Objects.requireNonNull(Launcher.class.getResourceAsStream("buoyui/logos/ImageLogo.png"))));
         StageUtil.customTitleBarDrag(stage2, scene, root);
         stage2.show();
-
         // todo: test pane start
 //        PageView.getInstance();
 //        AtomicReference<Theme> themeAtomicReference = new AtomicReference<>();
