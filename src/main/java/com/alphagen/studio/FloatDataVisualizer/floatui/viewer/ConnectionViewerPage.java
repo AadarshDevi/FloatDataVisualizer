@@ -5,6 +5,7 @@ import com.alphagen.studio.FloatDataVisualizer.floatui.pages.FloatPage;
 import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatScrollPane;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.TilePane;
 
@@ -37,15 +38,40 @@ public class ConnectionViewerPage extends FloatPage {
     @Override
     public boolean load() {
         ArrayList<ConnectionConfig> connectionList = intelAPI.getAllConnections();
-
         for (ConnectionConfig connection : connectionList) {
             ConnectionCard card = new ConnectionCard(connection);
             tilePane.getChildren().add(card);
         }
+        validateConnections(connectionList);
+        return true;
+    }
 
-        connectionList.clear();
+    @Override
+    public void run() {
+        new Runnable() {
 
-        return false;
+            @Override
+            public void run() {
+                while (!Thread.interrupted()) {
+
+                }
+            }
+        }.run();
+    }
+
+    public void validateConnections(ArrayList<ConnectionConfig> connectionList) {
+        ArrayList<String> ports = intelAPI.getPorts();
+        for (Node node : tilePane.getChildren()) {
+            ConnectionCard card = (ConnectionCard) node;
+            ConnectionConfig config = card.getConfig();
+            card.setDisable(ports.contains(config.port()));
+        }
+    }
+
+    public void hide() {
+    }
+
+    public void stop() {
     }
 
     @Override
