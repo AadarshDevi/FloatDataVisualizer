@@ -1,8 +1,13 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui.viewer;
 
 import com.alphagen.studio.FloatDataVisualizer.floatui.pages.FloatPage;
+import lombok.NonNull;
 
 public class ConnectionViewer extends FloatPage {
+    public ConnectionViewer(@NonNull String pageName) {
+        super(pageName);
+    }
+
     @Override
     public boolean init() {
         return false;
