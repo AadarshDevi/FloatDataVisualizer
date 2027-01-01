@@ -1,4 +1,4 @@
-package com.alphagen.studio.FloatDataVisualizer.floatui;
+package com.alphagen.studio.FloatDataVisualizer.floatui.pages;
 
 import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
 import com.alphagen.studio.FloatDataVisualizer.data.ConnectionType;
@@ -6,9 +6,12 @@ import com.alphagen.studio.FloatDataVisualizer.data.SensorUnit;
 import com.alphagen.studio.FloatDataVisualizer.data.TeamInfo;
 import com.alphagen.studio.FloatDataVisualizer.floatui.control.FloatButton;
 import com.alphagen.studio.FloatDataVisualizer.floatui.control.FloatLabel;
+import com.alphagen.studio.FloatDataVisualizer.floatui.control.SpecialFloatButton;
 import com.alphagen.studio.FloatDataVisualizer.floatui.loaders.FontLibrary;
 import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatHBox;
 import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatScrollPane;
+import com.alphagen.studio.FloatDataVisualizer.floatui.pane.RootPane;
+import com.alphagen.studio.FloatDataVisualizer.floatui.viewer.ConnectionTile;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelSystem;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;

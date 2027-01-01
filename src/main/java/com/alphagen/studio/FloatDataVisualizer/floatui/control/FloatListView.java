@@ -1,5 +1,7 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui.control;
 
+import com.alphagen.studio.FloatDataVisualizer.floatui.theme.Themeable;
+import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import javafx.geometry.Insets;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.Background;
@@ -7,7 +9,7 @@ import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
 
-public class FloatListView<T> extends ListView<T> {
+public class FloatListView<T> extends ListView<T> implements Themeable {
 
     // light theme
     private final Color lightThemeBackgroundColor = Color.valueOf("#");
@@ -30,5 +32,10 @@ public class FloatListView<T> extends ListView<T> {
                 radii,
                 insets
         )));
+    }
+
+    @Override
+    public void changeTheme(Theme theme) {
+
     }
 }

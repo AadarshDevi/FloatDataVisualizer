@@ -1,6 +1,7 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui.control;
 
 import com.alphagen.studio.FloatDataVisualizer.floatui.loaders.FontLibrary;
+import com.alphagen.studio.FloatDataVisualizer.floatui.theme.Themeable;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.control.ContentDisplay;
@@ -9,7 +10,7 @@ import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.Region;
 
-public class FloatMenuItem extends FloatLabel {
+public class FloatMenuItem extends FloatLabel implements Themeable {
 
     public FloatMenuItem(String text, Label label, Node graphic, Region menu) {
 

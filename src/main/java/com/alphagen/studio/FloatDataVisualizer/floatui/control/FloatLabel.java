@@ -1,6 +1,7 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui.control;
 
 import com.alphagen.studio.FloatDataVisualizer.floatui.loaders.FontLibrary;
+import com.alphagen.studio.FloatDataVisualizer.floatui.theme.Themeable;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import javafx.animation.Interpolator;
 import javafx.animation.Transition;
@@ -14,7 +15,7 @@ import javafx.scene.paint.Color;
 import javafx.util.Duration;
 import lombok.Setter;
 
-public class FloatLabel extends Label {
+public class FloatLabel extends Label implements Themeable {
 
     protected Color lightThemeBackgroundColor = Color.valueOf("#ffffff");
     protected Color lightThemeHoverBackgroundColor = Color.valueOf("#eeeeee");

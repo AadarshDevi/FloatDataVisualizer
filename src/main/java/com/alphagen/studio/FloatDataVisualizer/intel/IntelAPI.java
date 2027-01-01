@@ -2,7 +2,7 @@ package com.alphagen.studio.FloatDataVisualizer.intel;
 
 import com.alphagen.studio.FloatDataVisualizer.comms.Response;
 import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
-import com.alphagen.studio.FloatDataVisualizer.floatui.RootPage;
+import com.alphagen.studio.FloatDataVisualizer.floatui.pages.RootPage;
 import com.alphagen.studio.FloatDataVisualizer.intel.file.ConnectionConfigManager;
 import com.alphagen.studio.FloatDataVisualizer.intel.file.FileManager;
 import com.alphagen.studio.FloatDataVisualizer.intel.file.FileSystem2;
@@ -110,5 +110,9 @@ public class IntelAPI {
 
     public RootPage.ConnectionView setConnectionView(RootPage.ConnectionView connectionView) {
         return null;
+    }
+
+    public Theme getTheme() {
+        return SETTINGS_MANAGER.getSettingsFile().theme();
     }
 }

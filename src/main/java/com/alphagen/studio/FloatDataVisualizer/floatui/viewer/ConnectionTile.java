@@ -1,4 +1,4 @@
-package com.alphagen.studio.FloatDataVisualizer.floatui;
+package com.alphagen.studio.FloatDataVisualizer.floatui.viewer;
 
 import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
 import com.alphagen.studio.FloatDataVisualizer.floatui.control.FloatLabel;

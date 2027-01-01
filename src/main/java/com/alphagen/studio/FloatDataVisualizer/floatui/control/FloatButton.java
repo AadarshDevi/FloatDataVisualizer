@@ -2,6 +2,7 @@ package com.alphagen.studio.FloatDataVisualizer.floatui.control;
 
 import com.alphagen.studio.FloatDataVisualizer.floatui.loaders.FontLibrary;
 import com.alphagen.studio.FloatDataVisualizer.floatui.loaders.SVGLibrary;
+import com.alphagen.studio.FloatDataVisualizer.floatui.theme.Themeable;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import javafx.animation.Interpolator;
 import javafx.animation.Transition;
@@ -39,7 +40,7 @@ import javafx.util.Duration;
  * }
  *}
  */
-public class FloatButton extends Button {
+public class FloatButton extends Button implements Themeable {
 
     protected Color lightThemeBackgroundColor = Color.valueOf("#ffffff");
     protected Color lightThemeHoverBackgroundColor = Color.valueOf("#eeeeee");

@@ -1,6 +1,6 @@
-package com.alphagen.studio.FloatDataVisualizer.floatui;
+package com.alphagen.studio.FloatDataVisualizer.floatui.control;
 
-import com.alphagen.studio.FloatDataVisualizer.floatui.control.FloatMenuItem;
+import com.alphagen.studio.FloatDataVisualizer.floatui.theme.Themeable;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
@@ -16,7 +16,7 @@ import javafx.stage.WindowEvent;
  *
  *
  */
-public class FloatContextMenu extends ContextMenu {
+public class FloatContextMenu extends ContextMenu implements Themeable {
 
     private final Color lightThemeContextMenuBackgroundColor = Color.valueOf("#ffffff");
     private final Color lightThemeContextMenuBorderColor = Color.valueOf("#f4f6fa");

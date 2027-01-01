@@ -1,5 +1,6 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui.pane;
 
+import com.alphagen.studio.FloatDataVisualizer.floatui.theme.Themeable;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import javafx.geometry.Insets;
 import javafx.scene.layout.*;
@@ -19,7 +20,7 @@ import javafx.scene.paint.Paint;
  * }
  *}
  */
-public class FloatBorderPane extends BorderPane {
+public class FloatBorderPane extends BorderPane implements Themeable {
 
     public final Paint currentBackgroundColor;
     public final Paint currentBorderColor;

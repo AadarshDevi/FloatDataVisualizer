@@ -1,11 +1,12 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui.pane;
 
+import com.alphagen.studio.FloatDataVisualizer.floatui.theme.Themeable;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import javafx.geometry.Insets;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Paint;
 
-public class FloatHBox extends HBox {
+public class FloatHBox extends HBox implements Themeable {
 
     public static final Paint lightThemeBorderColor = Paint.valueOf("#f4f6fa");
     public static final BorderStrokeStyle borderStroke = BorderStrokeStyle.SOLID;

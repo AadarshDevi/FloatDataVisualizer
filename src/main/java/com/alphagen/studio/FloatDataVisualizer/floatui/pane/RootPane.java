@@ -1,6 +1,5 @@
-package com.alphagen.studio.FloatDataVisualizer.floatui;
+package com.alphagen.studio.FloatDataVisualizer.floatui.pane;
 
-import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatBorderPane;
 import javafx.geometry.Insets;
 
 public class RootPane extends FloatBorderPane {

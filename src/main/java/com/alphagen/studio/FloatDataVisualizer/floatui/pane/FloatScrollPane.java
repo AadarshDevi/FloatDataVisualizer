@@ -1,5 +1,6 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui.pane;
 
+import com.alphagen.studio.FloatDataVisualizer.floatui.theme.Themeable;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
@@ -14,7 +15,7 @@ import javafx.scene.shape.Rectangle;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class FloatScrollPane extends ScrollPane {
+public class FloatScrollPane extends ScrollPane implements Themeable {
 
     // light theme
     private final Color lightThemeBackgroundColor = Color.valueOf("#ffffff");
