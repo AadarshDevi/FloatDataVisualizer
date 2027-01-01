@@ -1,4 +1,4 @@
-package com.alphagen.studio.FloatDataVisualizer.core.processor;
+package com.alphagen.studio.FloatDataVisualizer.core.comm;
 
 
 public interface CommunicationConnection extends Runnable {

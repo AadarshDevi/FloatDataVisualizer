@@ -1,7 +1,7 @@
-package com.alphagen.studio.FloatDataVisualizer.core.processor;
+package com.alphagen.studio.FloatDataVisualizer.core.serial;
 
 
-import com.alphagen.studio.FloatDataVisualizer.core.CommunicationChannel;
+import com.alphagen.studio.FloatDataVisualizer.core.comm.CommunicationChannel;
 import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
 import com.fazecast.jSerialComm.SerialPort;
 import com.fazecast.jSerialComm.SerialPortDataListener;
