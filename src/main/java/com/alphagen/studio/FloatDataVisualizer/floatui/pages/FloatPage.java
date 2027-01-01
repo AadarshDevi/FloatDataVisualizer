@@ -15,6 +15,8 @@ public abstract class FloatPage extends FloatBorderPane implements FloatPageInte
     protected final String pageName;
     protected final IntelAPI intelAPI;
     protected final Logger logger = LogManager.getLogger(getClass());
+    @Getter
+    protected boolean isLoaded = false;
 
     public FloatPage(@NonNull String pageName) {
         if (pageName.isEmpty()) throw new IllegalArgumentException("Page Name cannot be empty");
