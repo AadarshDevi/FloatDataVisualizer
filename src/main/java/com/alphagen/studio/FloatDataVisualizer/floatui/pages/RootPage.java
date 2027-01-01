@@ -178,6 +178,10 @@ public class RootPage extends RootPane {
         settingsButton.changeTheme(theme);
     }
 
+    public void setPage(FloatPage page) {
+        setCenter(page);
+    }
+
     public enum ConnectionView {
         TILE_VIEW,
         LIST_VIEW
