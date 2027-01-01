@@ -1,8 +1,9 @@
 package com.alphagen.studio.FloatDataVisualizer.core;
 
 import com.alphagen.studio.FloatDataVisualizer.core.processor.CommunicationConnection;
-import com.alphagen.studio.FloatDataVisualizer.data.ConnectionType;
-import lombok.Getter;
+import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
+
+import java.util.function.Consumer;
 
 public abstract class CommunicationChannel implements CommunicationConnection {
 
