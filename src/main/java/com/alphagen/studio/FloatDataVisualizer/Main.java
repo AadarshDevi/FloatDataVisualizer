@@ -3,13 +3,12 @@ package com.alphagen.studio.FloatDataVisualizer;
 
 import com.alphagen.studio.FloatDataVisualizer.buoyui.backend.settings.SettingsManager;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.StageManager;
-import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.util.StageUtil;
-import com.alphagen.studio.FloatDataVisualizer.floatui.page.PageView;
-import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatBorderPane;
+import com.alphagen.studio.FloatDataVisualizer.floatui.FloatWindow;
+import com.alphagen.studio.FloatDataVisualizer.floatui.PageManager;
+import com.alphagen.studio.FloatDataVisualizer.floatui.viewer.ConnectionViewerPage;
 import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
