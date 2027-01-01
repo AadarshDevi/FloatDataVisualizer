@@ -28,6 +28,9 @@ public class ConnectionTile extends Button {
         pane.setPadding(new Insets(7));
 
         FloatLabel name = new FloatLabel(connection.name());
+        FloatLabel port = new FloatLabel("Port: " + connection.port());
+        FloatLabel baudRate = new FloatLabel("Baud Rate: " + connection.port());
+
         name.setHoverable(false);
         pane.getChildren().add(name);
 
