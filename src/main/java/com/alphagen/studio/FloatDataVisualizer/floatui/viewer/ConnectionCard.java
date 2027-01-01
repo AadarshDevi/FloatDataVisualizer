@@ -11,10 +11,15 @@ import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Paint;
+import lombok.Getter;
 
 public class ConnectionCard extends Button {
+    @Getter
+    private final ConnectionConfig config;
+
     public ConnectionCard(ConnectionConfig connection) {
         super();
+        this.config = connection;
         setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
         setPrefSize(540, 110);
         setBackground(null);
