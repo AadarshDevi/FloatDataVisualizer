@@ -1,0 +1,74 @@
+package com.alphagen.studio.FloatDataVisualizer.floatui;
+
+import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatBorderPane;
+import lombok.NonNull;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+
+public class PageManager extends FloatScene {
+
+    private final ArrayList<FloatPage> pageList;
+    private final HashMap<String, FloatPage> pageMap;
+
+    private final FloatBorderPane root;
+    private FloatPage currentPage;
+
+    private PageManager(@NonNull FloatBorderPane root) {
+        this.root = root;
+        super(root);
+        pageList = new ArrayList<>();
+        pageMap = new HashMap<>();
+    }
+
+    public PageManager() {
+        this(new FloatBorderPane());
+    }
+
+    public boolean removePage(@NonNull FloatPage page) {
+        if (isRemovable()) return false;
+        if (pageMap.containsKey(page.getPageName())) return false;
+        return pageList.remove(page);
+    }
+
+    public boolean switchPage(@NonNull String pageName) {
+        currentPage.save();
+        if (isRemovable()) return false;
+        if (pageMap.containsKey(pageName)) return false;
+        currentPage = pageMap.get(pageName);
+        setRoot(currentPage);
+        currentPage.init();
+        return true;
+    }
+
+    public boolean addPages(@NonNull FloatPage... pages) {
+        if (pages.length == 0) return false;
+        for (FloatPage page : pages) {
+            if (page == null) continue;
+            if (pageMap.containsKey(page.getPageName())) continue;
+            pageMap.put(page.getPageName(), page);
+        }
+        return true;
+    }
+
+    public boolean addPage(@NonNull FloatPage page) {
+
+    }
+
+    public boolean addPages(@NonNull Collection<FloatPage> pages) {
+
+    }
+
+    public boolean removePages(@NonNull FloatPage... pages) {
+
+    }
+
+    public boolean removePages(@NonNull Collection<FloatPage> pages) {
+
+    }
+
+    private boolean isRemovable() {
+        return pageList.size() < 0;
+    }
+}
