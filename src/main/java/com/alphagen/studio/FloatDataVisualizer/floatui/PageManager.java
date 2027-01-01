@@ -40,6 +40,7 @@ public class PageManager extends FloatScene {
         currentPage = pageMap.get(pageName);
         setRoot(currentPage);
         currentPage.init();
+        currentPage.load();
         return true;
     }
 
