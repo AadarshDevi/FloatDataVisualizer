@@ -1,7 +1,8 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui;
 
 import com.alphagen.studio.FloatDataVisualizer.floatui.pages.FloatPage;
-import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatBorderPane;
+import com.alphagen.studio.FloatDataVisualizer.floatui.pages.RootPage;
+import com.alphagen.studio.FloatDataVisualizer.intel.IntelAPI;
 import lombok.NonNull;
 
 import java.util.ArrayList;
