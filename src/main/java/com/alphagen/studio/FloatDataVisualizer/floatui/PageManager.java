@@ -40,7 +40,7 @@ public class PageManager extends FloatScene {
         if (pageMap.containsKey(pageName)) return false;
         currentPage = pageMap.get(pageName);
         setRoot(currentPage);
-        currentPage.load();
+        if (!currentPage.isLoaded()) currentPage.load();
         currentPage.changeTheme(IntelAPI.getInstance().getTheme());
         rootPage.changeTheme(IntelAPI.getInstance().getTheme());
         rootPage.setPage(currentPage);
