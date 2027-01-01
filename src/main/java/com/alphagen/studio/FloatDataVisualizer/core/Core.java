@@ -4,6 +4,8 @@ import com.alphagen.studio.FloatDataVisualizer.core.comm.PortListener;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
+
 public class Core {
     private static Core instance;
     @Getter
