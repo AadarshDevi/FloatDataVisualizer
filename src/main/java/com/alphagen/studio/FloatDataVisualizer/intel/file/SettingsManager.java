@@ -1,6 +1,6 @@
 package com.alphagen.studio.FloatDataVisualizer.intel.file;
 
-import com.alphagen.studio.FloatDataVisualizer.floatui.RootPage;
+import com.alphagen.studio.FloatDataVisualizer.floatui.pages.RootPage;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import lombok.Getter;
 import lombok.Setter;
