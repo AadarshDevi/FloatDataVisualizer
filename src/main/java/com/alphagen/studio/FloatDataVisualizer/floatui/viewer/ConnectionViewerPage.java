@@ -1,7 +1,11 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui.viewer;
 
 import com.alphagen.studio.FloatDataVisualizer.floatui.pages.FloatPage;
-import lombok.NonNull;
+import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatScrollPane;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.TilePane;
 
 public class ConnectionViewerPage extends FloatPage {
     public ConnectionViewerPage(@NonNull String pageName) {
