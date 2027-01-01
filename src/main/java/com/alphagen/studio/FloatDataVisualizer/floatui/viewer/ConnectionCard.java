@@ -12,8 +12,8 @@ import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Paint;
 
-public class ConnectionTile extends Button {
-    public ConnectionTile(ConnectionConfig connection) {
+public class ConnectionCard extends Button {
+    public ConnectionCard(ConnectionConfig connection) {
         super();
         setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
         setPrefSize(540, 110);
