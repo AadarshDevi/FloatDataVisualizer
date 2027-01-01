@@ -58,7 +58,9 @@ public class PageManager extends FloatScene {
     }
 
     public boolean addPage(@NonNull FloatPage page) {
-
+        pageList.add(page);
+        pageMap.put(page.getPageName(), page);
+        return true;
     }
 
     public boolean addPages(@NonNull Collection<FloatPage> pages) {
