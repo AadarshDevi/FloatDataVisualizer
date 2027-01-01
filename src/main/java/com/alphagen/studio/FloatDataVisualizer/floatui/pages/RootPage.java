@@ -153,21 +153,6 @@ public class RootPage extends RootPane {
                 List.of(),
                 List.of()
         ));
-
-        switch (view) {
-            case LIST_VIEW -> {
-
-            }
-            case TILE_VIEW -> {
-                tilePane.setPrefColumns(2);
-                for (ConnectionConfig connection : connections) {
-                    ConnectionTile tile = new ConnectionTile(connection);
-                    tile.setOnAction(System.out::println);
-                    tilePane.getChildren().add(tile);
-                }
-            }
-        }
-
     }
 
     public void toListVIew() {
