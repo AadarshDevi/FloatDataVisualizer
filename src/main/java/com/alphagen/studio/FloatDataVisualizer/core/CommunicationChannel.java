@@ -6,10 +6,8 @@ import lombok.Getter;
 
 public abstract class CommunicationChannel implements CommunicationConnection {
 
-    @Getter
-    private final String port;
-    @Getter
-    private final ConnectionType type;
+    protected final ConnectionConfig config;
+    protected final Consumer<String> consumer;
 
     public CommunicationChannel(String port, ConnectionType type) {
         this.port = port;
