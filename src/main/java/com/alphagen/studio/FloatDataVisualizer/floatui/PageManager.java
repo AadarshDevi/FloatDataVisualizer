@@ -35,13 +35,15 @@ public class PageManager extends FloatScene {
     }
 
     public boolean switchPage(@NonNull String pageName) {
-        currentPage.save();
+        if (currentPage != null) currentPage.save();
         if (isRemovable()) return false;
         if (pageMap.containsKey(pageName)) return false;
         currentPage = pageMap.get(pageName);
         setRoot(currentPage);
-        currentPage.init();
         currentPage.load();
+        currentPage.changeTheme(IntelAPI.getInstance().getTheme());
+        rootPage.changeTheme(IntelAPI.getInstance().getTheme());
+        rootPage.setPage(currentPage);
         return true;
     }
 
