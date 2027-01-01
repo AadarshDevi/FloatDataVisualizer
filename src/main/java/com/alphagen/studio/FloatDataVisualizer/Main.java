@@ -48,8 +48,8 @@ public class Main extends Application {
         boolean useOld = false;
         if (useOld) {
 
-        StageManager.setMainStage(stage);
-        stage.initStyle(StageStyle.TRANSPARENT);
+            StageManager.setMainStage(stage);
+            stage.initStyle(StageStyle.TRANSPARENT);
 
             SettingsManager sm = SettingsManager.getInstance();
 
