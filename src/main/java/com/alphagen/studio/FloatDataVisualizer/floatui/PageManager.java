@@ -13,18 +13,18 @@ public class PageManager extends FloatScene {
     private final ArrayList<FloatPage> pageList;
     private final HashMap<String, FloatPage> pageMap;
 
-    private final FloatBorderPane root;
+    private final RootPage rootPage;
     private FloatPage currentPage;
 
-    private PageManager(@NonNull FloatBorderPane root) {
-        this.root = root;
-        super(root);
+    private PageManager(@NonNull RootPage rootPage) {
+        this.rootPage = rootPage;
+        super(rootPage);
         pageList = new ArrayList<>();
         pageMap = new HashMap<>();
     }
 
     public PageManager() {
-        this(new FloatBorderPane());
+        this(new RootPage());
     }
 
     public boolean removePage(@NonNull FloatPage page) {
