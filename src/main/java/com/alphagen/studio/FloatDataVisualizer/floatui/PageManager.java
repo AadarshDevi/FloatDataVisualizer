@@ -1,5 +1,6 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui;
 
+import com.alphagen.studio.FloatDataVisualizer.floatui.pages.FloatPage;
 import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatBorderPane;
 import lombok.NonNull;
 
