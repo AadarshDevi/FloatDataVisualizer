@@ -28,28 +28,29 @@ public class Main extends Application {
         IntelAPI intelAPI = IntelAPI.getInstance();
         intelAPI.getConnectionsFolder();
         intelAPI.getSettingsFile();
+        logger.info("IntelAPI ready for use.");
+
+        // setup base page
+        ConnectionViewerPage viewer = new ConnectionViewerPage();
+        PageManager pageManager = new PageManager();
+        pageManager.addPage(viewer);
+        pageManager.switchPage(viewer.getPageName());
+        logger.info("ConnectionViewerPage ready.");
+
+        FloatWindow window = new FloatWindow(
+                pageManager, viewer,
+                "FloatData Visualizer"
+        );
+        window.getIcons().add(new Image(Objects.requireNonNull(Launcher.class.getResourceAsStream("buoyui/logos/ImageLogo.png"))));
+        logger.info("FloatWindow ready.");
+        window.show();
+
+        boolean useOld = false;
+        if (useOld) {
 
         StageManager.setMainStage(stage);
         stage.initStyle(StageStyle.TRANSPARENT);
 
-        logger.info("Initializing Backend");
-
-        logger.info("Finding Folders");
-
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setHeaderText(null);
-
-        PageView pageView = PageView.getInstance();
-        FloatBorderPane root = pageView.getConnectionsPage();
-        Scene scene = new Scene(root);
-        scene.setFill(null);
-        Stage stage2 = new Stage();
-        stage2.setScene(scene);
-        stage2.initStyle(StageStyle.TRANSPARENT);
-        stage2.setTitle("Float Data Visualizer");
-        stage2.getIcons().add(new Image(Objects.requireNonNull(Launcher.class.getResourceAsStream("buoyui/logos/ImageLogo.png"))));
-        StageUtil.customTitleBarDrag(stage2, scene, root);
-        stage2.show();
             SettingsManager sm = SettingsManager.getInstance();
 
             StageManager.setConnectionsScene();
