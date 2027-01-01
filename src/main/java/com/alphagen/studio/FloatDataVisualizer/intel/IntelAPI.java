@@ -1,6 +1,7 @@
 package com.alphagen.studio.FloatDataVisualizer.intel;
 
 import com.alphagen.studio.FloatDataVisualizer.comms.Response;
+import com.alphagen.studio.FloatDataVisualizer.core.Core;
 import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
 import com.alphagen.studio.FloatDataVisualizer.floatui.pages.RootPage;
 import com.alphagen.studio.FloatDataVisualizer.intel.file.ConnectionConfigManager;
@@ -22,12 +23,15 @@ public class IntelAPI {
     private final SettingsManager SETTINGS_MANAGER;
     @Getter
     private final ConnectionConfigManager CONNECTION_MANAGER;
+    @Getter
+    private final Core core;
 
     public IntelAPI() {
         INTEL_SYSTEM = new IntelSystem();
         FILE_SYSTEM = new FileSystem2(INTEL_SYSTEM.getOPERATING_SYSTEM());
         SETTINGS_MANAGER = new SettingsManager();
         CONNECTION_MANAGER = new ConnectionConfigManager();
+        core = new Core();
     }
 
     public static IntelAPI getInstance() {
@@ -114,5 +118,9 @@ public class IntelAPI {
 
     public Theme getTheme() {
         return SETTINGS_MANAGER.getSettingsFile().theme();
+    }
+
+    public ArrayList<String> getPorts() {
+        return core.getPorts();
     }
 }
