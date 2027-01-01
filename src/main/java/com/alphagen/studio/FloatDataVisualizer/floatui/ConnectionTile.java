@@ -2,11 +2,15 @@ package com.alphagen.studio.FloatDataVisualizer.floatui;
 
 import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
 import com.alphagen.studio.FloatDataVisualizer.floatui.control.FloatLabel;
-import com.alphagen.studio.FloatDataVisualizer.floatui.pane.FloatBorderPane;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.ContentDisplay;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.CornerRadii;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Paint;
 
 public class ConnectionTile extends Button {
     public ConnectionTile(ConnectionConfig connection) {
