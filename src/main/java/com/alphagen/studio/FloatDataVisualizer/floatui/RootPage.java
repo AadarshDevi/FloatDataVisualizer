@@ -24,7 +24,7 @@ import javafx.scene.paint.Color;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ConnectionsPage extends RootPane {
+public class RootPage extends RootPane {
     private final FloatScrollPane scrollPane;
 
     private final FloatHBox topContainer;
@@ -46,7 +46,7 @@ public class ConnectionsPage extends RootPane {
 
     private final ConnectionView view;
 
-    public ConnectionsPage() {
+    public RootPage() {
 
         intelApi = IntelAPI.getInstance();
         view = intelApi.getConnectionView();
@@ -117,7 +117,7 @@ public class ConnectionsPage extends RootPane {
 
     }
 
-    public ConnectionsPage(Theme theme) {
+    public RootPage(Theme theme) {
         this();
         changeTheme(theme);
     }

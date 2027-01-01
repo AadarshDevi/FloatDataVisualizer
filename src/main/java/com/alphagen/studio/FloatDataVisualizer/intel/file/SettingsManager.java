@@ -1,6 +1,6 @@
 package com.alphagen.studio.FloatDataVisualizer.intel.file;
 
-import com.alphagen.studio.FloatDataVisualizer.floatui.ConnectionsPage;
+import com.alphagen.studio.FloatDataVisualizer.floatui.RootPage;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 import lombok.Getter;
 import lombok.Setter;
@@ -21,15 +21,15 @@ public class SettingsManager extends FileManager {
 
     }
 
-    public ConnectionsPage.ConnectionView getConnectionView() {
-        return ConnectionsPage.ConnectionView.TILE_VIEW; // fixme
+    public RootPage.ConnectionView getConnectionView() {
+        return RootPage.ConnectionView.TILE_VIEW; // fixme
     }
 
     public record AppSettings(
             Theme theme,
             boolean autoscrollTerminal,
             boolean autoscrollTable,
-            ConnectionsPage.ConnectionView connectionView
+            RootPage.ConnectionView connectionView
     ) {
     }
 }

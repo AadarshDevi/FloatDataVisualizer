@@ -1,11 +1,11 @@
 package com.alphagen.studio.FloatDataVisualizer.floatui.page;
 
-import com.alphagen.studio.FloatDataVisualizer.floatui.ConnectionsPage;
+import com.alphagen.studio.FloatDataVisualizer.floatui.RootPage;
 import com.alphagen.studio.FloatDataVisualizer.intel.Theme;
 
 public class PageView {
     private static PageView instance;
-    private ConnectionsPage connectionsPane;
+    private RootPage connectionsPane;
 
     public PageView() {
     }
@@ -15,8 +15,8 @@ public class PageView {
         return instance;
     }
 
-    public ConnectionsPage getConnectionsPage() {
-        if (connectionsPane == null) connectionsPane = new ConnectionsPage(Theme.DARK);
+    public RootPage getConnectionsPage() {
+        if (connectionsPane == null) connectionsPane = new RootPage(Theme.DARK);
         connectionsPane.readConnections();
         return connectionsPane;
     }
