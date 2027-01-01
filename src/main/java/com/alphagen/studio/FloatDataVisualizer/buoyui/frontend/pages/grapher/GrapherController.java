@@ -10,7 +10,7 @@ import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.managers.StageMan
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.CardConstants;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.pages.grapher.scatterplot.ScatterPlotController;
 import com.alphagen.studio.FloatDataVisualizer.buoyui.frontend.util.MeasurementLabel;
-import com.alphagen.studio.FloatDataVisualizer.core.processor.SerialChannel;
+import com.alphagen.studio.FloatDataVisualizer.core.serial.SerialChannel;
 import com.alphagen.studio.FloatDataVisualizer.core.threader.ConnectionManager;
 import com.alphagen.studio.FloatDataVisualizer.core.threader.RunnableManager;
 import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;

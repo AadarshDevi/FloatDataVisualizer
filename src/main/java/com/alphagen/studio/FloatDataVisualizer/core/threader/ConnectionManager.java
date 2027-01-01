@@ -1,7 +1,7 @@
 package com.alphagen.studio.FloatDataVisualizer.core.threader;
 
 
-import com.alphagen.studio.FloatDataVisualizer.core.processor.CommunicationConnection;
+import com.alphagen.studio.FloatDataVisualizer.core.comm.CommunicationConnection;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
