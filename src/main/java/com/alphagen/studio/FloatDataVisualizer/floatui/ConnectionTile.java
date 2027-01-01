@@ -32,7 +32,9 @@ public class ConnectionTile extends Button {
         FloatLabel baudRate = new FloatLabel("Baud Rate: " + connection.port());
 
         name.setHoverable(false);
-        pane.getChildren().add(name);
+        port.setHoverable(false);
+
+        pane.getChildren().addAll(name, port, baudRate);
 
         setGraphic(pane);
     }
