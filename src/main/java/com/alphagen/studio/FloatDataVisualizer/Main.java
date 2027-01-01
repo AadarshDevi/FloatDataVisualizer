@@ -50,49 +50,6 @@ public class Main extends Application {
         stage2.getIcons().add(new Image(Objects.requireNonNull(Launcher.class.getResourceAsStream("buoyui/logos/ImageLogo.png"))));
         StageUtil.customTitleBarDrag(stage2, scene, root);
         stage2.show();
-//        PageView.getInstance();
-//        AtomicReference<Theme> themeAtomicReference = new AtomicReference<>();
-//        themeAtomicReference.set(Theme.LIGHT);
-//        FloatBorderPane bp = new FloatBorderPane();
-//        bp.setPrefSize(1153, 661);
-//        bp.setPadding(new Insets(10));
-//        FloatHBox hBox = new FloatHBox(5);
-//        hBox.setAlignment(Pos.CENTER);
-//        FloatButton testButton = new FloatButton("Change");
-//        FloatButton exitButton = new FloatButton("Quit");
-//        FloatContextMenu context = new FloatContextMenu();
-//        context.getItems().addAll(new MenuItem("Quit"), new MenuItem("Dark"), new MenuItem("Switch"), new MenuItem("Theme"));
-//        exitButton.setContextMenu(context);
-//        exitButton.setOnAction(e -> {
-//            System.exit(0);
-//        });
-//        FloatScrollPane scrollPane = new FloatScrollPane();
-//        BorderPane.setMargin(scrollPane, new Insets(0, 0, 10, 0));
-//        AnchorPane anchorPane = new AnchorPane();
-//        anchorPane.setPrefSize(2048, 2048);
-//        anchorPane.setBackground(Background.EMPTY);
-//        scrollPane.setContent(anchorPane);
-//        bp.setCenter(scrollPane);
-//        hBox.getChildren().addAll(testButton, exitButton);
-//        testButton.setOnAction(e -> {
-//            themeAtomicReference.set((themeAtomicReference.get() == Theme.DARK) ? Theme.LIGHT : Theme.DARK);
-//            testButton.changeTheme(themeAtomicReference.get());
-//            bp.changeTheme(themeAtomicReference.get());
-//            hBox.changeTheme(themeAtomicReference.get());
-//            exitButton.changeTheme(themeAtomicReference.get());
-//            context.changeTheme(themeAtomicReference.get());
-//            scrollPane.changeTheme(themeAtomicReference.get());
-//        });
-//        bp.setBottom(hBox);
-//        Scene scene2 = new Scene(bp);
-//        scene2.setFill(null);
-//        stage.setScene(scene2);
-//        stage.setTitle("Float Data Visualizer");
-//        testButton.fire();
-//        stage.show();
-        // todo: test pane end
-
-        // todo: read settings file
             SettingsManager sm = SettingsManager.getInstance();
 
             StageManager.setConnectionsScene();
