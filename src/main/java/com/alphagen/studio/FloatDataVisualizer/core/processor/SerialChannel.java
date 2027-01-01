@@ -1,12 +1,12 @@
 package com.alphagen.studio.FloatDataVisualizer.core.processor;
 
 
+import com.alphagen.studio.FloatDataVisualizer.core.CommunicationChannel;
 import com.alphagen.studio.FloatDataVisualizer.data.ConnectionConfig;
 import com.fazecast.jSerialComm.SerialPort;
 import com.fazecast.jSerialComm.SerialPortDataListener;
 import com.fazecast.jSerialComm.SerialPortEvent;
 import com.fazecast.jSerialComm.SerialPortTimeoutException;
-import lombok.Getter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -16,19 +16,15 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.function.Consumer;
 
-public class SerialConnection implements CommunicationConnection {
-    private static final Logger logger = LogManager.getLogger(SerialConnection.class);
+public class SerialChannel extends CommunicationChannel {
+    private static final Logger logger = LogManager.getLogger(SerialChannel.class);
     private final SerialPort serialPort;
-    private final Consumer<String> consumer;
-    @Getter
-    private final ConnectionConfig connectionConfig;
     private volatile boolean isConnected = false;
     private volatile boolean collectData = false;
 
-    public SerialConnection(ConnectionConfig config, Consumer<String> consumer) {
-        this.consumer = consumer;
-        this.connectionConfig = config;
-        serialPort = SerialPort.getCommPort(connectionConfig.port());
+    public SerialChannel(ConnectionConfig config, Consumer<String> consumer) {
+        super(config, consumer);
+        serialPort = SerialPort.getCommPort(this.config.port());
         serialPort.setBaudRate(config.baudRate());
         serialPort.setComPortTimeouts(SerialPort.TIMEOUT_READ_SEMI_BLOCKING, 1000, 1000);
     }
@@ -110,10 +106,10 @@ public class SerialConnection implements CommunicationConnection {
 
                 rawLine = rawLine.trim();
 
-                if (rawLine.equalsIgnoreCase(connectionConfig.startFlag())) {
+                if (rawLine.equalsIgnoreCase(config.startFlag())) {
                     logger.info("Data collection started.");
                     collectData = true;
-                } else if (rawLine.equalsIgnoreCase(connectionConfig.endFlag())) {
+                } else if (rawLine.equalsIgnoreCase(config.endFlag())) {
                     logger.info("Data collection completed.");
                     collectData = false;
                     break;
@@ -134,7 +130,7 @@ public class SerialConnection implements CommunicationConnection {
         }
     }
 
-    public synchronized boolean write(String cmd) {
+    public synchronized boolean send(String cmd) {
 
         // serialport dne
         if (serialPort == null) {
@@ -173,11 +169,11 @@ public class SerialConnection implements CommunicationConnection {
     }
 
     public boolean isPortAvailable() {
-        if (connectionConfig == null || connectionConfig.port() == null) {
+        if (config == null || config.port() == null) {
             return false;
         }
         for (SerialPort port : SerialPort.getCommPorts()) {
-            if (connectionConfig.port().equalsIgnoreCase(port.getSystemPortName())) {
+            if (config.port().equalsIgnoreCase(port.getSystemPortName())) {
                 return true;
             }
         }
