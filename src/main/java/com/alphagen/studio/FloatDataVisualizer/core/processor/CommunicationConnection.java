@@ -7,4 +7,6 @@ public interface CommunicationConnection extends Runnable {
     boolean isConnected();
 
     boolean isPortAvailable();
+
+    boolean send();
 }
