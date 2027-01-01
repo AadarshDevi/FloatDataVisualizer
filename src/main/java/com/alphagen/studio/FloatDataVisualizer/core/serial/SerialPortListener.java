@@ -4,7 +4,6 @@ import com.alphagen.studio.FloatDataVisualizer.core.comm.PortListener;
 import com.fazecast.jSerialComm.SerialPort;
 
 import java.util.Arrays;
-import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class SerialPortListener extends PortListener {
@@ -42,7 +41,7 @@ public class SerialPortListener extends PortListener {
     }
 
     @Override
-    public List<String> getPorts() {
+    public CopyOnWriteArrayList<String> getPorts() {
         return serialPorts;
     }
 }
